@@ -82,4 +82,6 @@ Todas las **89 declaraciones** (15 de `TINT-LEAN-0001` + 40 de `TINT-LEAN-0002` 
 
 ## 6. Commit y CI remoto
 
-- Se completará tras el push a `main` y la verificación en verde de `Lean CI`.
+- **Commit certificado (`main`):** [`42583672c7a7734feef2b351518f4396ca32cf48`](https://github.com/lachenmann/tratado-integracion-lean/commit/42583672c7a7734feef2b351518f4396ca32cf48) (`TINT-LEAN-0003: nucleo Cauchy-Darboux del Capitulo 2 (8 nodos)`).
+- **GitHub Actions (`Lean CI`):** [`run 47036592598`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47036592598) — **`PASS`** (`2m3s`, build + `Audit.lean` 89 declaraciones + escaneo estático `0` violaciones + `git diff --exit-code` en pines).
+- **Estado de publicación:** `proof-review` (sin etiqueta ni release hasta cotejo semántico independiente y autorización autoral).
