@@ -1,0 +1,16 @@
+name = "tratado-integracion-lean"
+version = "0.1.0"
+defaultTargets = ["TratadoIntegracion"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.32.1"
+
+[[lean_lib]]
+name = "TratadoIntegracion"
+globs = ["TratadoIntegracion", "TratadoIntegracion.+"]

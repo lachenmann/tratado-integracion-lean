@@ -1,0 +1,77 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build Lean 4 project with Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build: true
+          test: false
+
+      - name: Kernel axiom audit and static integrity scan
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "=== Running Audit.lean ==="
+          lake env lean TratadoIntegracion/Audit.lean | tee audit.log
+
+          if grep -q "sorryAx" audit.log; then
+            echo "ERROR: sorryAx detected in #print axioms output."
+            exit 1
+          fi
+
+          echo "=== Running static integrity scan ==="
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+
+          root = Path("TratadoIntegracion")
+          files = sorted(root.rglob("*.lean"))
+          if not files:
+              print("ERROR: No .lean files found in TratadoIntegracion/")
+              sys.exit(1)
+
+          forbidden_tokens = [
+              (r"\bsorry\b", "sorry"),
+              (r"\badmit\b", "admit"),
+              (r"(?m)^\s*axiom\s+", "axiom "),
+              (r"\bunsafe\b", "unsafe"),
+              (r"Mathlib\.MeasureTheory", "Mathlib.MeasureTheory"),
+              (r"\bintervalIntegral\b", "intervalIntegral"),
+              (r"MeasureTheory\.Integral", "MeasureTheory.Integral"),
+          ]
+
+          errors = 0
+          for path in files:
+              text = path.read_text(encoding="utf-8")
+              for pat, label in forbidden_tokens:
+                  for m in re.finditer(pat, text):
+                      line = text.count("\n", 0, m.start()) + 1
+                      print(f"ERROR: forbidden '{label}' in {path}:{line}")
+                      errors += 1
+
+          print(f"Static scan checked {len(files)} files: {errors} violations.")
+          sys.exit(1 if errors else 0)
+          PY
+
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json

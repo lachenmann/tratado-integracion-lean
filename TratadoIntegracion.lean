@@ -1,0 +1,3 @@
+import TratadoIntegracion.Chapter1.PowerSums
+import TratadoIntegracion.Chapter1.Exhaustion
+import TratadoIntegracion.Audit

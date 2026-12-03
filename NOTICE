@@ -1,0 +1,7 @@
+Tratado de integración — Verificación formal en Lean 4
+Proyecto Matemática Abierta
+Autor: A. Peña
+
+Este repositorio utiliza Lean 4 y Mathlib, así como las dependencias declaradas en
+lake-manifest.json. Los respectivos derechos, avisos y licencias de terceros
+permanecen inalterados.
