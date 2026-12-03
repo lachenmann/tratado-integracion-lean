@@ -95,4 +95,6 @@ Todas las **55 declaraciones** (15 de `TINT-LEAN-0001` + 40 de `TINT-LEAN-0002`)
 
 ## 6. Commit y CI remoto
 
-- Se completará tras el push a `main` y la verificación en verde de `Lean CI`.
+- **Commit certificado (`main`):** [`079309a63a7e765823b15e30a46b613fd81a5984`](https://github.com/lachenmann/tratado-integracion-lean/commit/079309a63a7e765823b15e30a46b613fd81a5984) (`TINT-LEAN-0002: certificacion completa del Capitulo 1 (23/23 nodos)`).
+- **GitHub Actions (`Lean CI`):** [`run 47034066965`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47034066965) — **`PASS`** (`2m5s`, build + `Audit.lean` + escaneo estático `0` violaciones + `git diff --exit-code` en pines).
+- **Estado de publicación:** `proof-review` (sin etiqueta ni release `v0.2.0` hasta cotejo semántico independiente y autorización autoral).
