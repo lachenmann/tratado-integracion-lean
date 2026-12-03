@@ -3,4 +3,6 @@ import TratadoIntegracion.Chapter1.Exhaustion
 import TratadoIntegracion.Chapter1.Archimedes
 import TratadoIntegracion.Chapter1.Fermat
 import TratadoIntegracion.Chapter1.BarrowDirichlet
+import TratadoIntegracion.Chapter2.Partitions
+import TratadoIntegracion.Chapter2.Darboux
 import TratadoIntegracion.Audit

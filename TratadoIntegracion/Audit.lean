@@ -3,9 +3,11 @@ import TratadoIntegracion.Chapter1.Exhaustion
 import TratadoIntegracion.Chapter1.Archimedes
 import TratadoIntegracion.Chapter1.Fermat
 import TratadoIntegracion.Chapter1.BarrowDirichlet
+import TratadoIntegracion.Chapter2.Partitions
+import TratadoIntegracion.Chapter2.Darboux
 
 /-!
-# Auditoría metateórica de axiomas — Capítulo 1 completo (`TINT-LEAN-0001` + `TINT-LEAN-0002`)
+# Auditoría metateórica de axiomas — `TINT-LEAN-0001` + `TINT-LEAN-0002` + `TINT-LEAN-0003`
 
 Ejecutar con:
 
@@ -19,13 +21,13 @@ metanivel de Lean sin que ello implique uso del axioma de elección dentro de
 la teoría objeto del *Tratado de integración*.
 -/
 
--- Sección 1.2: Sumas finitas de potencias y desigualdades arquimedianas
+-- Capítulo 1, Sección 1.2: Sumas finitas de potencias y desigualdades arquimedianas
 #print axioms TratadoIntegracion.Chapter1.PowerSums.TINT_PRO_00001_sum_naturals
 #print axioms TratadoIntegracion.Chapter1.PowerSums.TINT_PRO_00002_sum_squares
 #print axioms TratadoIntegracion.Chapter1.PowerSums.TINT_COR_00001_archimedean_squares_bounds
 #print axioms TratadoIntegracion.Chapter1.PowerSums.TINT_PRO_00003_sum_cubes
 
--- Sección 1.3: Principio de exhaución en ℝ y funcional de área admisible
+-- Capítulo 1, Sección 1.3: Principio de exhaución en ℝ y funcional de área admisible
 #print axioms TratadoIntegracion.Chapter1.Exhaustion.TINT_THM_00001_exhaustion_unique
 #print axioms TratadoIntegracion.Chapter1.Exhaustion.TINT_THM_00001_exhaustion_tendsto
 #print axioms TratadoIntegracion.Chapter1.Exhaustion.TINT_THM_00001_exhaustion_monotone
@@ -38,7 +40,7 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter1.Exhaustion.TINT_PRO_00004_const
 #print axioms TratadoIntegracion.Chapter1.Exhaustion.TINT_PRO_00004_locality
 
--- Secciones 1.4–1.5: Arquímedes (parábola, esfera) y fracaso de los indivisibles
+-- Capítulo 1, Secciones 1.4–1.5: Arquímedes (parábola, esfera) y fracaso de los indivisibles
 #print axioms TratadoIntegracion.Chapter1.Archimedes.TINT_PRO_00005_parabolicHeight
 #print axioms TratadoIntegracion.Chapter1.Archimedes.TINT_PRO_00005_archTriangleRoof
 #print axioms TratadoIntegracion.Chapter1.Archimedes.TINT_PRO_00005_archTriangleArea
@@ -52,7 +54,7 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter1.Archimedes.TINT_CEX_00002_segLength
 #print axioms TratadoIntegracion.Chapter1.Archimedes.TINT_CEX_00002_indivisibles_failure
 
--- Sección 1.6: Potencias racionales y cuadratura de Fermat
+-- Capítulo 1, Sección 1.6: Potencias racionales y cuadratura de Fermat
 #print axioms TratadoIntegracion.Chapter1.Fermat.TINT_DEF_00002_nthRoot
 #print axioms TratadoIntegracion.Chapter1.Fermat.TINT_DEF_00002_nthRoot_nonneg
 #print axioms TratadoIntegracion.Chapter1.Fermat.TINT_DEF_00002_nthRoot_pow
@@ -71,7 +73,7 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter1.Fermat.TINT_THM_00003_powerFun
 #print axioms TratadoIntegracion.Chapter1.Fermat.TINT_THM_00003_fermat_quadrature
 
--- Secciones 1.7–1.8: Barrow–Newton–Leibniz y la función de Dirichlet
+-- Capítulo 1, Secciones 1.7–1.8: Barrow–Newton–Leibniz y la función de Dirichlet
 #print axioms TratadoIntegracion.Chapter1.BarrowDirichlet.TINT_THM_00004_barrow_deriv
 #print axioms TratadoIntegracion.Chapter1.BarrowDirichlet.TINT_THM_00004_barrow_weierstrass_bounds
 #print axioms TratadoIntegracion.Chapter1.BarrowDirichlet.TINT_NOT_00001_evalBar
@@ -83,3 +85,41 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter1.BarrowDirichlet.TINT_EXA_00001_dirichlet
 #print axioms TratadoIntegracion.Chapter1.BarrowDirichlet.TINT_PRO_00008_dirichlet_nowhere_continuous
 #print axioms TratadoIntegracion.Chapter1.BarrowDirichlet.TINT_PRO_00008_dirichlet_no_antiderivative
+
+-- Capítulo 2, Sección 2.2: Particiones, refinamientos y teorema de Cauchy
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_DEF_00003_Partition
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_DEF_00003_Tag
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_DEF_00003_leftTag
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_DEF_00003_riemannSum
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_sum_widths
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_equidistant
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_equidistant_mesh
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_exists_equidistant_mesh_lt
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_commonRefinement
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_coverIdx
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_coverIdx_spec
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_coverIdx_unique
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_mesh_le_of_refines
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_sum_regroup
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_commonRefinement_unique
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_THM_00005_cauchy_exists_unique
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_THM_00005_cauchyIntegral
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_THM_00005_cauchyIntegral_spec
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_THM_00005_cauchyAreaFamily
+
+-- Capítulo 2, Secciones 2.3.1–2.3.5: Sumas, integrales y criterio de Darboux
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00004_subInf
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00004_subSup
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00004_lowerSum
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00004_upperSum
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_PRO_00009_darboux_bounds
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_PRO_00009_refinement_mono
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_PRO_00009_lower_le_upper
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00005_lowerIntegral
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00005_upperIntegral
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00005_lower_le_upper
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_DEF_00005_DarbouxIntegrable
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_NOT_00002_RiemannSet
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_NOT_00002_integral
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_NOT_00002_integral_eq_upper
+#print axioms TratadoIntegracion.Chapter2.Darboux.TINT_THM_00006_darboux_criterion

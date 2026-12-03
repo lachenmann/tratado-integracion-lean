@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | `v0.1.0` (`TINT-LEAN-0001`, 9 nodos C01) |
-| Checkpoint activo (`proof-review`) | `TINT-LEAN-0002` (Capítulo 1 completo: **23/23 nodos**, 55 declaraciones; ver [docs/checkpoints/TINT-LEAN-0002.md](docs/checkpoints/TINT-LEAN-0002.md)) |
+| Checkpoints activos (`proof-review`) | `TINT-LEAN-0002` (C01 completo **23/23**, [acta](docs/checkpoints/TINT-LEAN-0002.md)) + `TINT-LEAN-0003` (C02 núcleo Cauchy–Darboux **8/24**, [acta](docs/checkpoints/TINT-LEAN-0003.md)); **31 nodos / 89 declaraciones** totales |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -56,6 +56,19 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-CEX-00003` | §1.7.4 | `Chapter1/BarrowDirichlet.lean` | `TINT_CEX_00003_stepFun`, `_stepArea`, `_continuity_essential` | `none` |
 | `TINT-EXA-00001` | §1.8.1 | `Chapter1/BarrowDirichlet.lean` | `TINT_EXA_00001_dirichlet` | `none` |
 | `TINT-PRO-00008` | §1.8.2 | `Chapter1/BarrowDirichlet.lean` | `TINT_PRO_00008_dirichlet_nowhere_continuous`, `_dirichlet_no_antiderivative` | `none` |
+
+## Nodos certificados — Capítulo 2 (`8/24` nodos, `TINT-LEAN-0003`, `proof-review`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00003` | §2.2.1 | `Chapter2/Partitions.lean` | `TINT_DEF_00003_Partition`, `_Tag`, `_leftTag`, `_riemannSum` | `none` |
+| `TINT-LEM-00003` | §2.2.2 | `Chapter2/Partitions.lean` | `TINT_LEM_00003_sum_widths`, `_equidistant`, `_equidistant_mesh`, `_exists_equidistant_mesh_lt`, `_commonRefinement`, `_coverIdx`, `_coverIdx_spec`, `_coverIdx_unique`, `_mesh_le_of_refines`, `_sum_regroup`, `_commonRefinement_unique` | `none` |
+| `TINT-THM-00005` | §2.2.3 | `Chapter2/Partitions.lean` | `TINT_THM_00005_cauchy_exists_unique`, `_cauchyIntegral`, `_cauchyIntegral_spec`, `_cauchyAreaFamily` | `none` |
+| `TINT-DEF-00004` | §2.3.1 | `Chapter2/Darboux.lean` | `TINT_DEF_00004_subInf`, `_subSup`, `_lowerSum`, `_upperSum` | `none` |
+| `TINT-PRO-00009` | §2.3.2 | `Chapter2/Darboux.lean` | `TINT_PRO_00009_darboux_bounds`, `_refinement_mono`, `_lower_le_upper` | `none` |
+| `TINT-DEF-00005` | §2.3.3 | `Chapter2/Darboux.lean` | `TINT_DEF_00005_lowerIntegral`, `_upperIntegral`, `_lower_le_upper`, `_DarbouxIntegrable` | `none` |
+| `TINT-NOT-00002` | §2.3.4 | `Chapter2/Darboux.lean` | `TINT_NOT_00002_RiemannSet`, `_integral`, `_integral_eq_upper` | `none` |
+| `TINT-THM-00006` | §2.3.5 | `Chapter2/Darboux.lean` | `TINT_THM_00006_darboux_criterion` | `none` |
 
 ## Reproducibilidad local
 
