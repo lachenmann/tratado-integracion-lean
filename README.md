@@ -19,9 +19,12 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Checkpoint actual | `TINT-LEAN-0001` (`v0.1.0`, muestra vertical C01) |
+| Última release cerrada | `v0.1.0` (`TINT-LEAN-0001`, 9 nodos C01) |
+| Checkpoint activo (`proof-review`) | `TINT-LEAN-0002` (Capítulo 1 completo: **23/23 nodos**, 55 declaraciones; ver [docs/checkpoints/TINT-LEAN-0002.md](docs/checkpoints/TINT-LEAN-0002.md)) |
 
-## Nodos certificados (`TINT-LEAN-0001` — Capítulo 1, §§1.2–1.3)
+## Nodos certificados — Capítulo 1 (`23/23` nodos)
+
+### `TINT-LEAN-0001` (`closed`, `v0.1.0` — §§1.2–1.3)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
@@ -34,6 +37,25 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-CEX-00001` | §1.3.3 | `Chapter1/Exhaustion.lean` | `TINT_CEX_00001_exhaustion_necessity` | `none` |
 | `TINT-DEF-00001` | §1.3.4 | `Chapter1/Exhaustion.lean` | `TINT_DEF_00001_AdmissibleArea`, `_AdditiveAreaFamily` | `none` |
 | `TINT-PRO-00004` | §1.3.5 | `Chapter1/Exhaustion.lean` | `TINT_PRO_00004_finite_additivity`, `_abs_bound`, `_const`, `_locality` | `none` |
+
+### `TINT-LEAN-0002` (`proof-review` — §§1.4–1.8)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-PRO-00005` | §1.4.1 | `Chapter1/Archimedes.lean` | `TINT_PRO_00005_parabolicHeight`, `_archTriangleRoof`, `_archTriangleArea`, `_triangle_area_formula`, `_quarter_ratio`, `_residual_heights` | `none` |
+| `TINT-THM-00002` | §1.4.2 | `Chapter1/Archimedes.lean` | `TINT_THM_00002_quadrature_x_sq`, `_extZero`, `_quadrature_parabolic_segment` | `none` |
+| `TINT-PRO-00006` | §1.5.1 | `Chapter1/Archimedes.lean` | `TINT_PRO_00006_sphere_volume` | `none` |
+| `TINT-CEX-00002` | §1.5.2 | `Chapter1/Archimedes.lean` | `TINT_CEX_00002_segLength`, `_indivisibles_failure` | `none` |
+| `TINT-DEF-00002` | §1.6.1 | `Chapter1/Fermat.lean` | `TINT_DEF_00002_nthRoot`, `_nthRoot_nonneg`, `_nthRoot_pow`, `_nthRoot_unique`, `_ratPowPair`, `_ratPow` | `none` |
+| `TINT-PRO-00007` | §1.6.2 | `Chapter1/Fermat.lean` | `TINT_PRO_00007_well_defined`, `_ratPow_eq_pair`, `_ratPow_nonneg`, `_ratPow_zero`, `_ratPow_one`, `_algebra`, `_strictMono`, `_unit_interval` | `none` |
+| `TINT-LEM-00002` | §1.6.3 | `Chapter1/Fermat.lean` | `TINT_LEM_00002_fermat_quotient_bounds` | `none` |
+| `TINT-THM-00003` | §1.6.4 | `Chapter1/Fermat.lean` | `TINT_THM_00003_powerFun`, `_fermat_quadrature` | `none` |
+| `TINT-THM-00004` | §1.7.1 | `Chapter1/BarrowDirichlet.lean` | `TINT_THM_00004_barrow_deriv`, `_barrow_weierstrass_bounds` | `none` |
+| `TINT-NOT-00001` | §1.7.2 | `Chapter1/BarrowDirichlet.lean` | `TINT_NOT_00001_evalBar` | `none` |
+| `TINT-COR-00002` | §1.7.3 | `Chapter1/BarrowDirichlet.lean` | `TINT_COR_00002_newton_leibniz`, `_admissible_unique` | `none` |
+| `TINT-CEX-00003` | §1.7.4 | `Chapter1/BarrowDirichlet.lean` | `TINT_CEX_00003_stepFun`, `_stepArea`, `_continuity_essential` | `none` |
+| `TINT-EXA-00001` | §1.8.1 | `Chapter1/BarrowDirichlet.lean` | `TINT_EXA_00001_dirichlet` | `none` |
+| `TINT-PRO-00008` | §1.8.2 | `Chapter1/BarrowDirichlet.lean` | `TINT_PRO_00008_dirichlet_nowhere_continuous`, `_dirichlet_no_antiderivative` | `none` |
 
 ## Reproducibilidad local
 

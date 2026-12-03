@@ -1,3 +1,6 @@
 import TratadoIntegracion.Chapter1.PowerSums
 import TratadoIntegracion.Chapter1.Exhaustion
+import TratadoIntegracion.Chapter1.Archimedes
+import TratadoIntegracion.Chapter1.Fermat
+import TratadoIntegracion.Chapter1.BarrowDirichlet
 import TratadoIntegracion.Audit
