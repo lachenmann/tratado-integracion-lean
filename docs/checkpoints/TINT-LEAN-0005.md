@@ -110,5 +110,6 @@ Todas las **289 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2 + 107 d
 
 ## 6. Commit y CI remoto
 
-- **Commit certificado (`main`, Capítulo 4 completo `17/17` — Parte I `88/88`):** *(se registra tras el merge fast-forward, push y verificación de `Lean CI`)*.
+- **Commit certificado (`main`, Capítulo 4 completo `17/17` — Parte I `88/88`):** [`15b3486acaf68a5f5d9c944a10d4728e6ae2b165`](https://github.com/lachenmann/tratado-integracion-lean/commit/15b3486acaf68a5f5d9c944a10d4728e6ae2b165) (`TINT-LEAN-0005: certificacion completa del Capitulo 4 (17/17 nodos — Parte I 88/88)`, integrado vía `merge --ff-only` desde `wip/tint-lean-0005`).
+- **Flujo `Lean CI`:** [Run `47268959587` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47268959587) (`conclusion: success`, `0` errores, `0` warnings, `0` violaciones estáticas, `TOTAL=289 BAD=0 SORRY_AX=0`).
 - **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.3.0`).
