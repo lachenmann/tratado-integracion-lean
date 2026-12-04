@@ -2,10 +2,14 @@
 
 ## [Unreleased] — 2026-12-03 (`TINT-LEAN-0003`, `proof-review`)
 
-### Añadido (`TINT-LEAN-0003` — Núcleo Cauchy–Darboux del Capítulo 2, §§2.2–2.3.5)
-- Módulo `TratadoIntegracion/Chapter2/Partitions.lean` certificando 3 nodos de §2.2 (`TINT-DEF-00003`, `TINT-LEM-00003`, `TINT-THM-00005`; 19 declaraciones, incluyendo particiones vía `Finset.orderEmbOfFin`, refinamiento común único, reagrupación `sum_regroup`, teorema de Cauchy vía Heine–Cantor y realización de `TINT_DEF_00001_AdditiveAreaFamily` sobre `C([a, b])`).
+### Añadido (`TINT-LEAN-0003` — Certificación completa del Capítulo 2, `24/24` nodos, `proof-review`)
+- Módulo `TratadoIntegracion/Chapter2/Partitions.lean` certificando 3 nodos de §2.2 (`TINT-DEF-00003`, `TINT-LEM-00003`, `TINT-THM-00005`; 23 declaraciones, incluyendo particiones vía `Finset.orderEmbOfFin`, refinamiento común único, reagrupación `sum_regroup`, partición en un nodo interior `sum_split_at_node`, teorema de Cauchy vía Heine–Cantor y realización de `TINT_DEF_00001_AdditiveAreaFamily` sobre `C([a, b])`).
 - Módulo `TratadoIntegracion/Chapter2/Darboux.lean` certificando 5 nodos de §§2.3.1–2.3.5 (`TINT-DEF-00004`, `TINT-PRO-00009`, `TINT-DEF-00005`, `TINT-NOT-00002`, `TINT-THM-00006`; 15 declaraciones).
-- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **89 declaraciones** (`31` nodos: `23/23` C01 + `8/24` C02; `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0003.md` (`status: proof-review`).
+- Módulo `TratadoIntegracion/Chapter2/RiemannEquiv.lean` certificando 2 nodos de §§2.3.6–2.3.7 (`TINT-LEM-00004`, `TINT-THM-00007`; 3 declaraciones).
+- Módulo `TratadoIntegracion/Chapter2/AlgebraProperties.lean` certificando 5 nodos de §2.4 (`TINT-THM-00008`, `TINT-PRO-00010`, `TINT-PRO-00011`, `TINT-CNV-00001`, `TINT-COR-00003`; 18 declaraciones).
+- Módulo `TratadoIntegracion/Chapter2/Pathologies.lean` certificando 5 nodos de §2.5 (`TINT-CEX-00004`, `TINT-CEX-00005`, `TINT-EXA-00002`, `TINT-PRO-00012`, `TINT-CEX-00006`; 11 declaraciones).
+- Módulo `TratadoIntegracion/Chapter2/FTC.lean` certificando 4 nodos de §2.6 (`TINT-THM-00009`, `TINT-THM-00010`, `TINT-THM-00011`, `TINT-THM-00012`; 5 declaraciones).
+- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **130 declaraciones** (`47` nodos: `23/23` C01 + `24/24` C02; `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0003.md` (`v0.2.0`, `status: proof-review`).
 
 ## [0.2.0] — 2026-12-03 (`TINT-LEAN-0002`, `closed v1.0.0`)
 

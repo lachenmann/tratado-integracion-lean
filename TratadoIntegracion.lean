@@ -5,4 +5,8 @@ import TratadoIntegracion.Chapter1.Fermat
 import TratadoIntegracion.Chapter1.BarrowDirichlet
 import TratadoIntegracion.Chapter2.Partitions
 import TratadoIntegracion.Chapter2.Darboux
+import TratadoIntegracion.Chapter2.RiemannEquiv
+import TratadoIntegracion.Chapter2.AlgebraProperties
+import TratadoIntegracion.Chapter2.Pathologies
+import TratadoIntegracion.Chapter2.FTC
 import TratadoIntegracion.Audit

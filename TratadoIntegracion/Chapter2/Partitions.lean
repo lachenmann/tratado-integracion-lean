@@ -793,7 +793,7 @@ lemma TINT_THM_00005_cauchyIntegral_spec {a b : ℝ} (hab : a < b)
   (TINT_THM_00005_cauchy_exists_unique hab hf).choose_spec.1
 
 /-- Inserción de un nodo `v ∈ (u, w)` en una partición `P` de `[u, w]`. -/
-private noncomputable def insertNode {u w : ℝ} {huw : u < w}
+noncomputable def TINT_LEM_00003_insertNode {u w : ℝ} {huw : u < w}
     (P : TINT_DEF_00003_Partition u w huw) {v : ℝ} (huv : u < v) (hvw : v < w) :
     TINT_DEF_00003_Partition u w huw where
   nodes := insert v P.nodes
@@ -806,7 +806,7 @@ private noncomputable def insertNode {u w : ℝ} {huw : u < w}
     · exact P.subset_Icc x hP
 
 /-- Restricción izquierda de una partición `P` de `[u, w]` que contiene el nodo `v ∈ (u, w)`. -/
-private noncomputable def restrictLeft {u v w : ℝ} {huw : u < w} (huv : u < v)
+noncomputable def TINT_LEM_00003_restrictLeft {u v w : ℝ} {huw : u < w} (huv : u < v)
     (P : TINT_DEF_00003_Partition u w huw) (hv : v ∈ P.nodes) :
     TINT_DEF_00003_Partition u v huv where
   nodes := P.nodes.filter (· ≤ v)
@@ -816,7 +816,7 @@ private noncomputable def restrictLeft {u v w : ℝ} {huw : u < w} (huv : u < v)
     ⟨(P.subset_Icc x (Finset.mem_filter.mp hx).1).1, (Finset.mem_filter.mp hx).2⟩
 
 /-- Restricción derecha de una partición `P` de `[u, w]` que contiene el nodo `v ∈ (u, w)`. -/
-private noncomputable def restrictRight {u v w : ℝ} {huw : u < w} (hvw : v < w)
+noncomputable def TINT_LEM_00003_restrictRight {u v w : ℝ} {huw : u < w} (hvw : v < w)
     (P : TINT_DEF_00003_Partition u w huw) (hv : v ∈ P.nodes) :
     TINT_DEF_00003_Partition v w hvw where
   nodes := P.nodes.filter (v ≤ ·)
@@ -825,16 +825,16 @@ private noncomputable def restrictRight {u v w : ℝ} {huw : u < w} (hvw : v < w
   subset_Icc := fun x hx =>
     ⟨(Finset.mem_filter.mp hx).2, (P.subset_Icc x (Finset.mem_filter.mp hx).1).2⟩
 
-/-- Descomposición exacta de una suma de Riemann con etiquetas izquierdas en un nodo interior `v`. -/
-private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
+/-- Descomposición exacta de cualquier suma sobre los subintervalos de `P` en un nodo interior `v`. -/
+lemma TINT_LEM_00003_sum_split_at_node {u v w : ℝ} {huw : u < w}
     (huv : u < v) (hvw : v < w)
-    (P : TINT_DEF_00003_Partition u w huw) (hv : v ∈ P.nodes) (f : ℝ → ℝ) :
-    let PL := restrictLeft huv P hv
-    let PR := restrictRight hvw P hv
+    (P : TINT_DEF_00003_Partition u w huw) (hv : v ∈ P.nodes) (F : ℝ → ℝ → ℝ) :
+    let PL := TINT_LEM_00003_restrictLeft huv P hv
+    let PR := TINT_LEM_00003_restrictRight hvw P hv
     PL.mesh ≤ P.mesh ∧ PR.mesh ≤ P.mesh ∧
-    TINT_DEF_00003_riemannSum f P (TINT_DEF_00003_leftTag P) =
-      TINT_DEF_00003_riemannSum f PL (TINT_DEF_00003_leftTag PL) +
-      TINT_DEF_00003_riemannSum f PR (TINT_DEF_00003_leftTag PR) := by
+    (∑ k : Fin P.n, F (P.leftPt k) (P.rightPt k)) =
+      (∑ k : Fin PL.n, F (PL.leftPt k) (PL.rightPt k)) +
+      (∑ k : Fin PR.n, F (PR.leftPt k) (PR.rightPt k)) := by
   intro PL PR
   obtain ⟨m, hm⟩ := P.exists_pts_eq hv
   have hm_pos : 0 < m.val := by
@@ -852,7 +852,7 @@ private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
     have heq : PL.nodes = (Finset.range (m.val + 1)).image
         (fun i => if h : i < P.n + 1 then P.pts ⟨i, h⟩ else w) := by
       ext x
-      simp only [PL, restrictLeft, Finset.mem_filter, Finset.mem_image, Finset.mem_range]
+      simp only [PL, TINT_LEM_00003_restrictLeft, Finset.mem_filter, Finset.mem_image, Finset.mem_range]
       constructor
       · rintro ⟨hxP, hxv⟩
         obtain ⟨r, rfl⟩ := P.exists_pts_eq hxP
@@ -915,7 +915,7 @@ private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
     have heq : PR.nodes = (Finset.range (P.n - m.val + 1)).image
         (fun i => if h : m.val + i < P.n + 1 then P.pts ⟨m.val + i, h⟩ else w) := by
       ext x
-      simp only [PR, restrictRight, Finset.mem_filter, Finset.mem_image, Finset.mem_range]
+      simp only [PR, TINT_LEM_00003_restrictRight, Finset.mem_filter, Finset.mem_image, Finset.mem_range]
       constructor
       · rintro ⟨hxP, hvx⟩
         obtain ⟨r, rfl⟩ := P.exists_pts_eq hxP
@@ -1013,10 +1013,9 @@ private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
     rw [hw]
     exact P.width_le_mesh ⟨m.val + k.val, by omega⟩
   have hsum_split :
-      TINT_DEF_00003_riemannSum f P (TINT_DEF_00003_leftTag P) =
-        TINT_DEF_00003_riemannSum f PL (TINT_DEF_00003_leftTag PL) +
-        TINT_DEF_00003_riemannSum f PR (TINT_DEF_00003_leftTag PR) := by
-    dsimp only [TINT_DEF_00003_riemannSum, TINT_DEF_00003_leftTag]
+      (∑ k : Fin P.n, F (P.leftPt k) (P.rightPt k)) =
+        (∑ k : Fin PL.n, F (PL.leftPt k) (PL.rightPt k)) +
+        (∑ k : Fin PR.n, F (PR.leftPt k) (PR.rightPt k)) := by
     rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun k : Fin P.n => k.val < m.val)]
     congr 1
     · symm
@@ -1029,8 +1028,7 @@ private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
         simp only [Finset.mem_coe, Finset.mem_filter, Finset.mem_univ, true_and] at hj
         exact ⟨⟨j.val, by omega⟩, Finset.mem_coe.mpr (Finset.mem_univ _), Fin.ext rfl⟩
       · intro k _
-        dsimp only [TINT_DEF_00003_Partition.width, TINT_DEF_00003_Partition.rightPt,
-          TINT_DEF_00003_Partition.leftPt]
+        dsimp only [TINT_DEF_00003_Partition.rightPt, TINT_DEF_00003_Partition.leftPt]
         rw [hPL_pts k.castSucc, hPL_pts k.succ]
         rfl
     · symm
@@ -1045,8 +1043,7 @@ private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
         refine ⟨⟨j.val - m.val, by omega⟩, Finset.mem_coe.mpr (Finset.mem_univ _), ?_⟩
         exact Fin.ext (by dsimp only; omega)
       · intro k _
-        dsimp only [TINT_DEF_00003_Partition.width, TINT_DEF_00003_Partition.rightPt,
-          TINT_DEF_00003_Partition.leftPt]
+        dsimp only [TINT_DEF_00003_Partition.rightPt, TINT_DEF_00003_Partition.leftPt]
         rw [hPR_pts k.castSucc, hPR_pts k.succ]
         have h1 : (⟨m.val + k.succ.val, by simp only [Fin.val_succ]; omega⟩ : Fin (P.n + 1)) =
             (⟨m.val + k.val, by omega⟩ : Fin P.n).succ :=
@@ -1056,6 +1053,18 @@ private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
           Fin.ext (by simp only [Fin.val_castSucc])
         rw [h1, h0]
   exact ⟨hPL_mesh, hPR_mesh, hsum_split⟩
+
+/-- Descomposición exacta de una suma de Riemann con etiquetas izquierdas en un nodo interior `v`. -/
+private lemma riemannSum_split_at_node {u v w : ℝ} {huw : u < w}
+    (huv : u < v) (hvw : v < w)
+    (P : TINT_DEF_00003_Partition u w huw) (hv : v ∈ P.nodes) (f : ℝ → ℝ) :
+    let PL := TINT_LEM_00003_restrictLeft huv P hv
+    let PR := TINT_LEM_00003_restrictRight hvw P hv
+    PL.mesh ≤ P.mesh ∧ PR.mesh ≤ P.mesh ∧
+    TINT_DEF_00003_riemannSum f P (TINT_DEF_00003_leftTag P) =
+      TINT_DEF_00003_riemannSum f PL (TINT_DEF_00003_leftTag PL) +
+      TINT_DEF_00003_riemannSum f PR (TINT_DEF_00003_leftTag PR) :=
+  TINT_LEM_00003_sum_split_at_node huv hvw P hv (fun x y => f x * (y - x))
 
 open Classical in
 /-- `TINT-THM-00005` Parte (2) — Funcional de área de Cauchy `𝒜_C` sobre `C([a, b])`,
@@ -1096,14 +1105,14 @@ noncomputable def TINT_THM_00005_cauchyAreaFamily {a b : ℝ} (hab : a < b) :
         have hδ : 0 < δ := lt_min hδuw (lt_min hδuv hδvw)
         obtain ⟨n, hn, _, hEmesh⟩ := TINT_LEM_00003_exists_equidistant_mesh_lt huw_lt hδ
         let P₀ := TINT_LEM_00003_equidistant huw_lt n hn
-        let P := insertNode P₀ huv_lt hvw_lt
+        let P := TINT_LEM_00003_insertNode P₀ huv_lt hvw_lt
         have hRef : P₀.Refines P := Finset.subset_insert v P₀.nodes
         have hPmesh : P.mesh < δ :=
           lt_of_le_of_lt (TINT_LEM_00003_mesh_le_of_refines hRef) hEmesh
         have hv_mem : v ∈ P.nodes := Finset.mem_insert_self v P₀.nodes
         have hsplit := riemannSum_split_at_node huv_lt hvw_lt P hv_mem f
-        let PL := restrictLeft huv_lt P hv_mem
-        let PR := restrictRight hvw_lt P hv_mem
+        let PL := TINT_LEM_00003_restrictLeft huv_lt P hv_mem
+        let PR := TINT_LEM_00003_restrictRight hvw_lt P hv_mem
         have h1 := hspec_uw P (TINT_DEF_00003_leftTag P) (lt_of_lt_of_le hPmesh (min_le_left _ _))
         have h2 := hspec_uv PL (TINT_DEF_00003_leftTag PL)
           (lt_of_le_of_lt hsplit.1 (lt_of_lt_of_le hPmesh (le_trans (min_le_right _ _) (min_le_left _ _))))

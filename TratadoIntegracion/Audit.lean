@@ -5,9 +5,13 @@ import TratadoIntegracion.Chapter1.Fermat
 import TratadoIntegracion.Chapter1.BarrowDirichlet
 import TratadoIntegracion.Chapter2.Partitions
 import TratadoIntegracion.Chapter2.Darboux
+import TratadoIntegracion.Chapter2.RiemannEquiv
+import TratadoIntegracion.Chapter2.AlgebraProperties
+import TratadoIntegracion.Chapter2.Pathologies
+import TratadoIntegracion.Chapter2.FTC
 
 /-!
-# Auditoría metateórica de axiomas — `TINT-LEAN-0001` + `TINT-LEAN-0002` + `TINT-LEAN-0003`
+# Auditoría metateórica de axiomas — Capítulos 1 y 2 completos (`TINT-LEAN-0001`–`0003`)
 
 Ejecutar con:
 
@@ -102,6 +106,10 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_mesh_le_of_refines
 #print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_sum_regroup
 #print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_commonRefinement_unique
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_insertNode
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_restrictLeft
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_restrictRight
+#print axioms TratadoIntegracion.Chapter2.Partitions.TINT_LEM_00003_sum_split_at_node
 #print axioms TratadoIntegracion.Chapter2.Partitions.TINT_THM_00005_cauchy_exists_unique
 #print axioms TratadoIntegracion.Chapter2.Partitions.TINT_THM_00005_cauchyIntegral
 #print axioms TratadoIntegracion.Chapter2.Partitions.TINT_THM_00005_cauchyIntegral_spec
@@ -123,3 +131,48 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter2.Darboux.TINT_NOT_00002_integral
 #print axioms TratadoIntegracion.Chapter2.Darboux.TINT_NOT_00002_integral_eq_upper
 #print axioms TratadoIntegracion.Chapter2.Darboux.TINT_THM_00006_darboux_criterion
+
+-- Capítulo 2, Secciones 2.3.6–2.3.7: Equivalencia entre Darboux y Riemann
+#print axioms TratadoIntegracion.Chapter2.RiemannEquiv.TINT_LEM_00004_tag_approx
+#print axioms TratadoIntegracion.Chapter2.RiemannEquiv.TINT_LEM_00004_small_mesh_stability
+#print axioms TratadoIntegracion.Chapter2.RiemannEquiv.TINT_THM_00007_darboux_iff_riemann
+
+-- Capítulo 2, Sección 2.4: Clases integrables, propiedades estructurales e integral orientada
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_THM_00008_continuous_integrable
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_THM_00008_monotone_integrable
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_THM_00008_antitone_integrable
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00010_add
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00010_smul
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00010_mono
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00010_bounds
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00010_abs
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00010_mul
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00010_finite_mod
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00011_interval_additivity
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_PRO_00011_subinterval
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_CNV_00001_orientedIntegral
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_CNV_00001_self
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_CNV_00001_of_lt
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_CNV_00001_swap
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_COR_00003_oriented_add
+#print axioms TratadoIntegracion.Chapter2.AlgebraProperties.TINT_COR_00003_riemannAreaFamily
+
+-- Capítulo 2, Sección 2.5: Frontera de Riemann (Dirichlet, no acotadas, Thomae y composición)
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_CEX_00004_dirichlet_not_integrable
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_CEX_00005_invSqrt
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_CEX_00005_unbounded_not_integrable
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_EXA_00002_thomae
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_EXA_00002_thomae_rat
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_EXA_00002_thomae_zero
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_EXA_00002_thomae_irr
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_EXA_00002_den_minimal
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_PRO_00012_thomae_properties
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_CEX_00006_stepFun
+#print axioms TratadoIntegracion.Chapter2.Pathologies.TINT_CEX_00006_comp_not_integrable
+
+-- Capítulo 2, Sección 2.6: Teorema Fundamental del Cálculo, partes y cambio de variable
+#print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00009_ftc1
+#print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00009_ftc1_continuous
+#print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00010_ftc2
+#print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00011_integration_by_parts
+#print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00012_change_of_variables

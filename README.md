@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0) (`TINT-LEAN-0002` `closed v1.0.0`, Capítulo 1 completo **23/23 nodos**, 55 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0002.md)) |
-| Checkpoint activo (`proof-review`) | `TINT-LEAN-0003` (C02 núcleo Cauchy–Darboux **8/24**, [acta](docs/checkpoints/TINT-LEAN-0003.md)); **31 nodos / 89 declaraciones** totales |
+| Checkpoint activo (`proof-review`) | `TINT-LEAN-0003` (Capítulo 2 completo **24/24 nodos**, 75 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0003.md)); **47 nodos / 130 declaraciones** totales |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -57,18 +57,34 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-EXA-00001` | §1.8.1 | `Chapter1/BarrowDirichlet.lean` | `TINT_EXA_00001_dirichlet` | `none` |
 | `TINT-PRO-00008` | §1.8.2 | `Chapter1/BarrowDirichlet.lean` | `TINT_PRO_00008_dirichlet_nowhere_continuous`, `_dirichlet_no_antiderivative` | `none` |
 
-## Nodos certificados — Capítulo 2 (`8/24` nodos, `TINT-LEAN-0003`, `proof-review`)
+## Nodos certificados — Capítulo 2 (`24/24` nodos, `TINT-LEAN-0003`, `proof-review`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
 | `TINT-DEF-00003` | §2.2.1 | `Chapter2/Partitions.lean` | `TINT_DEF_00003_Partition`, `_Tag`, `_leftTag`, `_riemannSum` | `none` |
-| `TINT-LEM-00003` | §2.2.2 | `Chapter2/Partitions.lean` | `TINT_LEM_00003_sum_widths`, `_equidistant`, `_equidistant_mesh`, `_exists_equidistant_mesh_lt`, `_commonRefinement`, `_coverIdx`, `_coverIdx_spec`, `_coverIdx_unique`, `_mesh_le_of_refines`, `_sum_regroup`, `_commonRefinement_unique` | `none` |
+| `TINT-LEM-00003` | §2.2.2 | `Chapter2/Partitions.lean` | `TINT_LEM_00003_sum_widths`, `_equidistant`, `_equidistant_mesh`, `_exists_equidistant_mesh_lt`, `_commonRefinement`, `_coverIdx`, `_coverIdx_spec`, `_coverIdx_unique`, `_mesh_le_of_refines`, `_sum_regroup`, `_commonRefinement_unique`, `_insertNode`, `_restrictLeft`, `_restrictRight`, `_sum_split_at_node` | `none` |
 | `TINT-THM-00005` | §2.2.3 | `Chapter2/Partitions.lean` | `TINT_THM_00005_cauchy_exists_unique`, `_cauchyIntegral`, `_cauchyIntegral_spec`, `_cauchyAreaFamily` | `none` |
 | `TINT-DEF-00004` | §2.3.1 | `Chapter2/Darboux.lean` | `TINT_DEF_00004_subInf`, `_subSup`, `_lowerSum`, `_upperSum` | `none` |
 | `TINT-PRO-00009` | §2.3.2 | `Chapter2/Darboux.lean` | `TINT_PRO_00009_darboux_bounds`, `_refinement_mono`, `_lower_le_upper` | `none` |
 | `TINT-DEF-00005` | §2.3.3 | `Chapter2/Darboux.lean` | `TINT_DEF_00005_lowerIntegral`, `_upperIntegral`, `_lower_le_upper`, `_DarbouxIntegrable` | `none` |
 | `TINT-NOT-00002` | §2.3.4 | `Chapter2/Darboux.lean` | `TINT_NOT_00002_RiemannSet`, `_integral`, `_integral_eq_upper` | `none` |
 | `TINT-THM-00006` | §2.3.5 | `Chapter2/Darboux.lean` | `TINT_THM_00006_darboux_criterion` | `none` |
+| `TINT-LEM-00004` | §2.3.6 | `Chapter2/RiemannEquiv.lean` | `TINT_LEM_00004_tag_approx`, `_small_mesh_stability` | `none` |
+| `TINT-THM-00007` | §2.3.7 | `Chapter2/RiemannEquiv.lean` | `TINT_THM_00007_darboux_iff_riemann` | `none` |
+| `TINT-THM-00008` | §2.4.1 | `Chapter2/AlgebraProperties.lean` | `TINT_THM_00008_continuous_integrable`, `_monotone_integrable`, `_antitone_integrable` | `none` |
+| `TINT-PRO-00010` | §2.4.2 | `Chapter2/AlgebraProperties.lean` | `TINT_PRO_00010_add`, `_smul`, `_mono`, `_bounds`, `_abs`, `_mul`, `_finite_mod` | `none` |
+| `TINT-PRO-00011` | §2.4.3 | `Chapter2/AlgebraProperties.lean` | `TINT_PRO_00011_interval_additivity`, `_subinterval` | `none` |
+| `TINT-CNV-00001` | §2.4.4 | `Chapter2/AlgebraProperties.lean` | `TINT_CNV_00001_orientedIntegral`, `_self`, `_of_lt`, `_swap` | `none` |
+| `TINT-COR-00003` | §2.4.5 | `Chapter2/AlgebraProperties.lean` | `TINT_COR_00003_oriented_add`, `_riemannAreaFamily` | `none` |
+| `TINT-CEX-00004` | §2.5.1 | `Chapter2/Pathologies.lean` | `TINT_CEX_00004_dirichlet_not_integrable` | `none` |
+| `TINT-CEX-00005` | §2.5.2 | `Chapter2/Pathologies.lean` | `TINT_CEX_00005_invSqrt`, `_unbounded_not_integrable` | `none` |
+| `TINT-EXA-00002` | §2.5.3 | `Chapter2/Pathologies.lean` | `TINT_EXA_00002_thomae`, `_thomae_rat`, `_thomae_zero`, `_thomae_irr`, `_den_minimal` | `none` |
+| `TINT-PRO-00012` | §2.5.4 | `Chapter2/Pathologies.lean` | `TINT_PRO_00012_thomae_properties` | `none` |
+| `TINT-CEX-00006` | §2.5.5 | `Chapter2/Pathologies.lean` | `TINT_CEX_00006_stepFun`, `_comp_not_integrable` | `none` |
+| `TINT-THM-00009` | §2.6.1 | `Chapter2/FTC.lean` | `TINT_THM_00009_ftc1`, `_ftc1_continuous` | `none` |
+| `TINT-THM-00010` | §2.6.2 | `Chapter2/FTC.lean` | `TINT_THM_00010_ftc2` | `none` |
+| `TINT-THM-00011` | §2.6.3 | `Chapter2/FTC.lean` | `TINT_THM_00011_integration_by_parts` | `none` |
+| `TINT-THM-00012` | §2.6.4 | `Chapter2/FTC.lean` | `TINT_THM_00012_change_of_variables` | `none` |
 
 ## Reproducibilidad local
 
