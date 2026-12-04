@@ -3,9 +3,10 @@ title: "Checkpoint TINT-LEAN-0003 — Certificación completa del Capítulo 2 (2
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0003"
-version: "0.2.0"
-status: "proof-review"
-date: "2026-12-03"
+version: "1.0.0"
+status: "closed"
+date: "2026-12-04"
+release-url: "https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
 mathlib-revision: "520045ab14e26149ee970e2e617ca04b09bde5d6"
@@ -16,7 +17,7 @@ canonical-target: "TINT-C02 v1.0.0 (closed)"
 
 ## 1. Alcance y estado
 
-- **Estado:** `proof-review` (pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre / release).
+- **Estado:** `closed` (`v1.0.0`, cierre formal autorizado por el autor del tratado tras cotejo semántico línea a línea independiente **PASS — 0 bloqueantes**; release pública [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0)).
 - **Base previa cerrada:** `TINT-LEAN-0001` (`v0.1.0`) + `TINT-LEAN-0002` (`closed v1.0.0`, release [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0)): Capítulo 1 completo (`23/23` nodos, `55` declaraciones).
 - **Aporte completo de `TINT-LEAN-0003`:** certificación íntegra de los **24/24 nodos** de `TINT-C02 v1.0.0` (§§2.2–2.6) en seis módulos (`75` declaraciones en C02; **47 nodos / 130 declaraciones acumuladas** en el repositorio):
   1. `TratadoIntegracion/Chapter2/Partitions.lean` (§2.2, 3 nodos, 23 declaraciones)
@@ -106,8 +107,17 @@ Todas las **130 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2) depend
 | `TratadoIntegracion/Chapter2/Pathologies.lean` | `dfd9cf8f0ca872c4ccf3a64e8eb1c31c2bbf310ac60ff2103c6798496ec21705` |
 | `TratadoIntegracion/Chapter2/FTC.lean` | `8d1deedd2ae4127641b1c6ac235dfb7ee654a852d5c3eb888bfb6d0bbf70e61f` |
 
-## 6. Commit y CI remoto
+## 6. Commit, CI remoto y release
 
-- **Commit certificado (`main`, código + auditoría):** [`5be3f401068fe6f50a12aa10f4b9123b6abd098b`](https://github.com/lachenmann/tratado-integracion-lean/commit/5be3f401068fe6f50a12aa10f4b9123b6abd098b) (`TINT-LEAN-0003: certificacion completa del Capitulo 2 (24/24 nodos)`).
-- **Flujo `Lean CI`:** [Run `47247584032` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47247584032) (`conclusion: success`, `0` errores, `0` warnings, `0` violaciones estáticas, `0` `sorryAx`).
-- **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.2.0`).
+- **Commit certificado de código y auditoría (`main`):** [`5be3f401068fe6f50a12aa10f4b9123b6abd098b`](https://github.com/lachenmann/tratado-integracion-lean/commit/5be3f401068fe6f50a12aa10f4b9123b6abd098b) (`TINT-LEAN-0003: certificacion completa del Capitulo 2 (24/24 nodos)`, [Lean CI Run `47247584032` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47247584032)).
+- **Commit etiquetado para `v0.3.0` (`main`):** [`6a3e9ac6e51286914181cbd8881d009edfe17208`](https://github.com/lachenmann/tratado-integracion-lean/commit/6a3e9ac6e51286914181cbd8881d009edfe17208) (`docs(TINT-LEAN-0003): registrar commit certificado y CI PASS`, [Lean CI Run `47248117972` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47248117972), `0` errores, `0` warnings, `0` violaciones estáticas, `0` `sorryAx`).
+- **Release pública:** [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0) (Capítulos 1 y 2 completos: `47/47` nodos, `130` declaraciones acumuladas).
+
+## 7. Cotejo semántico línea a línea (PASS)
+
+El revisor independiente completó el cotejo semántico línea a línea de los seis módulos del Capítulo 2 (`Partitions.lean`, `Darboux.lean`, `RiemannEquiv.lean`, `AlgebraProperties.lean`, `Pathologies.lean` y `FTC.lean`) frente a los 24 nodos cerrados de `TINT-C02 v1.0.0`, con dictamen **PASS (0 bloqueantes — Capítulo 2 100 % certificado: `24/24` nodos)** y las cuatro notas transparentes de alcance siguientes:
+
+1. **Modelado extensional de particiones (`Partitions.lean`):** `TINT_DEF_00003_Partition` representa cada partición mediante su conjunto finito de nodos `nodes : Finset ℝ` con los extremos `a, b ∈ nodes` y recupera la tupla estrictamente creciente vía `Finset.orderEmbOfFin`, lo que identifica automáticamente particiones con idénticos nodos y dota de unicidad extensional al refinamiento común (`TINT_LEM_00003_commonRefinement_unique`).
+2. **Elección finita y cota en `RiemannEquiv.lean`:** el uso de `choose` en `TINT_LEM_00004_tag_approx` actúa sobre el tipo finito `Fin P.n` (elección finita, equivalente a inducción finita en ZF sin axioma de elección); además se omite la hipótesis redundante `0 ≤ K` porque se deduce automáticamente de `∀ x ∈ Set.Icc a b, |f x| ≤ K` con `a < b`.
+3. **Uso acíclico de la equivalencia de Riemann y modificación finita (`AlgebraProperties.lean`):** `_add`, `_smul` y `_finite_mod` aprovechan de forma acíclica `TINT_THM_00007_darboux_iff_riemann` (ya demostrado en `RiemannEquiv.lean`, §2.3.7, antes de §2.4.2), y `_finite_mod` se enuncia para un `E : Finset ℝ` arbitrario (estrictamente más general que restringirlo a `E ⊆ [a, b]`).
+4. **Equivalencia de denominadores en Thomae (`Pathologies.lean`):** la definición de `TINT_EXA_00002_thomae` emplea el denominador reducido `q.den` de `ℚ` en Mathlib, cuya equivalencia exacta con la definición por principio de buen orden del Ejemplo 2.5.3 queda certificada explícitamente por el lema `TINT_EXA_00002_den_minimal`.

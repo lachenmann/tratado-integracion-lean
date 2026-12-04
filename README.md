@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0) (`TINT-LEAN-0002` `closed v1.0.0`, Capítulo 1 completo **23/23 nodos**, 55 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0002.md)) |
-| Checkpoints activos (`proof-review`) | `TINT-LEAN-0003` (Capítulo 2 completo **24/24 nodos**, 75 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0003.md)) + `TINT-LEAN-0004` (Capítulo 3 §§3.2–3.3 **10/24 nodos**, 35 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0004.md)); **57 nodos / 165 declaraciones** totales |
+| Última release cerrada | [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0) (`TINT-LEAN-0001..0003` `closed v1.0.0`, Capítulos 1 y 2 completos **47/47 nodos**, 130 declaraciones; [acta C02](docs/checkpoints/TINT-LEAN-0003.md)) |
+| Checkpoint activo (`proof-review`) | `TINT-LEAN-0004` (Capítulo 3 §§3.2–3.3 **10/24 nodos**, 35 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0004.md)); **57 nodos / 165 declaraciones** totales |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -57,7 +57,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-EXA-00001` | §1.8.1 | `Chapter1/BarrowDirichlet.lean` | `TINT_EXA_00001_dirichlet` | `none` |
 | `TINT-PRO-00008` | §1.8.2 | `Chapter1/BarrowDirichlet.lean` | `TINT_PRO_00008_dirichlet_nowhere_continuous`, `_dirichlet_no_antiderivative` | `none` |
 
-## Nodos certificados — Capítulo 2 (`24/24` nodos, `TINT-LEAN-0003`, `proof-review`)
+## Nodos certificados — Capítulo 2 (`24/24` nodos, `TINT-LEAN-0003`, `closed v1.0.0` / `v0.3.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
