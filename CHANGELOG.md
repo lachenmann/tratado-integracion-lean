@@ -1,6 +1,11 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Unreleased] — 2026-12-03 (`TINT-LEAN-0003`, `proof-review`)
+## [Unreleased] — 2026-12-03 (`TINT-LEAN-0003` y `TINT-LEAN-0004`, `proof-review`)
+
+### Añadido (`TINT-LEAN-0004` — Arranque del Capítulo 3, §§3.2–3.3, `10/24` nodos, `proof-review`)
+- Módulo `TratadoIntegracion/Chapter3/OscillationMeasureZero.lean` certificando 6 nodos de §3.2 (`TINT-DEF-00006`, `TINT-PRO-00013`, `TINT-DEF-00007`, `TINT-PRO-00014`, `TINT-CEX-00007`, `TINT-LEM-00005` [`AC_omega`]; 24 declaraciones, sin importaciones de `MeasureTheory`).
+- Módulo `TratadoIntegracion/Chapter3/LebesgueVitaliCantor.lean` certificando 4 nodos de §3.3 (`TINT-THM-00013` [`AC_omega`], `TINT-COR-00004` [`AC_omega`], `TINT-EXA-00003`, `TINT-PRO-00015`; 11 declaraciones, incluyendo la no numerabilidad de Cantor por recursión determinista y la integrabilidad directa de `1_C` por Darboux sin `AC_omega`).
+- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **165 declaraciones** (`57` nodos: `23/23` C01 + `24/24` C02 + `10/24` C03; `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0004.md` (`v0.1.0`, `status: proof-review`).
 
 ### Añadido (`TINT-LEAN-0003` — Certificación completa del Capítulo 2, `24/24` nodos, `proof-review`)
 - Módulo `TratadoIntegracion/Chapter2/Partitions.lean` certificando 3 nodos de §2.2 (`TINT-DEF-00003`, `TINT-LEM-00003`, `TINT-THM-00005`; 23 declaraciones, incluyendo particiones vía `Finset.orderEmbOfFin`, refinamiento común único, reagrupación `sum_regroup`, partición en un nodo interior `sum_split_at_node`, teorema de Cauchy vía Heine–Cantor y realización de `TINT_DEF_00001_AdditiveAreaFamily` sobre `C([a, b])`).

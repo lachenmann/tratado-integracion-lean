@@ -9,9 +9,11 @@ import TratadoIntegracion.Chapter2.RiemannEquiv
 import TratadoIntegracion.Chapter2.AlgebraProperties
 import TratadoIntegracion.Chapter2.Pathologies
 import TratadoIntegracion.Chapter2.FTC
+import TratadoIntegracion.Chapter3.OscillationMeasureZero
+import TratadoIntegracion.Chapter3.LebesgueVitaliCantor
 
 /-!
-# Auditoría metateórica de axiomas — Capítulos 1 y 2 completos (`TINT-LEAN-0001`–`0003`)
+# Auditoría metateórica de axiomas — Capítulos 1–2 completos y Capítulo 3 §§3.2–3.3 (`TINT-LEAN-0001`–`0004`)
 
 Ejecutar con:
 
@@ -176,3 +178,42 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00010_ftc2
 #print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00011_integration_by_parts
 #print axioms TratadoIntegracion.Chapter2.FTC.TINT_THM_00012_change_of_variables
+
+-- Capítulo 3, Sección 3.2: Oscilación, contenido nulo y medida nula elemental
+#print axioms TratadoIntegracion.Chapter3.TINT_DEF_00006_setOsc
+#print axioms TratadoIntegracion.Chapter3.TINT_DEF_00006_pointOsc
+#print axioms TratadoIntegracion.Chapter3.TINT_DEF_00006_discontSet
+#print axioms TratadoIntegracion.Chapter3.TINT_DEF_00006_oscGeSet
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00013_setOsc_eq_sSup_abs_diff
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00013_setOsc_mono
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00013_continuousWithinAt_iff_pointOsc_zero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00013_oscGeSet_isClosed_isCompact
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00013_discontSet_eq_iUnion
+#print axioms TratadoIntegracion.Chapter3.TINT_DEF_00007_HasContentZero
+#print axioms TratadoIntegracion.Chapter3.TINT_DEF_00007_HasElementalMeasureZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_subset_mono
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_finite_contentZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_contentZero_imp_measureZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_countable_measureZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_rat_measureZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_union_contentZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_finset_biUnion_contentZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_compact_measureZero_iff_contentZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_interval_cover_length_gt
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00014_interval_not_measureZero
+#print axioms TratadoIntegracion.Chapter3.TINT_CEX_00007_rat_unit_cover_length_ge
+#print axioms TratadoIntegracion.Chapter3.TINT_CEX_00007_rat_unit_measureZero_not_contentZero
+#print axioms TratadoIntegracion.Chapter3.TINT_LEM_00005_countable_iUnion_measureZero
+
+-- Capítulo 3, Sección 3.3: Criterio de Lebesgue–Vitali y conjunto ternario de Cantor
+#print axioms TratadoIntegracion.Chapter3.TINT_THM_00013_lebesgue_vitali
+#print axioms TratadoIntegracion.Chapter3.TINT_COR_00004_comp_continuous
+#print axioms TratadoIntegracion.Chapter3.TINT_COR_00004_div
+#print axioms TratadoIntegracion.Chapter3.TINT_EXA_00003_cantorStage
+#print axioms TratadoIntegracion.Chapter3.TINT_EXA_00003_cantorSet
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantorLeft
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantor_structure
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantor_contentZero
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantor_uncountable
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantorIndicator
+#print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantorIndicator_properties

@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0) (`TINT-LEAN-0002` `closed v1.0.0`, Capítulo 1 completo **23/23 nodos**, 55 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0002.md)) |
-| Checkpoint activo (`proof-review`) | `TINT-LEAN-0003` (Capítulo 2 completo **24/24 nodos**, 75 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0003.md)); **47 nodos / 130 declaraciones** totales |
+| Checkpoints activos (`proof-review`) | `TINT-LEAN-0003` (Capítulo 2 completo **24/24 nodos**, 75 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0003.md)) + `TINT-LEAN-0004` (Capítulo 3 §§3.2–3.3 **10/24 nodos**, 35 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0004.md)); **57 nodos / 165 declaraciones** totales |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -85,6 +85,21 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00010` | §2.6.2 | `Chapter2/FTC.lean` | `TINT_THM_00010_ftc2` | `none` |
 | `TINT-THM-00011` | §2.6.3 | `Chapter2/FTC.lean` | `TINT_THM_00011_integration_by_parts` | `none` |
 | `TINT-THM-00012` | §2.6.4 | `Chapter2/FTC.lean` | `TINT_THM_00012_change_of_variables` | `none` |
+
+## Nodos certificados — Capítulo 3 §§3.2–3.3 (`10/24` nodos, `TINT-LEAN-0004`, `proof-review`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00006` | §3.2.1 | `Chapter3/OscillationMeasureZero.lean` | `TINT_DEF_00006_setOsc`, `_pointOsc`, `_discontSet`, `_oscGeSet` | `none` |
+| `TINT-PRO-00013` | §3.2.2 | `Chapter3/OscillationMeasureZero.lean` | `TINT_PRO_00013_setOsc_eq_sSup_abs_diff`, `_setOsc_mono`, `_continuousWithinAt_iff_pointOsc_zero`, `_oscGeSet_isClosed_isCompact`, `_discontSet_eq_iUnion` | `none` |
+| `TINT-DEF-00007` | §3.2.3 | `Chapter3/OscillationMeasureZero.lean` | `TINT_DEF_00007_HasContentZero`, `_HasElementalMeasureZero` | `none` |
+| `TINT-PRO-00014` | §3.2.4 | `Chapter3/OscillationMeasureZero.lean` | `TINT_PRO_00014_subset_mono`, `_finite_contentZero`, `_contentZero_imp_measureZero`, `_countable_measureZero`, `_rat_measureZero`, `_union_contentZero`, `_finset_biUnion_contentZero`, `_compact_measureZero_iff_contentZero`, `_interval_cover_length_gt`, `_interval_not_measureZero` | `none` |
+| `TINT-CEX-00007` | §3.2.5 | `Chapter3/OscillationMeasureZero.lean` | `TINT_CEX_00007_rat_unit_cover_length_ge`, `_rat_unit_measureZero_not_contentZero` | `none` |
+| `TINT-LEM-00005` | §3.2.6 | `Chapter3/OscillationMeasureZero.lean` | `TINT_LEM_00005_countable_iUnion_measureZero` | **`AC_omega`** |
+| `TINT-THM-00013` | §3.3.1 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_THM_00013_lebesgue_vitali` | **`AC_omega`** |
+| `TINT-COR-00004` | §3.3.2 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_COR_00004_comp_continuous`, `_div` | **`AC_omega`** |
+| `TINT-EXA-00003` | §3.3.3 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_EXA_00003_cantorStage`, `_cantorSet` | `none` |
+| `TINT-PRO-00015` | §3.3.4 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_PRO_00015_cantorLeft`, `_cantor_structure`, `_cantor_contentZero`, `_cantor_uncountable`, `_cantorIndicator`, `_cantorIndicator_properties` | `none` |
 
 ## Reproducibilidad local
 
