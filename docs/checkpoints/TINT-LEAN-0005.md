@@ -3,8 +3,8 @@ title: "Checkpoint TINT-LEAN-0005 — Capítulo 4 completo (17/17 nodos, §§4.2
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0005"
-version: "0.1.0"
-status: "proof-review"
+version: "1.0.0"
+status: "closed"
 date: "2026-12-04"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
@@ -16,11 +16,11 @@ canonical-target: "TINT-C04 v1.0.0 (closed, completo §§4.2–4.5)"
 
 ## 1. Alcance y estado
 
-- **Estado:** `proof-review` (pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre / release; última release estable: [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0)).
-- **Base previa:**
+- **Estado:** `closed` (`v1.0.0`, cotejo semántico línea a línea independiente **PASS — 0 bloqueantes**, autorización autoral de A. Peña; **Parte I completa 100 % certificada: `88/88` nodos, `289` declaraciones**; release pública: [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0)).
+- **Base previa cerrada:**
   - `TINT-LEAN-0001` (`v0.1.0`) + `TINT-LEAN-0002` (`closed v1.0.0`, release `v0.2.0`): Capítulo 1 completo (`23/23` nodos, `55` declaraciones).
   - `TINT-LEAN-0003` (`closed v1.0.0`, release `v0.3.0`, commit `6a3e9ac6e51286914181cbd8881d009edfe17208`, CI run `47248117972` PASS): Capítulo 2 completo (`24/24` nodos, `75` declaraciones).
-  - `TINT-LEAN-0004` (`proof-review`, commit `8a90aacd0b0266ab1dfc6f8d96cc0c4829c3162f`, CI run `47264638851` PASS): Capítulo 3 completo (`24/24` nodos, `107` declaraciones).
+  - `TINT-LEAN-0004` (`closed v1.0.0`, release `v0.4.0`, commit `19a1d4db12a98320080f3c0d330c67c4cbda3d63`, CI run `47264638851` PASS): Capítulo 3 completo (`24/24` nodos, `107` declaraciones).
 - **Aporte completo de `TINT-LEAN-0005` (Capítulo 4 completo, §§4.2–4.5):** certificación de los **17/17 nodos** de `TINT-C04 v1.0.0` en cuatro módulos nuevos (`52` declaraciones en C04; **88/88 nodos de la Parte I completa / 289 declaraciones acumuladas** en el repositorio):
   1. `TratadoIntegracion/Chapter4/UniformLimits.lean` (§4.2, 3 nodos, 6 declaraciones)
   2. `TratadoIntegracion/Chapter4/SmithVolterraCantor.lean` (§4.3, 2 nodos, 14 declaraciones)
@@ -112,4 +112,12 @@ Todas las **289 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2 + 107 d
 
 - **Commit certificado (`main`, Capítulo 4 completo `17/17` — Parte I `88/88`):** [`15b3486acaf68a5f5d9c944a10d4728e6ae2b165`](https://github.com/lachenmann/tratado-integracion-lean/commit/15b3486acaf68a5f5d9c944a10d4728e6ae2b165) (`TINT-LEAN-0005: certificacion completa del Capitulo 4 (17/17 nodos — Parte I 88/88)`, integrado vía `merge --ff-only` desde `wip/tint-lean-0005`).
 - **Flujo `Lean CI`:** [Run `47268959587` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47268959587) (`conclusion: success`, `0` errores, `0` warnings, `0` violaciones estáticas, `TOTAL=289 BAD=0 SORRY_AX=0`).
-- **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.3.0`).
+- **Release pública:** [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0) (`status: closed`, `v1.0.0` — **Parte I completa `88/88` nodos / `289` declaraciones**).
+
+## 7. Cotejo semántico línea a línea (PASS)
+
+Completado el cotejo semántico línea a línea de los cuatro módulos del Capítulo 4 (`UniformLimits.lean`, `SmithVolterraCantor.lean`, `QuadraticIncompleteness.lean` y `Volterra.lean`) contra los **17 nodos cerrados** de `TINT-C04 v1.0.0` (`52` declaraciones auditadas) con dictamen **PASS (0 bloqueantes)**. Notas transparentes de alcance registradas:
+
+1. **`TINT-LEM-00006` (densidad de puntos de continuidad sin elección en `ZF`):** la formalización en Lean emplea `Classical.choose` en el metanivel para extraer el subintervalo encajado en cada etapa recursiva sobre `ℕ`, mientras que la prueba canónica en `ZF` del tratado fija una recursión determinista por buen orden sobre particiones equidistantes (`set-theoretic-choice: none`).
+2. **`TINT-LEM-00007` (núcleo `h(t) = t² sin(1/t)` y mayor punto crítico `c(δ)`):** la derivabilidad se demuestra en su forma más fuerte global `HasDerivAt` sobre todo `ℝ` (en particular sobre `[0, +∞)`), y la cláusula del índice `k₀` certifica explícitamente la existencia de `k₀ ≥ 1` tal que todo `k ≥ k₀ + 1` cumple `0 < 1/(kπ) < c(δ)` y `h'(1/(kπ)) = (-1)^{k+1}`.
+3. **`TINT-PRO-00021` (derivación propia de las series de `sin` y `cos`):** la derivabilidad término a término (`sin' = cos`, `cos' = -sin`) se prueba íntegramente desde las series de potencias mediante la cota cuadrática elemental `pow_taylor_bound` (sin recurrir a `Real.sin`, `Real.cos` ni `Real.pi` de Mathlib), reforzando la autonomía formal del capítulo.

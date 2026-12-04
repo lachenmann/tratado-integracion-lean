@@ -1,20 +1,22 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Unreleased] — 2026-12-04 (`TINT-LEAN-0004` + `TINT-LEAN-0005`, `proof-review`)
+## [0.5.0] — 2026-12-04 (`TINT-LEAN-0005`, `closed v1.0.0` — Parte I completa `88/88` nodos)
 
-### Añadido (`TINT-LEAN-0005` — Certificación completa del Capítulo 4, §§4.2–4.5, `17/17` nodos — Parte I completa `88/88`, `proof-review`)
+### Añadido y cerrado (`TINT-LEAN-0005` — Certificación completa y cierre del Capítulo 4, §§4.2–4.5, `17/17` nodos)
 - Módulo `TratadoIntegracion/Chapter4/UniformLimits.lean` certificando 3 nodos de §4.2 (`TINT-THM-00019`, `TINT-CEX-00010`, `TINT-CEX-00011`; 6 declaraciones, `choice-use: none`).
 - Módulo `TratadoIntegracion/Chapter4/SmithVolterraCantor.lean` certificando 2 nodos de §4.3 (`TINT-EXA-00004`, `TINT-PRO-00019`; 14 declaraciones, `choice-use: none`, sin `MeasureTheory`).
 - Módulo `TratadoIntegracion/Chapter4/QuadraticIncompleteness.lean` certificando 5 nodos de §4.4 (`TINT-DEF-00012`, `TINT-PRO-00020`, `TINT-LEM-00006`, `TINT-THM-00020`, `TINT-CEX-00012`; 15 declaraciones, `choice-use: none`).
 - Módulo `TratadoIntegracion/Chapter4/Volterra.lean` certificando 7 nodos de §4.5 (`TINT-DEF-00013`, `TINT-PRO-00021` [construcción propia de `sin`, `cos`, `π` desde series de potencias], `TINT-LEM-00007`, `TINT-DEF-00014`, `TINT-PRO-00022`, `TINT-THM-00021`, `TINT-COR-00005`; 17 declaraciones, `choice-use: none`).
-- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **289 declaraciones** (**88/88 nodos de la Parte I completa**: `23/23` C01 + `24/24` C02 + `24/24` C03 + `17/17` C04; `TOTAL=289 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0005.md` (`v0.1.0`, `status: proof-review`).
+- Completada y cerrada la **Parte I completa (Capítulos 1–4: `88/88` nodos, `289` declaraciones en `pass`)** con `TOTAL=289 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `0` warnings y cotejo semántico línea a línea **PASS (0 bloqueantes)**; código en `15b3486acaf68a5f5d9c944a10d4728e6ae2b165` (`Lean CI` run `47268959587` PASS), acta técnica `docs/checkpoints/TINT-LEAN-0005.md` (`closed v1.0.0`) y release pública `v0.5.0`.
 
-### Añadido (`TINT-LEAN-0004` — Certificación completa del Capítulo 3, §§3.2–3.5, `24/24` nodos, `proof-review`)
+## [0.4.0] — 2026-12-04 (`TINT-LEAN-0004`, `closed v1.0.0`)
+
+### Añadido y cerrado (`TINT-LEAN-0004` — Certificación completa y cierre del Capítulo 3, §§3.2–3.5, `24/24` nodos)
 - Módulo `TratadoIntegracion/Chapter3/OscillationMeasureZero.lean` certificando 6 nodos de §3.2 (`TINT-DEF-00006`, `TINT-PRO-00013`, `TINT-DEF-00007`, `TINT-PRO-00014`, `TINT-CEX-00007`, `TINT-LEM-00005` [`AC_omega`]; 24 declaraciones, sin importaciones de `MeasureTheory`).
 - Módulo `TratadoIntegracion/Chapter3/LebesgueVitaliCantor.lean` certificando 4 nodos de §3.3 (`TINT-THM-00013` [`AC_omega`], `TINT-COR-00004` [`AC_omega`], `TINT-EXA-00003`, `TINT-PRO-00015`; 11 declaraciones, incluyendo la no numerabilidad de Cantor por recursión determinista y la integrabilidad directa de `1_C` por Darboux sin `AC_omega`).
 - Módulo `TratadoIntegracion/Chapter3/MultipleRiemann.lean` certificando 6 nodos de §3.4 (`TINT-DEF-00008`, `TINT-PRO-00016`, `TINT-THM-00014` [Fubini], `TINT-DEF-00009`, `TINT-THM-00015` [caracterización de Peano–Jordan], `TINT-CEX-00008`; 36 declaraciones, `choice-use: none`).
 - Módulo `TratadoIntegracion/Chapter3/RiemannStieltjes.lean` certificando 8 nodos de §3.5 (`TINT-DEF-00010`, `TINT-PRO-00017`, `TINT-THM-00016`, `TINT-THM-00017` [partes], `TINT-DEF-00011`, `TINT-PRO-00018`, `TINT-THM-00018` [Jordan + BV], `TINT-CEX-00009`; 36 declaraciones, `choice-use: none`).
-- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **237 declaraciones** (`71` nodos: `23/23` C01 + `24/24` C02 + `24/24` C03; `TOTAL=237 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0004.md` (`v0.2.0`, `status: proof-review`).
+- Completados y cerrados los **Capítulos 1–3 (`71/71` nodos, `237` declaraciones en `v0.4.0`)** con `TOTAL=237 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `0` warnings y cotejo semántico línea a línea **PASS (0 bloqueantes)**; commit etiquetado `19a1d4db12a98320080f3c0d330c67c4cbda3d63` (código `8a90aacd0b0266ab1dfc6f8d96cc0c4829c3162f`, `Lean CI` run `47264638851` PASS), acta técnica `docs/checkpoints/TINT-LEAN-0004.md` (`closed v1.0.0`) y release pública `v0.4.0`.
 
 ## [0.3.0] — 2026-12-04 (`TINT-LEAN-0003`, `closed v1.0.0`)
 

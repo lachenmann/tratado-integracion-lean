@@ -3,8 +3,8 @@ title: "Checkpoint TINT-LEAN-0004 — Capítulo 3 completo (24/24 nodos, §§3.2
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0004"
-version: "0.2.0"
-status: "proof-review"
+version: "1.0.0"
+status: "closed"
 date: "2026-12-04"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
@@ -16,7 +16,7 @@ canonical-target: "TINT-C03 v1.0.0 (closed, completo §§3.2–3.5)"
 
 ## 1. Alcance y estado
 
-- **Estado:** `proof-review` (pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre / release; última release estable: [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0)).
+- **Estado:** `closed` (`v1.0.0`, cotejo semántico línea a línea independiente **PASS — 0 bloqueantes**, autorización autoral de A. Peña; release pública: [`v0.4.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.4.0)).
 - **Base previa cerrada:**
   - `TINT-LEAN-0001` (`v0.1.0`) + `TINT-LEAN-0002` (`closed v1.0.0`, release `v0.2.0`): Capítulo 1 completo (`23/23` nodos, `55` declaraciones).
   - `TINT-LEAN-0003` (`closed v1.0.0`, release `v0.3.0`, commit `6a3e9ac6e51286914181cbd8881d009edfe17208`, CI run `47248117972` PASS): Capítulo 2 completo (`24/24` nodos, `75` declaraciones).
@@ -115,4 +115,13 @@ Todas las **237 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2 + 107 d
 - **Commit previo (§§3.2–3.3, `10/24`):** [`b9f327e22fea552188767dab484ce4740ae377dc`](https://github.com/lachenmann/tratado-integracion-lean/commit/b9f327e22fea552188767dab484ce4740ae377dc) ([Run `47250125491` — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47250125491)).
 - **Commit certificado (`main`, Capítulo 3 completo `24/24`):** [`8a90aacd0b0266ab1dfc6f8d96cc0c4829c3162f`](https://github.com/lachenmann/tratado-integracion-lean/commit/8a90aacd0b0266ab1dfc6f8d96cc0c4829c3162f) (`TINT-LEAN-0004: certificacion completa del Capitulo 3 (24/24 nodos)`).
 - **Flujo `Lean CI`:** [Run `47264638851` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47264638851) (`conclusion: success`, `0` errores, `0` warnings, `0` violaciones estáticas, `TOTAL=237 BAD=0 SORRY_AX=0`).
-- **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.3.0`).
+- **Commit etiquetado (`v0.4.0`):** [`19a1d4db12a98320080f3c0d330c67c4cbda3d63`](https://github.com/lachenmann/tratado-integracion-lean/commit/19a1d4db12a98320080f3c0d330c67c4cbda3d63).
+- **Release pública:** [`v0.4.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.4.0) (`status: closed`, `v1.0.0`).
+
+## 7. Cotejo semántico línea a línea (PASS)
+
+Completado el cotejo semántico línea a línea de los cuatro módulos del Capítulo 3 (`OscillationMeasureZero.lean`, `LebesgueVitaliCantor.lean`, `MultipleRiemann.lean` y `RiemannStieltjes.lean`) contra los **24 nodos cerrados** de `TINT-C03 v1.0.0` (`107` declaraciones auditadas) con dictamen **PASS (0 bloqueantes)**. Notas transparentes de alcance registradas:
+
+1. **`TINT-THM-00013` `(←)` (suficiencia de Lebesgue–Vitali):** en el metanivel de Lean 4 se emplea `Classical.choose` para seleccionar radios y subcubiertas finitas a partir de hipótesis existenciales, mientras que en la teoría objeto `ZF` del tratado la construcción se formula mediante Separación sin axioma de elección (`set-theoretic-choice: AC_omega` se conserva exclusivamente por la dirección `(→)` vía `TINT-LEM-00005`).
+2. **`MultipleRiemann.lean` (generalidad dimensional `n : ℕ`):** los rectángulos `TINT_DEF_00008_Rect n`, particiones producto y el teorema de Fubini operan en generalidad `n : ℕ` (incluyendo `n = 0`), imponiendo explícitamente la hipótesis `1 ≤ n` donde el enunciado topológico lo requiere (en particular `TINT_THM_00015_jordanMeasurable_iff_boundary_contentZero`).
+3. **`TINT-CEX-00009` (comportamiento lateral implícito por tramos):** las funciones escalón `TINT_CEX_00009_stepRight` y `_stepLeft` codifican directamente el comportamiento lateral izquierdo/derecho en `1/2` mediante sus definiciones por tramos, reflejando con fidelidad el contraste entre la integral por refinamiento (`∫ H̃ dH = 0`) y la falla del criterio de malla pequeña (`E_{2m+1}`).
