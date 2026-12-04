@@ -3,20 +3,21 @@ title: "Checkpoint TINT-LEAN-0002 — Certificación completa del Capítulo 1 (2
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0002"
-version: "0.1.0"
-status: "proof-review"
+version: "1.0.0"
+status: "closed"
 date: "2026-12-03"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
 mathlib-revision: "520045ab14e26149ee970e2e617ca04b09bde5d6"
 canonical-target: "TINT-C01 v1.0.0 (closed)"
+release-url: "https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0"
 ---
 
 # `TINT-LEAN-0002` — Certificación completa del Capítulo 1 (`23/23` nodos)
 
 ## 1. Alcance y estado
 
-- **Estado:** `proof-review` (pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre / release `v0.2.0`).
+- **Estado:** `closed` (`v1.0.0`, release pública [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0), aprobada tras cotejo semántico línea a línea **PASS** sin bloqueantes).
 - **Base previa cerrada:** `TINT-LEAN-0001` (`v1.0.0`, release `v0.1.0`, commit `5ef5bd70813db6cff468d4f0e1b3a059f134c773`): 9 nodos de `TINT-C01` (§§1.2–1.3) en `PowerSums.lean` y `Exhaustion.lean` (`15` declaraciones).
 - **Aporte de `TINT-LEAN-0002`:** certificación de los **14 nodos restantes** de `TINT-C01 v1.0.0` (§§1.4–1.8) en tres nuevos módulos (`40` declaraciones adicionales; **55 declaraciones acumuladas** en el Capítulo 1):
   1. `TratadoIntegracion/Chapter1/Archimedes.lean` (§§1.4–1.5, 4 nodos, 12 declaraciones)
@@ -93,8 +94,18 @@ Todas las **55 declaraciones** (15 de `TINT-LEAN-0001` + 40 de `TINT-LEAN-0002`)
 | `TratadoIntegracion/Chapter1/Fermat.lean` | `47d1c7f6eabfe1d19352cbe45fd22388b9c8cf72d03949d0664147140e1bcb36` |
 | `TratadoIntegracion/Chapter1/BarrowDirichlet.lean` | `826d3ce1c58c9fbf442501043f78bdbfca8d43116de8d84c400df251bf5cc517` |
 
-## 6. Commit y CI remoto
+## 6. Commit, release y CI remoto
 
-- **Commit certificado (`main`):** [`079309a63a7e765823b15e30a46b613fd81a5984`](https://github.com/lachenmann/tratado-integracion-lean/commit/079309a63a7e765823b15e30a46b613fd81a5984) (`TINT-LEAN-0002: certificacion completa del Capitulo 1 (23/23 nodos)`).
+- **Commit de código certificado (`main`):** [`079309a63a7e765823b15e30a46b613fd81a5984`](https://github.com/lachenmann/tratado-integracion-lean/commit/079309a63a7e765823b15e30a46b613fd81a5984) (`TINT-LEAN-0002: certificacion completa del Capitulo 1 (23/23 nodos)`).
+- **Commit etiquetado (`v0.2.0`):** [`54f8a268324dee7ee0b2162ec4a99a36b299a203`](https://github.com/lachenmann/tratado-integracion-lean/commit/54f8a268324dee7ee0b2162ec4a99a36b299a203) (`Lean CI` run [`47034683330`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47034683330) — **`PASS`**).
 - **GitHub Actions (`Lean CI`):** [`run 47034066965`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47034066965) — **`PASS`** (`2m5s`, build + `Audit.lean` + escaneo estático `0` violaciones + `git diff --exit-code` en pines).
-- **Estado de publicación:** `proof-review` (sin etiqueta ni release `v0.2.0` hasta cotejo semántico independiente y autorización autoral).
+- **Release pública:** [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0) (`status: closed`, `v1.0.0`).
+
+## 7. Cotejo semántico línea a línea (`PASS`)
+
+El revisor independiente completó el cotejo semántico 1-a-1 de `Archimedes.lean`, `Fermat.lean` y `BarrowDirichlet.lean` contra los 14 nodos cerrados de `TINT-C01 v1.0.0` (§§1.4–1.8) con dictamen **PASS (0 bloqueantes)**, dejando registradas cuatro notas transparentes de alcance:
+
+1. **`TINT-THM-00002` Parte (2) (`Archimedes.lean`):** únicamente requiere clausura bajo resta (`hF_sub`) sobre `F`, estrictamente más fuerte que exigir además clausura bajo suma.
+2. **`TINT-PRO-00006` (`Archimedes.lean`):** recibe explícitamente dos instancias `TINT_DEF_00001_AdmissibleArea` (para la sección circular `π_c (R² - x²)` y la sección constante `π_c R²` del cilindro) sobre `[-R, R]`.
+3. **`TINT-CEX-00002` (`Archimedes.lean`):** calcula las longitudes y perímetros directamente a partir de los vértices canónicos de `T₁` y `T₂` mediante `TINT_CEX_00002_segLength`.
+4. **`TINT-THM-00003` (`Fermat.lean`):** extiende `x ↦ x^α` por `0` fuera de `[0, ∞)` (`TINT_THM_00003_powerFun`) para tiparla como `ℝ → ℝ` manteniendo coincidencia exacta sobre `[0, a]`.

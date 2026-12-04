@@ -1,18 +1,20 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Unreleased] — 2026-12-03 (`TINT-LEAN-0002` + `TINT-LEAN-0003`, `proof-review`)
+## [Unreleased] — 2026-12-03 (`TINT-LEAN-0003`, `proof-review`)
 
 ### Añadido (`TINT-LEAN-0003` — Núcleo Cauchy–Darboux del Capítulo 2, §§2.2–2.3.5)
 - Módulo `TratadoIntegracion/Chapter2/Partitions.lean` certificando 3 nodos de §2.2 (`TINT-DEF-00003`, `TINT-LEM-00003`, `TINT-THM-00005`; 19 declaraciones, incluyendo particiones vía `Finset.orderEmbOfFin`, refinamiento común único, reagrupación `sum_regroup`, teorema de Cauchy vía Heine–Cantor y realización de `TINT_DEF_00001_AdditiveAreaFamily` sobre `C([a, b])`).
 - Módulo `TratadoIntegracion/Chapter2/Darboux.lean` certificando 5 nodos de §§2.3.1–2.3.5 (`TINT-DEF-00004`, `TINT-PRO-00009`, `TINT-DEF-00005`, `TINT-NOT-00002`, `TINT-THM-00006`; 15 declaraciones).
 - Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **89 declaraciones** (`31` nodos: `23/23` C01 + `8/24` C02; `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0003.md` (`status: proof-review`).
 
-### Añadido (`TINT-LEAN-0002` — Cierre del Capítulo 1, §§1.4–1.8)
+## [0.2.0] — 2026-12-03 (`TINT-LEAN-0002`, `closed v1.0.0`)
+
+### Añadido
 - Módulo `TratadoIntegracion/Chapter1/Archimedes.lean` certificando 4 nodos de §§1.4–1.5 (`TINT-PRO-00005`, `TINT-THM-00002`, `TINT-PRO-00006`, `TINT-CEX-00002`; 12 declaraciones).
 - Módulo `TratadoIntegracion/Chapter1/Fermat.lean` certificando 4 nodos de §1.6 (`TINT-DEF-00002`, `TINT-PRO-00007`, `TINT-LEM-00002`, `TINT-THM-00003`; 17 declaraciones, construcción propia de raíces `q`-ésimas y potencias racionales sin `Real.rpow`).
 - Módulo `TratadoIntegracion/Chapter1/BarrowDirichlet.lean` certificando 6 nodos de §§1.7–1.8 (`TINT-THM-00004`, `TINT-NOT-00001`, `TINT-COR-00002`, `TINT-CEX-00003`, `TINT-EXA-00001`, `TINT-PRO-00008`; 11 declaraciones).
-- Completado el **Capítulo 1 (`23/23` nodos, `55` declaraciones)** auditado en `TratadoIntegracion/Audit.lean` (`0` violaciones estáticas, `0` warnings).
-- Acta técnica de checkpoint `docs/checkpoints/TINT-LEAN-0002.md` (`status: proof-review`, sin etiqueta ni release hasta cotejo semántico independiente).
+- Completado y cerrado el **Capítulo 1 (`23/23` nodos, `55` declaraciones)** auditado en `TratadoIntegracion/Audit.lean` (`0` violaciones estáticas, `0` warnings, cotejo semántico línea a línea PASS; commit `54f8a268324dee7ee0b2162ec4a99a36b299a203`, release `v0.2.0`).
+- Acta técnica de checkpoint `docs/checkpoints/TINT-LEAN-0002.md` (`status: closed`, `v1.0.0`).
 
 ## [0.1.0] — 2026-12-02 (`TINT-LEAN-0001`)
 

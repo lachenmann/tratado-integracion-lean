@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | `v0.1.0` (`TINT-LEAN-0001`, 9 nodos C01) |
-| Checkpoints activos (`proof-review`) | `TINT-LEAN-0002` (C01 completo **23/23**, [acta](docs/checkpoints/TINT-LEAN-0002.md)) + `TINT-LEAN-0003` (C02 núcleo Cauchy–Darboux **8/24**, [acta](docs/checkpoints/TINT-LEAN-0003.md)); **31 nodos / 89 declaraciones** totales |
+| Última release cerrada | [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0) (`TINT-LEAN-0002` `closed v1.0.0`, Capítulo 1 completo **23/23 nodos**, 55 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0002.md)) |
+| Checkpoint activo (`proof-review`) | `TINT-LEAN-0003` (C02 núcleo Cauchy–Darboux **8/24**, [acta](docs/checkpoints/TINT-LEAN-0003.md)); **31 nodos / 89 declaraciones** totales |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -38,7 +38,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-DEF-00001` | §1.3.4 | `Chapter1/Exhaustion.lean` | `TINT_DEF_00001_AdmissibleArea`, `_AdditiveAreaFamily` | `none` |
 | `TINT-PRO-00004` | §1.3.5 | `Chapter1/Exhaustion.lean` | `TINT_PRO_00004_finite_additivity`, `_abs_bound`, `_const`, `_locality` | `none` |
 
-### `TINT-LEAN-0002` (`proof-review` — §§1.4–1.8)
+### `TINT-LEAN-0002` (`closed`, `v0.2.0` — §§1.4–1.8)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
