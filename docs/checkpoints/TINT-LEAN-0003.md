@@ -108,4 +108,6 @@ Todas las **130 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2) depend
 
 ## 6. Commit y CI remoto
 
-- Se completará tras el push a `main` y la verificación en verde de `Lean CI`.
+- **Commit certificado (`main`, código + auditoría):** [`5be3f401068fe6f50a12aa10f4b9123b6abd098b`](https://github.com/lachenmann/tratado-integracion-lean/commit/5be3f401068fe6f50a12aa10f4b9123b6abd098b) (`TINT-LEAN-0003: certificacion completa del Capitulo 2 (24/24 nodos)`).
+- **Flujo `Lean CI`:** [Run `47247584032` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47247584032) (`conclusion: success`, `0` errores, `0` warnings, `0` violaciones estáticas, `0` `sorryAx`).
+- **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.2.0`).
