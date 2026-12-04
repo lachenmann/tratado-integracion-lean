@@ -11,9 +11,11 @@ import TratadoIntegracion.Chapter2.Pathologies
 import TratadoIntegracion.Chapter2.FTC
 import TratadoIntegracion.Chapter3.OscillationMeasureZero
 import TratadoIntegracion.Chapter3.LebesgueVitaliCantor
+import TratadoIntegracion.Chapter3.MultipleRiemann
+import TratadoIntegracion.Chapter3.RiemannStieltjes
 
 /-!
-# Auditoría metateórica de axiomas — Capítulos 1–2 completos y Capítulo 3 §§3.2–3.3 (`TINT-LEAN-0001`–`0004`)
+# Auditoría metateórica de axiomas — Capítulos 1–3 completos (`TINT-LEAN-0001`–`0004`)
 
 Ejecutar con:
 
@@ -217,3 +219,79 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantor_uncountable
 #print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantorIndicator
 #print axioms TratadoIntegracion.Chapter3.TINT_PRO_00015_cantorIndicator_properties
+
+-- Capítulo 3, Sección 3.4: Integral múltiple de Riemann, Fubini y contenido de Peano–Jordan
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_Rect
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_ballInf
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_ProdPartition
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_SubIdx
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_subRect
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_Refines
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_subInf
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_subSup
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_lowerSum
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_upperSum
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_lowerIntegral
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_upperIntegral
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_RiemannSet
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_integral
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_vol_decomp
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_darboux_bounds
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_refinement_mono
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_lower_le_upper
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_darboux_criterion
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_add
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_smul
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_PRO_00016_mono
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_THM_00014_prodRect
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_THM_00014_section
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_THM_00014_fubini
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00009_boundary
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00009_HasContentZeroN
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00009_extZero
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00009_indicator
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00009_JordanMeasurable
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00009_jordanContent
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_THM_00015_enclosing_independent
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_THM_00015_jordanMeasurable_iff_boundary_contentZero
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_CEX_00008_unitSquare
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_CEX_00008_ratSquare
+#print axioms TratadoIntegracion.Chapter3.MultipleRiemann.TINT_CEX_00008_ratSquare_not_jordanMeasurable
+
+-- Capítulo 3, Sección 3.5: Integral de Riemann–Stieltjes y funciones de variación acotada
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00010_rsSum
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00010_HasRSIntegral
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00010_RSIntegrable
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00010_rsIntegral
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00010_dsLowerSum
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00010_dsUpperSum
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_unique
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_zero_fun
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_const_integrator
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_add_left
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_smul_left
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_add_right
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_smul_right
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_ds_criterion
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00017_id_eq_riemann
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_THM_00016_continuous_integrable
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_THM_00016_reduction_C1
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_THM_00016_stepIntegrator
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_THM_00016_step_mass
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_THM_00017_integration_by_parts
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00011_partitionVar
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00011_IsBV
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00011_totalVar
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_DEF_00011_totalVar_self
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00018_bounded
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00018_monotone_bv
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00018_antitone_bv
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00018_lipschitz_bv
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00018_add
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00018_smul
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_PRO_00018_interval_additivity
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_THM_00018_jordan_decomposition
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_THM_00018_continuous_bv_integrable
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_CEX_00009_stepRight
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_CEX_00009_stepLeft
+#print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_CEX_00009_common_discontinuity_and_contrast

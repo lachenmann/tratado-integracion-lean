@@ -2,10 +2,12 @@
 
 ## [Unreleased] — 2026-12-04 (`TINT-LEAN-0004`, `proof-review`)
 
-### Añadido (`TINT-LEAN-0004` — Arranque del Capítulo 3, §§3.2–3.3, `10/24` nodos, `proof-review`)
+### Añadido (`TINT-LEAN-0004` — Certificación completa del Capítulo 3, §§3.2–3.5, `24/24` nodos, `proof-review`)
 - Módulo `TratadoIntegracion/Chapter3/OscillationMeasureZero.lean` certificando 6 nodos de §3.2 (`TINT-DEF-00006`, `TINT-PRO-00013`, `TINT-DEF-00007`, `TINT-PRO-00014`, `TINT-CEX-00007`, `TINT-LEM-00005` [`AC_omega`]; 24 declaraciones, sin importaciones de `MeasureTheory`).
 - Módulo `TratadoIntegracion/Chapter3/LebesgueVitaliCantor.lean` certificando 4 nodos de §3.3 (`TINT-THM-00013` [`AC_omega`], `TINT-COR-00004` [`AC_omega`], `TINT-EXA-00003`, `TINT-PRO-00015`; 11 declaraciones, incluyendo la no numerabilidad de Cantor por recursión determinista y la integrabilidad directa de `1_C` por Darboux sin `AC_omega`).
-- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **165 declaraciones** (`57` nodos: `23/23` C01 + `24/24` C02 + `10/24` C03; `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0004.md` (`v0.1.0`, `status: proof-review`).
+- Módulo `TratadoIntegracion/Chapter3/MultipleRiemann.lean` certificando 6 nodos de §3.4 (`TINT-DEF-00008`, `TINT-PRO-00016`, `TINT-THM-00014` [Fubini], `TINT-DEF-00009`, `TINT-THM-00015` [caracterización de Peano–Jordan], `TINT-CEX-00008`; 36 declaraciones, `choice-use: none`).
+- Módulo `TratadoIntegracion/Chapter3/RiemannStieltjes.lean` certificando 8 nodos de §3.5 (`TINT-DEF-00010`, `TINT-PRO-00017`, `TINT-THM-00016`, `TINT-THM-00017` [partes], `TINT-DEF-00011`, `TINT-PRO-00018`, `TINT-THM-00018` [Jordan + BV], `TINT-CEX-00009`; 36 declaraciones, `choice-use: none`).
+- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **237 declaraciones** (`71` nodos: `23/23` C01 + `24/24` C02 + `24/24` C03; `TOTAL=237 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0004.md` (`v0.2.0`, `status: proof-review`).
 
 ## [0.3.0] — 2026-12-04 (`TINT-LEAN-0003`, `closed v1.0.0`)
 

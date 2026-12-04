@@ -1,34 +1,36 @@
 ---
-title: "Checkpoint TINT-LEAN-0004 — Capítulo 3 §§3.2–3.3 (Oscilación, medida nula, Lebesgue–Vitali y Cantor, 10/24 nodos)"
+title: "Checkpoint TINT-LEAN-0004 — Capítulo 3 completo (24/24 nodos, §§3.2–3.5)"
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0004"
-version: "0.1.0"
+version: "0.2.0"
 status: "proof-review"
-date: "2026-12-03"
+date: "2026-12-04"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
 mathlib-revision: "520045ab14e26149ee970e2e617ca04b09bde5d6"
-canonical-target: "TINT-C03 v1.0.0 (closed, §§3.2–3.3)"
+canonical-target: "TINT-C03 v1.0.0 (closed, completo §§3.2–3.5)"
 ---
 
-# `TINT-LEAN-0004` — Capítulo 3 §§3.2–3.3 (`10/24` nodos)
+# `TINT-LEAN-0004` — Capítulo 3 completo (`24/24` nodos)
 
 ## 1. Alcance y estado
 
-- **Estado:** `proof-review` (pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre / release; última release estable: [`v0.2.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.2.0)).
-- **Base previa:**
+- **Estado:** `proof-review` (pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre / release; última release estable: [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0)).
+- **Base previa cerrada:**
   - `TINT-LEAN-0001` (`v0.1.0`) + `TINT-LEAN-0002` (`closed v1.0.0`, release `v0.2.0`): Capítulo 1 completo (`23/23` nodos, `55` declaraciones).
-  - `TINT-LEAN-0003` (`proof-review`, commit `5be3f401068fe6f50a12aa10f4b9123b6abd098b`, CI run `47247584032` PASS): Capítulo 2 completo (`24/24` nodos, `75` declaraciones).
-- **Aporte de `TINT-LEAN-0004` (arranque del Capítulo 3, §§3.2–3.3):** certificación de **10/24 nodos** de `TINT-C03 v1.0.0` en dos módulos nuevos (`35` declaraciones nuevas; **57 nodos / 165 declaraciones acumuladas** en el repositorio):
+  - `TINT-LEAN-0003` (`closed v1.0.0`, release `v0.3.0`, commit `6a3e9ac6e51286914181cbd8881d009edfe17208`, CI run `47248117972` PASS): Capítulo 2 completo (`24/24` nodos, `75` declaraciones).
+- **Aporte completo de `TINT-LEAN-0004` (Capítulo 3 completo, §§3.2–3.5):** certificación de los **24/24 nodos** de `TINT-C03 v1.0.0` en cuatro módulos (`107` declaraciones en C03; **71 nodos / 237 declaraciones acumuladas** en el repositorio):
   1. `TratadoIntegracion/Chapter3/OscillationMeasureZero.lean` (§3.2, 6 nodos, 24 declaraciones)
   2. `TratadoIntegracion/Chapter3/LebesgueVitaliCantor.lean` (§3.3, 4 nodos, 11 declaraciones)
-- **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral` o `MeasureTheory.Integral` (las series de longitudes para la medida nula elemental se formulan íntegramente con `Summable` y `tsum` reales sobre `ℝ`, sin `ENNReal` ni medida de Lebesgue de Mathlib); `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
+  3. `TratadoIntegracion/Chapter3/MultipleRiemann.lean` (§3.4, 6 nodos, 36 declaraciones)
+  4. `TratadoIntegracion/Chapter3/RiemannStieltjes.lean` (§3.5, 8 nodos, 36 declaraciones)
+- **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral` o `MeasureTheory.Integral` (las series de longitudes para medida nula elemental, la integral múltiple sobre rectángulos de `ℝⁿ`, Fubini, el contenido de Peano–Jordan, Riemann–Stieltjes por refinamiento y la variación total en `BV([a, b])` se construyen íntegramente sobre `ℝ` y las particiones propias de `TINT`); `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
 - **Auditoría explícita de elección (`DQA-18`):** se preserva la separación estricta entre `set-theoretic-choice` (`choice-use` del tratado objeto) y `lean-meta-axioms`:
-  - **`set-theoretic-choice: AC_omega` (3 nodos):** `TINT-LEM-00005` (unión numerable de conjuntos de medida nula elemental), `TINT-THM-00013` (dirección `→` de Lebesgue–Vitali vía `TINT-LEM-00005`) y `TINT-COR-00004` (heredado de `TINT-THM-00013`).
-  - **`set-theoretic-choice: none` (7 nodos):** `TINT-DEF-00006`, `TINT-PRO-00013`, `TINT-DEF-00007`, `TINT-PRO-00014`, `TINT-CEX-00007`, `TINT-EXA-00003` y `TINT-PRO-00015` (incluyendo la no numerabilidad de Cantor por recursión determinista y la integrabilidad directa de `1_C` por Darboux sin invocar `TINT-THM-00013`).
+  - **`set-theoretic-choice: AC_omega` (exactamente 3 nodos):** `TINT-LEM-00005` (unión numerable de conjuntos de medida nula elemental), `TINT-THM-00013` (dirección `→` de Lebesgue–Vitali vía `TINT-LEM-00005`) y `TINT-COR-00004` (heredado de `TINT-THM-00013`).
+  - **`set-theoretic-choice: none` (21 nodos):** `TINT-DEF-00006`, `TINT-PRO-00013`, `TINT-DEF-00007`, `TINT-PRO-00014`, `TINT-CEX-00007`, `TINT-EXA-00003`, `TINT-PRO-00015`, todos los 6 nodos de §3.4 (`TINT-DEF-00008`, `TINT-PRO-00016`, `TINT-THM-00014`, `TINT-DEF-00009`, `TINT-THM-00015`, `TINT-CEX-00008`) y todos los 8 nodos de §3.5 (`TINT-DEF-00010`, `TINT-PRO-00017`, `TINT-THM-00016`, `TINT-THM-00017`, `TINT-DEF-00011`, `TINT-PRO-00018`, `TINT-THM-00018`, `TINT-CEX-00009`).
 
-## 2. Mapa 1-a-1 de nodos certificados en `TINT-LEAN-0004` (`10/24` nodos de C03)
+## 2. Mapa 1-a-1 de nodos certificados en `TINT-LEAN-0004` (`24/24` nodos de C03)
 
 | `result-id` | Localizador `TINT-C03` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` | `lean-meta-axioms` |
 |---|---|---|---|---|---|
@@ -42,41 +44,56 @@ canonical-target: "TINT-C03 v1.0.0 (closed, §§3.2–3.3)"
 | `TINT-COR-00004` | §3.3.2 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_COR_00004_comp_continuous`, `_div` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
 | `TINT-EXA-00003` | §3.3.3 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_EXA_00003_cantorStage`, `_cantorSet` | `none` | `[propext, Classical.choice, Quot.sound]` |
 | `TINT-PRO-00015` | §3.3.4 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_PRO_00015_cantorLeft`, `_cantor_structure`, `_cantor_contentZero`, `_cantor_uncountable`, `_cantorIndicator`, `_cantorIndicator_properties` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-DEF-00008` | §3.4.1 | `Chapter3/MultipleRiemann.lean` | `TINT_DEF_00008_Rect`, `_ballInf`, `_ProdPartition`, `_SubIdx`, `_subRect`, `_Refines`, `_subInf`, `_subSup`, `_lowerSum`, `_upperSum`, `_lowerIntegral`, `_upperIntegral`, `_RiemannSet`, `_integral` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-PRO-00016` | §3.4.2 | `Chapter3/MultipleRiemann.lean` | `TINT_PRO_00016_vol_decomp`, `_darboux_bounds`, `_refinement_mono`, `_lower_le_upper`, `_darboux_criterion`, `_add`, `_smul`, `_mono` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00014` | §3.4.3 | `Chapter3/MultipleRiemann.lean` | `TINT_THM_00014_prodRect`, `_section`, `_fubini` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-DEF-00009` | §3.4.4 | `Chapter3/MultipleRiemann.lean` | `TINT_DEF_00009_boundary`, `_HasContentZeroN`, `_extZero`, `_indicator`, `_JordanMeasurable`, `_jordanContent` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00015` | §3.4.5 | `Chapter3/MultipleRiemann.lean` | `TINT_THM_00015_enclosing_independent`, `_jordanMeasurable_iff_boundary_contentZero` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-CEX-00008` | §3.4.6 | `Chapter3/MultipleRiemann.lean` | `TINT_CEX_00008_unitSquare`, `_ratSquare`, `_ratSquare_not_jordanMeasurable` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-DEF-00010` | §3.5.1 | `Chapter3/RiemannStieltjes.lean` | `TINT_DEF_00010_rsSum`, `_HasRSIntegral`, `_RSIntegrable`, `_rsIntegral`, `_dsLowerSum`, `_dsUpperSum` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-PRO-00017` | §3.5.2 | `Chapter3/RiemannStieltjes.lean` | `TINT_PRO_00017_unique`, `_zero_fun`, `_const_integrator`, `_add_left`, `_smul_left`, `_add_right`, `_smul_right`, `_ds_criterion`, `_id_eq_riemann` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00016` | §3.5.3 | `Chapter3/RiemannStieltjes.lean` | `TINT_THM_00016_continuous_integrable`, `_reduction_C1`, `_stepIntegrator`, `_step_mass` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00017` | §3.5.4 | `Chapter3/RiemannStieltjes.lean` | `TINT_THM_00017_integration_by_parts` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-DEF-00011` | §3.5.5 | `Chapter3/RiemannStieltjes.lean` | `TINT_DEF_00011_partitionVar`, `_IsBV`, `_totalVar`, `_totalVar_self` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-PRO-00018` | §3.5.6 | `Chapter3/RiemannStieltjes.lean` | `TINT_PRO_00018_bounded`, `_monotone_bv`, `_antitone_bv`, `_lipschitz_bv`, `_add`, `_smul`, `_interval_additivity` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00018` | §3.5.7 | `Chapter3/RiemannStieltjes.lean` | `TINT_THM_00018_jordan_decomposition`, `_continuous_bv_integrable` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-CEX-00009` | §3.5.8 | `Chapter3/RiemannStieltjes.lean` | `TINT_CEX_00009_stepRight`, `_stepLeft`, `_common_discontinuity_and_contrast` | `none` | `[propext, Classical.choice, Quot.sound]` |
 
 ## 3. Notas de diseño y fidelidad semántica
 
 1. **Medida nula elemental pura sobre `ℝ` (`OscillationMeasureZero.lean`):** `TINT_DEF_00007_HasElementalMeasureZero` usa directamente familias `(a b : ℕ → ℝ)` con `a j < b j`, `Summable (fun j => b j - a j)` y `∑' j, (b j - a j) < ε`; en `TINT-LEM-00005` el reordenamiento diagonal emplea `Nat.pair` / `Nat.unpair` con cota finita por cajas `Finset.range (K + 1) ×ˢ Finset.range (J + 1)` y `summable_of_sum_range_le`.
-2. **Suficiencia de Lebesgue–Vitali (`TINT-THM-00013`):** construye directamente la partición `P` en `TINT_DEF_00003_Partition hab` reuniendo `{a, b}` y los extremos en `[a, b]` del cubrimiento abierto finito `U` de `D_η` y del subcubrimiento finito de `F = [a, b] \ U`, clasificando cada subintervalo por su punto medio y acotando las anchuras en cada `(u_j, v_j)` mediante telescopía (`sum_widths_contained_in`).
-3. **Conjunto ternario de Cantor sin `AC_omega` (`TINT-EXA-00003`, `TINT-PRO-00015`):** `TINT_EXA_00003_cantorStage` reproduce exactamente la recursión afín `C_{n+1} = (C_n / 3) ∪ ((2 + C_n) / 3)`; la no numerabilidad se demuestra por recursión determinista `cantorAvoidLeft` de intervalos cerrados encajados y `sSup`; la integrabilidad de `1_C` con `∫_0^1 1_C = 0` se prueba directamente por el criterio de Darboux sin invocar `TINT-THM-00013`.
+2. **Suficiencia de Lebesgue–Vitali y Cantor sin `AC_omega` (`LebesgueVitaliCantor.lean`):** `TINT_THM_00013_lebesgue_vitali` construye explícitamente la partición en `TINT_DEF_00003_Partition hab`; en `TINT_PRO_00015` la no numerabilidad de Cantor se prueba por recursión determinista `cantorAvoidLeft` y la integrabilidad de `1_C` directamente por Darboux sin invocar `TINT-THM-00013`.
+3. **Integral múltiple, Fubini y contenido de Peano–Jordan (`MultipleRiemann.lean`):** los rectángulos `TINT_DEF_00008_Rect n` operan sobre `Fin n → ℝ` con particiones producto `∀ i : Fin n, TINT_DEF_00003_Partition ...`; Fubini (`TINT_THM_00014_fubini`) prueba el encierro exacto de las sumas inferiores/superiores de la integral inferior/superior parcial sobre `Q₁ × Q₂`; `TINT_THM_00015` demuestra la independencia del rectángulo envolvente (mediante restricción de particiones por coordenadas) y la equivalencia exacta `JordanMeasurable E ↔ HasContentZeroN (boundary E)` (usando el recorte `Q_δ` para la frontera contenida en rectángulos abiertos); `TINT_CEX_00008` acredita que `([0,1] ∩ ℚ)²` es acotado, numerable y no Jordan-medible.
+4. **Riemann–Stieltjes y variación acotada (`RiemannStieltjes.lean`):** `TINT_DEF_00010_HasRSIntegral` formaliza la definición por refinamiento (dirección de filtros sobre particiones); `TINT_PRO_00017` cubre unicidad, bilinealidad, reducción `α = id` y equivalencia de Darboux–Stieltjes para integradores monótonos; `TINT_THM_00016` prueba existencia para continuas (vía Heine–Cantor), reducción `C¹` (vía TVM) y masa puntual en `H_c`; `TINT_THM_00017` formaliza la integración por partes mediante la partición refinada `Q = P ∪ {ξ_k}` y la identidad exacta de suma por partes de Abel; `TINT_DEF_00011`, `TINT_PRO_00018` y `TINT_THM_00018` demuestran la aditividad de `V_a^b(α)`, la descomposición de Jordan `α = α₁ - α₂` con `α₁(x) = V_a^x(α)` y la integrabilidad de toda continua respecto de cualquier `α ∈ BV([a, b])`; `TINT_CEX_00009` prueba simultáneamente la no integrabilidad con discontinuidad común en `1/2`, la integrabilidad por refinamiento con salto unilateral (`∫ H̃ dH = 0`) y la falla del criterio de malla pequeña (`E_{2m+1}`).
 
 ## 4. Evidencia de compilación, auditoría y escaneo estático
 
 ### 4.1. `lake build`
 
 ```text
-✔ [1716/1716] Built TratadoIntegracion.Chapter3.OscillationMeasureZero (19s)
-✔ [2216/2219] Built TratadoIntegracion.Chapter3.LebesgueVitaliCantor (21s)
-ℹ [2217/2219] Built TratadoIntegracion.Audit (16s)
-✔ [2218/2219] Built TratadoIntegracion (16s)
-Build completed successfully (2219 jobs).
+✔ [1891/1891] Built TratadoIntegracion.Chapter3.MultipleRiemann (35s)
+✔ [2212/2212] Built TratadoIntegracion.Chapter3.RiemannStieltjes (23s)
+ℹ [2225/2227] Built TratadoIntegracion.Audit (16s)
+✔ [2226/2227] Built TratadoIntegracion (16s)
+Build completed successfully (2227 jobs).
 ```
 
 ### 4.2. Auditoría de axiomas, escaneo estático y pines
 
 ```text
-TOTAL=165 BAD=0 SORRY_AX=0
-Static scan checked 13 files: 0 violations.
+TOTAL=237 BAD=0 SORRY_AX=0
+Static scan checked 16 files: 0 violations.
 PIN_DIFF_EXIT=0
 ```
 
-Todas las **165 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2 + 35 del Capítulo 3 §§3.2–3.3) dependen exclusivamente de `[propext, Classical.choice, Quot.sound]`, con `0` apariciones de `sorryAx` ni axiomas locales.
+Todas las **237 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2 + 107 del Capítulo 3) dependen exclusivamente de `[propext, Classical.choice, Quot.sound]`, con `0` apariciones de `sorryAx` ni axiomas locales.
 
 ## 5. Hashes SHA-256 de fuentes Lean
 
 | Archivo | SHA-256 |
 |---|---|
-| `TratadoIntegracion.lean` | `102f23f8562c6f52e3467c8f7ec203d1d204ac77094269af072ee61a3ba83c10` |
-| `TratadoIntegracion/Audit.lean` | `a286bcf8db6aa795e5d3facb17b2b8c3ea64e7cb4541264df33e012486dd0752` |
+| `TratadoIntegracion.lean` | `b72cf70452159ecb2c851bf62a742d0d00e0f2d512c579be9db394a83b54a816` |
+| `TratadoIntegracion/Audit.lean` | `de5c07da0f2dd8aff80a8aff61a8fa1f941510281d190377fd883d0d00fd3f37` |
 | `TratadoIntegracion/Chapter1/PowerSums.lean` | `0c8663c40b7c59506a7c7b7d1263190e4301a8d311d77a31d2b8f88af91665e1` |
 | `TratadoIntegracion/Chapter1/Exhaustion.lean` | `10c112b6c22dbf6fe552eacdc563ea9debd165922a8b5c5e94fdd0e933b676b5` |
 | `TratadoIntegracion/Chapter1/Archimedes.lean` | `e768793ab8a8750c0ea012d87faa9da1c8c221c0e3d1dfc91ca34e19a395505f` |
@@ -90,9 +107,11 @@ Todas las **165 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2 + 35 de
 | `TratadoIntegracion/Chapter2/FTC.lean` | `8d1deedd2ae4127641b1c6ac235dfb7ee654a852d5c3eb888bfb6d0bbf70e61f` |
 | `TratadoIntegracion/Chapter3/OscillationMeasureZero.lean` | `90e40a30cb6dbc4848d98711e8cf616a009f62bc3a920a0eb3cff07cae3fc1c6` |
 | `TratadoIntegracion/Chapter3/LebesgueVitaliCantor.lean` | `f6c000222d9fe3127c99f30cea18a9dadd40b7e93389c6664cf1aa06689e78aa` |
+| `TratadoIntegracion/Chapter3/MultipleRiemann.lean` | `29eafd5452760c08e2d74395c7ec2f8b2ecc07f8142850426182c9e8c5463b2c` |
+| `TratadoIntegracion/Chapter3/RiemannStieltjes.lean` | `aa67e036963ecffa8a6c4d42ecfc2de9390e61cd73f78f20bdb884a70084e72d` |
 
 ## 6. Commit y CI remoto
 
-- **Commit certificado (`main`, código + auditoría):** [`b9f327e22fea552188767dab484ce4740ae377dc`](https://github.com/lachenmann/tratado-integracion-lean/commit/b9f327e22fea552188767dab484ce4740ae377dc) (`TINT-LEAN-0004: Capitulo 3 §§3.2-3.3 (oscilacion, medida nula, Lebesgue-Vitali y Cantor, 10/24 nodos)`, integrado vía `merge --ff-only` desde `wip/tint-lean-0004`).
-- **Flujo `Lean CI`:** [Run `47250125491` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47250125491) (`conclusion: success`, `0` errores, `0` warnings, `0` violaciones estáticas, `0` `sorryAx`).
-- **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.2.0`).
+- **Commit previo (§§3.2–3.3, `10/24`):** [`b9f327e22fea552188767dab484ce4740ae377dc`](https://github.com/lachenmann/tratado-integracion-lean/commit/b9f327e22fea552188767dab484ce4740ae377dc) ([Run `47250125491` — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47250125491)).
+- **Commit certificado (`main`, Capítulo 3 completo `24/24`):** *(se registra tras el push y verificación de `Lean CI`)*.
+- **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.3.0`).

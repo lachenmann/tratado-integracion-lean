@@ -11,4 +11,6 @@ import TratadoIntegracion.Chapter2.Pathologies
 import TratadoIntegracion.Chapter2.FTC
 import TratadoIntegracion.Chapter3.OscillationMeasureZero
 import TratadoIntegracion.Chapter3.LebesgueVitaliCantor
+import TratadoIntegracion.Chapter3.MultipleRiemann
+import TratadoIntegracion.Chapter3.RiemannStieltjes
 import TratadoIntegracion.Audit

@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0) (`TINT-LEAN-0001..0003` `closed v1.0.0`, Capítulos 1 y 2 completos **47/47 nodos**, 130 declaraciones; [acta C02](docs/checkpoints/TINT-LEAN-0003.md)) |
-| Checkpoint activo (`proof-review`) | `TINT-LEAN-0004` (Capítulo 3 §§3.2–3.3 **10/24 nodos**, 35 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0004.md)); **57 nodos / 165 declaraciones** totales |
+| Checkpoint activo (`proof-review`) | `TINT-LEAN-0004` (Capítulo 3 completo **24/24 nodos**, 107 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0004.md)); **71 nodos / 237 declaraciones** totales |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -86,7 +86,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00011` | §2.6.3 | `Chapter2/FTC.lean` | `TINT_THM_00011_integration_by_parts` | `none` |
 | `TINT-THM-00012` | §2.6.4 | `Chapter2/FTC.lean` | `TINT_THM_00012_change_of_variables` | `none` |
 
-## Nodos certificados — Capítulo 3 §§3.2–3.3 (`10/24` nodos, `TINT-LEAN-0004`, `proof-review`)
+## Nodos certificados — Capítulo 3 (`24/24` nodos, `TINT-LEAN-0004`, `proof-review`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
@@ -100,6 +100,20 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-COR-00004` | §3.3.2 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_COR_00004_comp_continuous`, `_div` | **`AC_omega`** |
 | `TINT-EXA-00003` | §3.3.3 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_EXA_00003_cantorStage`, `_cantorSet` | `none` |
 | `TINT-PRO-00015` | §3.3.4 | `Chapter3/LebesgueVitaliCantor.lean` | `TINT_PRO_00015_cantorLeft`, `_cantor_structure`, `_cantor_contentZero`, `_cantor_uncountable`, `_cantorIndicator`, `_cantorIndicator_properties` | `none` |
+| `TINT-DEF-00008` | §3.4.1 | `Chapter3/MultipleRiemann.lean` | `TINT_DEF_00008_Rect`, `_ballInf`, `_ProdPartition`, `_SubIdx`, `_subRect`, `_Refines`, `_subInf`, `_subSup`, `_lowerSum`, `_upperSum`, `_lowerIntegral`, `_upperIntegral`, `_RiemannSet`, `_integral` | `none` |
+| `TINT-PRO-00016` | §3.4.2 | `Chapter3/MultipleRiemann.lean` | `TINT_PRO_00016_vol_decomp`, `_darboux_bounds`, `_refinement_mono`, `_lower_le_upper`, `_darboux_criterion`, `_add`, `_smul`, `_mono` | `none` |
+| `TINT-THM-00014` | §3.4.3 | `Chapter3/MultipleRiemann.lean` | `TINT_THM_00014_prodRect`, `_section`, `_fubini` | `none` |
+| `TINT-DEF-00009` | §3.4.4 | `Chapter3/MultipleRiemann.lean` | `TINT_DEF_00009_boundary`, `_HasContentZeroN`, `_extZero`, `_indicator`, `_JordanMeasurable`, `_jordanContent` | `none` |
+| `TINT-THM-00015` | §3.4.5 | `Chapter3/MultipleRiemann.lean` | `TINT_THM_00015_enclosing_independent`, `_jordanMeasurable_iff_boundary_contentZero` | `none` |
+| `TINT-CEX-00008` | §3.4.6 | `Chapter3/MultipleRiemann.lean` | `TINT_CEX_00008_unitSquare`, `_ratSquare`, `_ratSquare_not_jordanMeasurable` | `none` |
+| `TINT-DEF-00010` | §3.5.1 | `Chapter3/RiemannStieltjes.lean` | `TINT_DEF_00010_rsSum`, `_HasRSIntegral`, `_RSIntegrable`, `_rsIntegral`, `_dsLowerSum`, `_dsUpperSum` | `none` |
+| `TINT-PRO-00017` | §3.5.2 | `Chapter3/RiemannStieltjes.lean` | `TINT_PRO_00017_unique`, `_zero_fun`, `_const_integrator`, `_add_left`, `_smul_left`, `_add_right`, `_smul_right`, `_ds_criterion`, `_id_eq_riemann` | `none` |
+| `TINT-THM-00016` | §3.5.3 | `Chapter3/RiemannStieltjes.lean` | `TINT_THM_00016_continuous_integrable`, `_reduction_C1`, `_stepIntegrator`, `_step_mass` | `none` |
+| `TINT-THM-00017` | §3.5.4 | `Chapter3/RiemannStieltjes.lean` | `TINT_THM_00017_integration_by_parts` | `none` |
+| `TINT-DEF-00011` | §3.5.5 | `Chapter3/RiemannStieltjes.lean` | `TINT_DEF_00011_partitionVar`, `_IsBV`, `_totalVar`, `_totalVar_self` | `none` |
+| `TINT-PRO-00018` | §3.5.6 | `Chapter3/RiemannStieltjes.lean` | `TINT_PRO_00018_bounded`, `_monotone_bv`, `_antitone_bv`, `_lipschitz_bv`, `_add`, `_smul`, `_interval_additivity` | `none` |
+| `TINT-THM-00018` | §3.5.7 | `Chapter3/RiemannStieltjes.lean` | `TINT_THM_00018_jordan_decomposition`, `_continuous_bv_integrable` | `none` |
+| `TINT-CEX-00009` | §3.5.8 | `Chapter3/RiemannStieltjes.lean` | `TINT_CEX_00009_stepRight`, `_stepLeft`, `_common_discontinuity_and_contrast` | `none` |
 
 ## Reproducibilidad local
 
