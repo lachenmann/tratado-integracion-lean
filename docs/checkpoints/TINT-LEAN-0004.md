@@ -113,5 +113,6 @@ Todas las **237 declaraciones** (55 del Capítulo 1 + 75 del Capítulo 2 + 107 d
 ## 6. Commit y CI remoto
 
 - **Commit previo (§§3.2–3.3, `10/24`):** [`b9f327e22fea552188767dab484ce4740ae377dc`](https://github.com/lachenmann/tratado-integracion-lean/commit/b9f327e22fea552188767dab484ce4740ae377dc) ([Run `47250125491` — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47250125491)).
-- **Commit certificado (`main`, Capítulo 3 completo `24/24`):** *(se registra tras el push y verificación de `Lean CI`)*.
+- **Commit certificado (`main`, Capítulo 3 completo `24/24`):** [`8a90aacd0b0266ab1dfc6f8d96cc0c4829c3162f`](https://github.com/lachenmann/tratado-integracion-lean/commit/8a90aacd0b0266ab1dfc6f8d96cc0c4829c3162f) (`TINT-LEAN-0004: certificacion completa del Capitulo 3 (24/24 nodos)`).
+- **Flujo `Lean CI`:** [Run `47264638851` — **PASS**](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47264638851) (`conclusion: success`, `0` errores, `0` warnings, `0` violaciones estáticas, `TOTAL=237 BAD=0 SORRY_AX=0`).
 - **Release:** sin nueva etiqueta ni release todavía (`status: proof-review`, pendiente de cotejo semántico línea a línea independiente y autorización autoral; última release estable: `v0.3.0`).
