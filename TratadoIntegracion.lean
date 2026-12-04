@@ -13,4 +13,8 @@ import TratadoIntegracion.Chapter3.OscillationMeasureZero
 import TratadoIntegracion.Chapter3.LebesgueVitaliCantor
 import TratadoIntegracion.Chapter3.MultipleRiemann
 import TratadoIntegracion.Chapter3.RiemannStieltjes
+import TratadoIntegracion.Chapter4.UniformLimits
+import TratadoIntegracion.Chapter4.SmithVolterraCantor
+import TratadoIntegracion.Chapter4.QuadraticIncompleteness
+import TratadoIntegracion.Chapter4.Volterra
 import TratadoIntegracion.Audit

@@ -1,6 +1,13 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Unreleased] — 2026-12-04 (`TINT-LEAN-0004`, `proof-review`)
+## [Unreleased] — 2026-12-04 (`TINT-LEAN-0004` + `TINT-LEAN-0005`, `proof-review`)
+
+### Añadido (`TINT-LEAN-0005` — Certificación completa del Capítulo 4, §§4.2–4.5, `17/17` nodos — Parte I completa `88/88`, `proof-review`)
+- Módulo `TratadoIntegracion/Chapter4/UniformLimits.lean` certificando 3 nodos de §4.2 (`TINT-THM-00019`, `TINT-CEX-00010`, `TINT-CEX-00011`; 6 declaraciones, `choice-use: none`).
+- Módulo `TratadoIntegracion/Chapter4/SmithVolterraCantor.lean` certificando 2 nodos de §4.3 (`TINT-EXA-00004`, `TINT-PRO-00019`; 14 declaraciones, `choice-use: none`, sin `MeasureTheory`).
+- Módulo `TratadoIntegracion/Chapter4/QuadraticIncompleteness.lean` certificando 5 nodos de §4.4 (`TINT-DEF-00012`, `TINT-PRO-00020`, `TINT-LEM-00006`, `TINT-THM-00020`, `TINT-CEX-00012`; 15 declaraciones, `choice-use: none`).
+- Módulo `TratadoIntegracion/Chapter4/Volterra.lean` certificando 7 nodos de §4.5 (`TINT-DEF-00013`, `TINT-PRO-00021` [construcción propia de `sin`, `cos`, `π` desde series de potencias], `TINT-LEM-00007`, `TINT-DEF-00014`, `TINT-PRO-00022`, `TINT-THM-00021`, `TINT-COR-00005`; 17 declaraciones, `choice-use: none`).
+- Auditoría ampliada en `TratadoIntegracion/Audit.lean` a **289 declaraciones** (**88/88 nodos de la Parte I completa**: `23/23` C01 + `24/24` C02 + `24/24` C03 + `17/17` C04; `TOTAL=289 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `0` warnings) y acta técnica `docs/checkpoints/TINT-LEAN-0005.md` (`v0.1.0`, `status: proof-review`).
 
 ### Añadido (`TINT-LEAN-0004` — Certificación completa del Capítulo 3, §§3.2–3.5, `24/24` nodos, `proof-review`)
 - Módulo `TratadoIntegracion/Chapter3/OscillationMeasureZero.lean` certificando 6 nodos de §3.2 (`TINT-DEF-00006`, `TINT-PRO-00013`, `TINT-DEF-00007`, `TINT-PRO-00014`, `TINT-CEX-00007`, `TINT-LEM-00005` [`AC_omega`]; 24 declaraciones, sin importaciones de `MeasureTheory`).

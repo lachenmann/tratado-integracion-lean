@@ -13,9 +13,13 @@ import TratadoIntegracion.Chapter3.OscillationMeasureZero
 import TratadoIntegracion.Chapter3.LebesgueVitaliCantor
 import TratadoIntegracion.Chapter3.MultipleRiemann
 import TratadoIntegracion.Chapter3.RiemannStieltjes
+import TratadoIntegracion.Chapter4.UniformLimits
+import TratadoIntegracion.Chapter4.SmithVolterraCantor
+import TratadoIntegracion.Chapter4.QuadraticIncompleteness
+import TratadoIntegracion.Chapter4.Volterra
 
 /-!
-# Auditoría metateórica de axiomas — Capítulos 1–3 completos (`TINT-LEAN-0001`–`0004`)
+# Auditoría metateórica de axiomas — Parte I completa: Capítulos 1–4 (`TINT-LEAN-0001`–`0005`)
 
 Ejecutar con:
 
@@ -295,3 +299,63 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_CEX_00009_stepRight
 #print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_CEX_00009_stepLeft
 #print axioms TratadoIntegracion.Chapter3.RiemannStieltjes.TINT_CEX_00009_common_discontinuity_and_contrast
+
+-- Capítulo 4, Sección 4.2: Crisis I — Límites uniformes y ruptura de convergencia puntual
+#print axioms TratadoIntegracion.Chapter4.UniformLimits.TINT_THM_00019_uniform_limit
+#print axioms TratadoIntegracion.Chapter4.UniformLimits.TINT_CEX_00010_ratPt
+#print axioms TratadoIntegracion.Chapter4.UniformLimits.TINT_CEX_00010_dirichletApprox
+#print axioms TratadoIntegracion.Chapter4.UniformLimits.TINT_CEX_00010_monotone_pointwise_escape
+#print axioms TratadoIntegracion.Chapter4.UniformLimits.TINT_CEX_00011_trianglePeak
+#print axioms TratadoIntegracion.Chapter4.UniformLimits.TINT_CEX_00011_pointwise_no_commute
+
+-- Capítulo 4, Sección 4.3: El conjunto de Smith–Volterra–Cantor
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcLen
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcLeft
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcInterval
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcGapLeft
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcGapRight
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcGap
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcStage
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_EXA_00004_svcSet
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_PRO_00019_structure
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_PRO_00019_nowhere_dense
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_PRO_00019_finite_cover_gt_half
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_PRO_00019_not_measureZero
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_PRO_00019_svcIndicator
+#print axioms TratadoIntegracion.Chapter4.SmithVolterraCantor.TINT_PRO_00019_indicator_not_integrable
+
+-- Capítulo 4, Sección 4.4: Crisis II — Incompletitud cuadrática de (ℛ([a, b]), d₂)
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_DEF_00012_innerProd
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_DEF_00012_norm2
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_DEF_00012_dist2
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_DEF_00012_IsCauchyD2
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_DEF_00012_TendstoD2
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_PRO_00020_cauchy_schwarz
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_PRO_00020_minkowski_pseudometric
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_PRO_00020_non_separation
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_LEM_00006_dense_continuity
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_LEM_00006_zero_at_continuity
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_LEM_00006_zero_if_zero_at_continuity
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_THM_00020_svcStageIndicator
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_THM_00020_bounded_incompleteness
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_CEX_00012_truncInvFourth
+#print axioms TratadoIntegracion.Chapter4.QuadraticIncompleteness.TINT_CEX_00012_unbounded_incompleteness
+
+-- Capítulo 4, Sección 4.5: Crisis III — La función de Volterra (1881) y ruptura de TFC II
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_DEF_00013_sin
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_DEF_00013_cos
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_PRO_00021_deriv
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_PRO_00021_pythagorean
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_PRO_00021_pi
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_PRO_00021_pi_and_zeros
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_LEM_00007_kernel
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_LEM_00007_kernelDeriv
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_LEM_00007_maxCrit
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_LEM_00007_kernel_properties
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_DEF_00014_block
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_DEF_00014_blockDeriv
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_DEF_00014_volterra
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_DEF_00014_volterraDeriv
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_PRO_00022_block_properties
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_THM_00021_volterra
+#print axioms TratadoIntegracion.Chapter4.Volterra.TINT_COR_00005_ftc2_integrability_essential

@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.3.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.3.0) (`TINT-LEAN-0001..0003` `closed v1.0.0`, Capítulos 1 y 2 completos **47/47 nodos**, 130 declaraciones; [acta C02](docs/checkpoints/TINT-LEAN-0003.md)) |
-| Checkpoint activo (`proof-review`) | `TINT-LEAN-0004` (Capítulo 3 completo **24/24 nodos**, 107 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0004.md)); **71 nodos / 237 declaraciones** totales |
+| Checkpoints activos (`proof-review`) | `TINT-LEAN-0004` (Capítulo 3 completo **24/24 nodos**, 107 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0004.md)) y `TINT-LEAN-0005` (Capítulo 4 completo **17/17 nodos**, 52 declaraciones; [acta](docs/checkpoints/TINT-LEAN-0005.md)); **Parte I completa: 88/88 nodos / 289 declaraciones** |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -114,6 +114,28 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-PRO-00018` | §3.5.6 | `Chapter3/RiemannStieltjes.lean` | `TINT_PRO_00018_bounded`, `_monotone_bv`, `_antitone_bv`, `_lipschitz_bv`, `_add`, `_smul`, `_interval_additivity` | `none` |
 | `TINT-THM-00018` | §3.5.7 | `Chapter3/RiemannStieltjes.lean` | `TINT_THM_00018_jordan_decomposition`, `_continuous_bv_integrable` | `none` |
 | `TINT-CEX-00009` | §3.5.8 | `Chapter3/RiemannStieltjes.lean` | `TINT_CEX_00009_stepRight`, `_stepLeft`, `_common_discontinuity_and_contrast` | `none` |
+
+## Nodos certificados — Capítulo 4 (`17/17` nodos, `TINT-LEAN-0005`, `proof-review`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-THM-00019` | §4.2.1 | `Chapter4/UniformLimits.lean` | `TINT_THM_00019_uniform_limit` | `none` |
+| `TINT-CEX-00010` | §4.2.2 | `Chapter4/UniformLimits.lean` | `TINT_CEX_00010_ratPt`, `_dirichletApprox`, `_monotone_pointwise_escape` | `none` |
+| `TINT-CEX-00011` | §4.2.3 | `Chapter4/UniformLimits.lean` | `TINT_CEX_00011_trianglePeak`, `_pointwise_no_commute` | `none` |
+| `TINT-EXA-00004` | §4.3.1 | `Chapter4/SmithVolterraCantor.lean` | `TINT_EXA_00004_svcLen`, `_svcLeft`, `_svcInterval`, `_svcGapLeft`, `_svcGapRight`, `_svcGap`, `_svcStage`, `_svcSet` | `none` |
+| `TINT-PRO-00019` | §4.3.2 | `Chapter4/SmithVolterraCantor.lean` | `TINT_PRO_00019_structure`, `_nowhere_dense`, `_finite_cover_gt_half`, `_not_measureZero`, `_svcIndicator`, `_indicator_not_integrable` | `none` |
+| `TINT-DEF-00012` | §4.4.1 | `Chapter4/QuadraticIncompleteness.lean` | `TINT_DEF_00012_innerProd`, `_norm2`, `_dist2`, `_IsCauchyD2`, `_TendstoD2` | `none` |
+| `TINT-PRO-00020` | §4.4.2 | `Chapter4/QuadraticIncompleteness.lean` | `TINT_PRO_00020_cauchy_schwarz`, `_minkowski_pseudometric`, `_non_separation` | `none` |
+| `TINT-LEM-00006` | §4.4.3 | `Chapter4/QuadraticIncompleteness.lean` | `TINT_LEM_00006_dense_continuity`, `_zero_at_continuity`, `_zero_if_zero_at_continuity` | `none` |
+| `TINT-THM-00020` | §4.4.4 | `Chapter4/QuadraticIncompleteness.lean` | `TINT_THM_00020_svcStageIndicator`, `_bounded_incompleteness` | `none` |
+| `TINT-CEX-00012` | §4.4.5 | `Chapter4/QuadraticIncompleteness.lean` | `TINT_CEX_00012_truncInvFourth`, `_unbounded_incompleteness` | `none` |
+| `TINT-DEF-00013` | §4.5.1 | `Chapter4/Volterra.lean` | `TINT_DEF_00013_sin`, `_cos` | `none` |
+| `TINT-PRO-00021` | §4.5.2 | `Chapter4/Volterra.lean` | `TINT_PRO_00021_deriv`, `_pythagorean`, `_pi`, `_pi_and_zeros` | `none` |
+| `TINT-LEM-00007` | §4.5.3 | `Chapter4/Volterra.lean` | `TINT_LEM_00007_kernel`, `_kernelDeriv`, `_maxCrit`, `_kernel_properties` | `none` |
+| `TINT-DEF-00014` | §4.5.4 | `Chapter4/Volterra.lean` | `TINT_DEF_00014_block`, `_blockDeriv`, `_volterra`, `_volterraDeriv` | `none` |
+| `TINT-PRO-00022` | §4.5.5 | `Chapter4/Volterra.lean` | `TINT_PRO_00022_block_properties` | `none` |
+| `TINT-THM-00021` | §4.5.6 | `Chapter4/Volterra.lean` | `TINT_THM_00021_volterra` | `none` |
+| `TINT-COR-00005` | §4.5.7 | `Chapter4/Volterra.lean` | `TINT_COR_00005_ftc2_integrability_essential` | `none` |
 
 ## Reproducibilidad local
 
