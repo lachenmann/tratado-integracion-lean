@@ -17,9 +17,12 @@ import TratadoIntegracion.Chapter4.UniformLimits
 import TratadoIntegracion.Chapter4.SmithVolterraCantor
 import TratadoIntegracion.Chapter4.QuadraticIncompleteness
 import TratadoIntegracion.Chapter4.Volterra
+import TratadoIntegracion.Chapter5.ExtendedReals
+import TratadoIntegracion.Chapter5.SigmaAlgebrasBorel
+import TratadoIntegracion.Chapter5.Caratheodory
 
 /-!
-# Auditoría metateórica de axiomas — Parte I completa: Capítulos 1–4 (`TINT-LEAN-0001`–`0005`)
+# Auditoría metateórica de axiomas — Capítulos 1–5 (`TINT-LEAN-0001`–`0006`)
 
 Ejecutar con:
 
@@ -359,3 +362,101 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter4.Volterra.TINT_PRO_00022_block_properties
 #print axioms TratadoIntegracion.Chapter4.Volterra.TINT_THM_00021_volterra
 #print axioms TratadoIntegracion.Chapter4.Volterra.TINT_COR_00005_ftc2_integrability_essential
+
+-- Capítulo 5, Sección 5.2: La recta real extendida ℝ̄ y las series en [0, +∞]
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00015_ExtReal
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00015_AddDefined
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00015_addPartial
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00015_addPartial_isSome_iff
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00015_MulPartialDefined
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00015_mulPartial
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00015_NNExtReal
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_CNV_00002_mulMeasure
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_CNV_00002_zero_mul_posInf
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_CNV_00002_posInf_mul_zero
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_CNV_00002_zero_mul_negInf
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_CNV_00002_negInf_mul_zero
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_extSup
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_extInf
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_isLUB_extSup
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_isGLB_extInf
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_extSup_empty
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_extInf_empty
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_nnSup
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_nnInf
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_nnSup_add_const
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_arithmetic_laws
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_PRO_00023_monotone_limit
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00016_partialSum
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00016_extSeries
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00016_partialSum_mono
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00016_partialSum_le_extSeries
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00016_term_le_extSeries
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_DEF_00016_extSeries_zero
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_extSeries_eq_sSup_finset
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_mono
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_add
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_mul_const
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_rearrangement
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_triNum
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_triNum_eq_sum_naturals
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_cantorPair
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_cantorPair_bijective
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_cantorEquiv
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_finset_sum_extSeries
+#print axioms TratadoIntegracion.Chapter5.ExtendedReals.TINT_THM_00022_discrete_tonelli
+
+-- Capítulo 5, Sección 5.3: σ-álgebras, topología ℓ_∞ en ℝⁿ, Heine–Borel y conjuntos de Borel
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00017_SetAlgebra
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00017_SigmaAlgebra
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00017_MeasurableSpace
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00017_generateSigmaAlgebra
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_PRO_00024_stability
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_PRO_00024_generate_minimal
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_IsOpenN
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_IsClosedN
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_IsBoundedN
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_IsCompactN
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_openBox
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_closedBox
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_halfOpenBox
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_openBoxes
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_closedBoxes
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00018_halfOpenBoxes
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_THM_00023_open_basic
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_THM_00023_compact_basic
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_THM_00023_heine_borel_box
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_THM_00023_heine_borel
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_borelSigma
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_borelSigmaR
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_IsGDelta
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_IsFSigma
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_open_mem_borel
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_closed_mem_borel
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_gDelta_mem_borel
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_DEF_00019_fSigma_mem_borel
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_PRO_00025_ratOpenBoxes
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_PRO_00025_open_eq_countable_union_ratBoxes
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_PRO_00025_borel_generators_Rn
+#print axioms TratadoIntegracion.Chapter5.SigmaAlgebrasBorel.TINT_PRO_00025_borel_generators_R
+
+-- Capítulo 5, Sección 5.4: Espacios de medida, medidas exteriores y teorema de Carathéodory
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_DEF_00020_powersetSigma
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_DEF_00020_Measure
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_DEF_00020_IsFinite
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_DEF_00020_IsSigmaFinite
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_DEF_00020_IsComplete
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_PRO_00026_fin_additivity
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_PRO_00026_union_disjoint
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_PRO_00026_mono_and_sdiff
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_PRO_00026_countable_subadditivity
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_PRO_00026_continuity_from_below
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_PRO_00026_continuity_from_above
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_CEX_00013_countingVal
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_CEX_00013_countingMeasure
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_CEX_00013_continuity_from_above_fails
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_DEF_00021_OuterMeasure
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_DEF_00021_CaratheodoryMeasurable
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_THM_00024_caratheodorySigma
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_THM_00024_caratheodoryMeasure
+#print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_THM_00024_caratheodory

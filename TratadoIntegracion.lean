@@ -17,4 +17,7 @@ import TratadoIntegracion.Chapter4.UniformLimits
 import TratadoIntegracion.Chapter4.SmithVolterraCantor
 import TratadoIntegracion.Chapter4.QuadraticIncompleteness
 import TratadoIntegracion.Chapter4.Volterra
+import TratadoIntegracion.Chapter5.ExtendedReals
+import TratadoIntegracion.Chapter5.SigmaAlgebrasBorel
+import TratadoIntegracion.Chapter5.Caratheodory
 import TratadoIntegracion.Audit

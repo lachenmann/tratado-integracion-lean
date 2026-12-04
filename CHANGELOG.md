@@ -1,5 +1,13 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [Unreleased] — `TINT-LEAN-0006` (`proof-review` — Capítulo 5 §§5.2–5.4, Fase 1 `16/24` nodos)
+
+### Añadido (`TINT-LEAN-0006-A` — Núcleo abstracto y topológico de C05, `16/24` nodos, `choice-use: none`)
+- Módulo `TratadoIntegracion/Chapter5/ExtendedReals.lean` certificando 5 nodos de §5.2 (`TINT-DEF-00015`, `TINT-CNV-00002`, `TINT-PRO-00023`, `TINT-DEF-00016`, `TINT-THM-00022`; 41 declaraciones, construcción propia de `ExtReal` y `NNExtReal`, biyección triangular de Cantor vía `TINT_PRO_00001_sum_naturals` y teorema de Tonelli discreto).
+- Módulo `TratadoIntegracion/Chapter5/SigmaAlgebrasBorel.lean` certificando 6 nodos de §5.3 (`TINT-DEF-00017`, `TINT-PRO-00024`, `TINT-DEF-00018`, `TINT-THM-00023` [Heine–Borel en `ℝⁿ` por bisección diádica determinista], `TINT-DEF-00019`, `TINT-PRO-00025`; 32 declaraciones).
+- Módulo `TratadoIntegracion/Chapter5/Caratheodory.lean` certificando 5 nodos de §5.4 (`TINT-DEF-00020`, `TINT-PRO-00026`, `TINT-CEX-00013` [medida de conteo sobre `ℕ`], `TINT-DEF-00021`, `TINT-THM-00024` [Teorema de Carathéodory 1914]; 19 declaraciones).
+- Verificación local verde: `TOTAL=381 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `PIN_DIFF_EXIT=0`; acta técnica en `docs/checkpoints/TINT-LEAN-0006.md` (`status: proof-review`).
+
 ## [0.5.0] — 2026-12-04 (`TINT-LEAN-0005`, `closed v1.0.0` — Parte I completa `88/88` nodos)
 
 ### Añadido y cerrado (`TINT-LEAN-0005` — Certificación completa y cierre del Capítulo 4, §§4.2–4.5, `17/17` nodos)

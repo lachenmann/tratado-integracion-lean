@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–4:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral` ni equivalentes de integración de Mathlib.
+- **Prohibición estricta en Capítulos 1–5:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal` ni equivalentes de teoría de la medida o integración de Mathlib.
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0) (**Parte I completa `closed v1.0.0`**: Capítulos 1–4, **88/88 nodos**, **289 declaraciones** en `pass`; releases `v0.1.0`–`v0.5.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; Parte I 100 % certificada en `pass`) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0006`](docs/checkpoints/TINT-LEAN-0006.md) (Capítulo 5 §§5.2–5.4 — Fase 1 `16/24` nodos, `92` declaraciones en `proof-review`; `104` nodos / `381` declaraciones totales en el repositorio) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -136,6 +136,27 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-PRO-00022` | §4.5.5 | `Chapter4/Volterra.lean` | `TINT_PRO_00022_block_properties` | `none` |
 | `TINT-THM-00021` | §4.5.6 | `Chapter4/Volterra.lean` | `TINT_THM_00021_volterra` | `none` |
 | `TINT-COR-00005` | §4.5.7 | `Chapter4/Volterra.lean` | `TINT_COR_00005_ftc2_integrability_essential` | `none` |
+
+## Nodos certificados — Capítulo 5 (`16/24` nodos — Fase 1, `TINT-LEAN-0006`, `proof-review`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00015` | §5.2.1 | `Chapter5/ExtendedReals.lean` | `TINT_DEF_00015_ExtReal`, `_AddDefined`, `_addPartial`, `_addPartial_isSome_iff`, `_MulPartialDefined`, `_mulPartial`, `_NNExtReal` | `none` |
+| `TINT-CNV-00002` | §5.2.2 | `Chapter5/ExtendedReals.lean` | `TINT_CNV_00002_mulMeasure`, `_zero_mul_posInf`, `_posInf_mul_zero`, `_zero_mul_negInf`, `_negInf_mul_zero` | `none` |
+| `TINT-PRO-00023` | §5.2.3 | `Chapter5/ExtendedReals.lean` | `TINT_PRO_00023_extSup`, `_extInf`, `_isLUB_extSup`, `_isGLB_extInf`, `_extSup_empty`, `_extInf_empty`, `_nnSup`, `_nnInf`, `_nnSup_add_const`, `_arithmetic_laws`, `_monotone_limit` | `none` |
+| `TINT-DEF-00016` | §5.2.4 | `Chapter5/ExtendedReals.lean` | `TINT_DEF_00016_partialSum`, `_extSeries`, `_partialSum_mono`, `_partialSum_le_extSeries`, `_term_le_extSeries`, `_extSeries_zero` | `none` |
+| `TINT-THM-00022` | §5.2.5 | `Chapter5/ExtendedReals.lean` | `TINT_THM_00022_extSeries_eq_sSup_finset`, `_mono`, `_add`, `_mul_const`, `_rearrangement`, `_triNum`, `_triNum_eq_sum_naturals`, `_cantorPair`, `_cantorPair_bijective`, `_cantorEquiv`, `_finset_sum_extSeries`, `_discrete_tonelli` | `none` |
+| `TINT-DEF-00017` | §5.3.1 | `Chapter5/SigmaAlgebrasBorel.lean` | `TINT_DEF_00017_SetAlgebra`, `_SigmaAlgebra`, `_MeasurableSpace`, `_generateSigmaAlgebra` | `none` |
+| `TINT-PRO-00024` | §5.3.2 | `Chapter5/SigmaAlgebrasBorel.lean` | `TINT_PRO_00024_stability`, `_generate_minimal` | `none` |
+| `TINT-DEF-00018` | §5.3.3 | `Chapter5/SigmaAlgebrasBorel.lean` | `TINT_DEF_00018_IsOpenN`, `_IsClosedN`, `_IsBoundedN`, `_IsCompactN`, `_openBox`, `_closedBox`, `_halfOpenBox`, `_openBoxes`, `_closedBoxes`, `_halfOpenBoxes` | `none` |
+| `TINT-THM-00023` | §5.3.4 | `Chapter5/SigmaAlgebrasBorel.lean` | `TINT_THM_00023_open_basic`, `_compact_basic`, `_heine_borel_box`, `_heine_borel` | `none` |
+| `TINT-DEF-00019` | §5.3.5 | `Chapter5/SigmaAlgebrasBorel.lean` | `TINT_DEF_00019_borelSigma`, `_borelSigmaR`, `_IsGDelta`, `_IsFSigma`, `_open_mem_borel`, `_closed_mem_borel`, `_gDelta_mem_borel`, `_fSigma_mem_borel` | `none` |
+| `TINT-PRO-00025` | §5.3.6 | `Chapter5/SigmaAlgebrasBorel.lean` | `TINT_PRO_00025_ratOpenBoxes`, `_open_eq_countable_union_ratBoxes`, `_borel_generators_Rn`, `_borel_generators_R` | `none` |
+| `TINT-DEF-00020` | §5.4.1 | `Chapter5/Caratheodory.lean` | `TINT_DEF_00020_powersetSigma`, `_Measure`, `_IsFinite`, `_IsSigmaFinite`, `_IsComplete` | `none` |
+| `TINT-PRO-00026` | §5.4.2 | `Chapter5/Caratheodory.lean` | `TINT_PRO_00026_fin_additivity`, `_union_disjoint`, `_mono_and_sdiff`, `_countable_subadditivity`, `_continuity_from_below`, `_continuity_from_above` | `none` |
+| `TINT-CEX-00013` | §5.4.3 | `Chapter5/Caratheodory.lean` | `TINT_CEX_00013_countingVal`, `_countingMeasure`, `_continuity_from_above_fails` | `none` |
+| `TINT-DEF-00021` | §5.4.4 | `Chapter5/Caratheodory.lean` | `TINT_DEF_00021_OuterMeasure`, `_CaratheodoryMeasurable` | `none` |
+| `TINT-THM-00024` | §5.4.5 | `Chapter5/Caratheodory.lean` | `TINT_THM_00024_caratheodorySigma`, `_caratheodoryMeasure`, `_caratheodory` | `none` |
 
 ## Reproducibilidad local
 
