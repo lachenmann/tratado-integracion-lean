@@ -1,29 +1,31 @@
 ---
-title: "Checkpoint TINT-LEAN-0006 — Capítulo 5 completo (24/24 nodos — proof-review)"
+title: "Checkpoint TINT-LEAN-0006 — Capítulo 5 completo (24/24 nodos — closed v1.0.0)"
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0006"
-version: "0.2.0"
-status: "proof-review"
+version: "1.0.0"
+status: "closed"
 date: "2026-12-04"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
 mathlib-revision: "520045ab14e26149ee970e2e617ca04b09bde5d6"
 canonical-target: "TINT-C05 v1.0.0 (closed, completo §§5.2–5.7)"
+release-tag: "v0.6.0"
+release-url: "https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.6.0"
 ---
 
-# `TINT-LEAN-0006` — Capítulo 5 completo (`24/24` nodos — `proof-review`)
+# `TINT-LEAN-0006` — Capítulo 5 completo (`24/24` nodos — `closed v1.0.0` / `v0.6.0`)
 
 ## 1. Alcance y estado
 
-- **Estado:** `proof-review` (`v0.2.0`, Capítulo 5 completo §§5.2–5.7 pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre; **sin nueva etiqueta ni release** — última release pública estable: [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0)).
+- **Estado:** **`closed` (`v1.0.0`)** — cotejo semántico línea a línea independiente **PASS (0 bloqueantes)** y cierre formal autorizado por el autor del tratado (A. Peña). Release pública asociada: [`v0.6.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.6.0).
 - **Base previa cerrada:** Parte I completa (`TINT-LEAN-0001`–`0005`, Capítulos 1–4: `88/88` nodos, `289` declaraciones en `pass`, releases `v0.1.0`–`v0.5.0`).
-- **Aporte total del Capítulo 5 (`TINT-LEAN-0006`, §§5.2–5.7 — `24/24` nodos, `123` declaraciones nuevas → `112/112` nodos acumulados, `412` declaraciones totales):**
+- **Aporte total del Capítulo 5 (`TINT-LEAN-0006`, §§5.2–5.7 — `24/24` nodos, `123` declaraciones nuevas → Capítulos 1–5 completos `112/112` nodos, `412` declaraciones en `pass`):**
   - **Fase 1 (`TINT-LEAN-0006-A`, §§5.2–5.4 — `16/24` nodos, `92` declaraciones; commit `190da8bc3bf9148e7b74ac99dfa14944faf1ed1c`, [Lean CI run 47450890320 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47450890320)):**
     1. `TratadoIntegracion/Chapter5/ExtendedReals.lean` (§5.2, 5 nodos, 41 declaraciones, `choice-use: none`)
     2. `TratadoIntegracion/Chapter5/SigmaAlgebrasBorel.lean` (§5.3, 6 nodos, 32 declaraciones, `choice-use: none`)
     3. `TratadoIntegracion/Chapter5/Caratheodory.lean` (§5.4, 5 nodos, 19 declaraciones, `choice-use: none`)
-  - **Fase 2 (`TINT-LEAN-0006-B`, §§5.5–5.7 — `+8/24` nodos → `24/24` C05, `+31` declaraciones):**
+  - **Fase 2 (`TINT-LEAN-0006-B`, §§5.5–5.7 — `+8/24` nodos → `24/24` C05, `+31` declaraciones; commit de código `bc5e4b6f6058cc7f1d2ef1362d0f88865a461d08`, [Lean CI run 47454161537 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47454161537)):**
     4. `TratadoIntegracion/Chapter5/LebesgueMeasure.lean` (§5.5, 5 nodos, 20 declaraciones: `2` `none` + `3` `AC_omega`)
     5. `TratadoIntegracion/Chapter5/RegularityVitali.lean` (§§5.6–5.7, 3 nodos, 11 declaraciones: `2` `AC_omega` + `1` **`AC`** pleno)
 - **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal` ni `Mathlib.Data.Real.EReal`; `ExtReal`, `NNExtReal`, `SigmaAlgebra`, `OuterMeasure`, `λ_n*`, `ℒ(ℝⁿ)`, `λ_n`, regularidad y el conjunto de Vitali construidos íntegramente desde cero sobre `ℝ`; `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
@@ -32,7 +34,7 @@ canonical-target: "TINT-C05 v1.0.0 (closed, completo §§5.2–5.7)"
   - **`5` nodos con `set-theoretic-choice: AC_omega`:** `TINT-PRO-00027` (§5.5.2), `TINT-THM-00025` (§5.5.4), `TINT-COR-00006` (§5.5.5), `TINT-PRO-00028` (§5.6.1) y `TINT-THM-00026` (§5.6.2).
   - **`1` nodo con `set-theoretic-choice: AC` (primera aparición del axioma de elección pleno en `TINT`):** `TINT-THM-00027` (§5.7.1, Teorema de Vitali 1905).
 
-## 2. Mapa 1-a-1 de nodos certificados del Capítulo 5 (`24/24` nodos)
+## 2. Mapa 1-a-1 de nodos certificados del Capítulo 5 (`24/24` nodos — `pass`)
 
 | `result-id` | Localizador `TINT-C05` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` | `lean-meta-axioms` |
 |---|---|---|---|---|---|
@@ -74,9 +76,19 @@ PIN_DIFF_EXIT=0
 ```
 
 - **CI Fase 1 (`TINT-LEAN-0006-A`, commit `190da8bc3bf9148e7b74ac99dfa14944faf1ed1c`):** [Lean CI run 47450890320 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47450890320).
-- **CI Fase 2 (`TINT-LEAN-0006-B`, Capítulo 5 completo `24/24`, commit de código `bc5e4b6f6058cc7f1d2ef1362d0f88865a461d08`):** [Lean CI run 47454161537 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47454161537) (pendiente de cotejo semántico línea a línea independiente y autorización autoral antes de cerrar `TINT-LEAN-0006` y publicar la release `v0.6.0`).
+- **CI Fase 2 (`TINT-LEAN-0006-B`, Capítulo 5 completo `24/24`, commit de código `bc5e4b6f6058cc7f1d2ef1362d0f88865a461d08`):** [Lean CI run 47454161537 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47454161537).
+- **Release pública cerrada:** [`v0.6.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.6.0) (cero modificaciones a ningún archivo `.lean` ni a los pines desde el código verificado `bc5e4b6f6058cc7f1d2ef1362d0f88865a461d08`).
 
-## 4. Hashes SHA-256 de fuentes nuevas/modificadas (`TINT-LEAN-0006` completo)
+## 4. Cotejo semántico línea a línea (PASS) y notas transparentes de alcance
+
+El revisor independiente completó el cotejo semántico línea a línea de los cinco módulos del Capítulo 5 (`ExtendedReals.lean`, `SigmaAlgebrasBorel.lean`, `Caratheodory.lean`, `LebesgueMeasure.lean` y `RegularityVitali.lean`) contra los 24 nodos cerrados de `TINT-C05 v1.0.0`, con dictamen **PASS (0 bloqueantes — Capítulo 5 100 % certificado: 24/24 nodos, 112/112 acumulados, 412 declaraciones)**. Se dejan asentadas las cuatro notas transparentes de alcance verificadas en el cotejo:
+
+1. **Extremos del vacío en `NNExtReal` vs. `ExtReal` y continuidad desde arriba:** en el subtipo no negativo `[0, +∞]` (`NNExtReal`) rige `nnSup ∅ = 0` (el elemento mínimo de `[0, +∞]`), frente a `extSup ∅ = negInf` y `extInf ∅ = posInf` en `ExtReal`; en `TINT_PRO_00026_continuity_from_above`, la conclusión se formula directamente con el ínfimo `nnInf` de la sucesión decreciente $(\mu(E_n))_{n \ge 0}$, coincidente con su límite monótono por `TINT_PRO_00023_monotone_limit`.
+2. **Uso puramente finito de `choose` en el metanivel Lean y rayos en `ℝ`:** en `TINT_THM_00023_heine_borel_box` y `TINT_PRO_00025_open_eq_countable_union_ratBoxes`, la invocación de `choose` opera únicamente sobre dominios finitos (`Finset.range (2 ^ n)` y `Fin n`, respectivamente), lo cual es equivalente a inducción finita en `ZF` y conserva estrictamente `set-theoretic-choice: none`; además, `TINT_PRO_00025_borel_generators_R` certifica explícitamente las cuatro familias de rayos (`(a, +∞)`, `[a, +∞)`, `(-∞, b)` y `(-∞, b]`).
+3. **Incrustación canónica `1D`/`nD` de la medida de Lebesgue:** la medida 1-dimensional `λ₁` sobre `ℝ` se construye vía el isomorfismo canónico `TINT_DEF_00022_embed1D : ℝ ≃ (Fin 1 → ℝ)`, garantizando compatibilidad estructural exacta entre `ℝ` y `ℝ¹` (incluyendo los resultados del Corolario 5.5.5 y la invariancia por traslaciones 1D).
+4. **Elección plena `AC` y compacidad 1D en Vitali (`TINT-THM-00027`):** la selección de un representante por clase de equivalencia en el conjunto de Vitali se formaliza explícitamente mediante `Quotient.out` sobre el cociente no numerable `Quotient vitaliSetoid`, y la rigidez interna `TINT_THM_00027_vitali_rigidity` expresa el supremo interior sobre `IsCompact` en `ℝ`, equivalente a `TINT_DEF_00018_IsCompactN` en dimensión `n = 1` vía `isOpenN_one_iff_isOpen`.
+
+## 5. Hashes SHA-256 de fuentes certificadas (`TINT-LEAN-0006` completo, inalterados tras CI PASS)
 
 | Archivo | SHA-256 |
 |---|---|

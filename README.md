@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0) (**Parte I completa `closed v1.0.0`**: Capítulos 1–4, **88/88 nodos**, **289 declaraciones** en `pass`; releases `v0.1.0`–`v0.5.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md)) |
-| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0006`](docs/checkpoints/TINT-LEAN-0006.md) (Capítulo 5 completo §§5.2–5.7 — `24/24` nodos, `123` declaraciones en `proof-review`; `112` nodos / `412` declaraciones totales en el repositorio) |
+| Última release cerrada | [`v0.6.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.6.0) (**Capítulos 1–5 completos `closed v1.0.0`**: **112/112 nodos**, **412 declaraciones** en `pass`, `0` en `proof-review`; releases `v0.1.0`–`v0.6.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md)) |
+| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; Capítulos 1–5 100 % certificados) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -137,7 +137,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00021` | §4.5.6 | `Chapter4/Volterra.lean` | `TINT_THM_00021_volterra` | `none` |
 | `TINT-COR-00005` | §4.5.7 | `Chapter4/Volterra.lean` | `TINT_COR_00005_ftc2_integrability_essential` | `none` |
 
-## Nodos certificados — Capítulo 5 (`24/24` nodos — completo, `TINT-LEAN-0006`, `proof-review`)
+## Nodos certificados — Capítulo 5 (`24/24` nodos, `TINT-LEAN-0006`, `closed v1.0.0` / `v0.6.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
