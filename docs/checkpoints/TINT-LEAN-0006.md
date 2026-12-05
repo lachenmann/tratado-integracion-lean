@@ -74,7 +74,7 @@ PIN_DIFF_EXIT=0
 ```
 
 - **CI Fase 1 (`TINT-LEAN-0006-A`, commit `190da8bc3bf9148e7b74ac99dfa14944faf1ed1c`):** [Lean CI run 47450890320 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47450890320).
-- **CI Fase 2 (`TINT-LEAN-0006-B`, Capítulo 5 completo `24/24`):** verificado tras push a `main` (pendiente de cotejo semántico independiente antes de autorizar el cierre y la release `v0.6.0`).
+- **CI Fase 2 (`TINT-LEAN-0006-B`, Capítulo 5 completo `24/24`, commit de código `bc5e4b6f6058cc7f1d2ef1362d0f88865a461d08`):** [Lean CI run 47454161537 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47454161537) (pendiente de cotejo semántico línea a línea independiente y autorización autoral antes de cerrar `TINT-LEAN-0006` y publicar la release `v0.6.0`).
 
 ## 4. Hashes SHA-256 de fuentes nuevas/modificadas (`TINT-LEAN-0006` completo)
 
