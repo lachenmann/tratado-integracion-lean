@@ -20,6 +20,8 @@ import TratadoIntegracion.Chapter4.Volterra
 import TratadoIntegracion.Chapter5.ExtendedReals
 import TratadoIntegracion.Chapter5.SigmaAlgebrasBorel
 import TratadoIntegracion.Chapter5.Caratheodory
+import TratadoIntegracion.Chapter5.LebesgueMeasure
+import TratadoIntegracion.Chapter5.RegularityVitali
 
 /-!
 # Auditoría metateórica de axiomas — Capítulos 1–5 (`TINT-LEAN-0001`–`0006`)
@@ -460,3 +462,38 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_THM_00024_caratheodorySigma
 #print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_THM_00024_caratheodoryMeasure
 #print axioms TratadoIntegracion.Chapter5.Caratheodory.TINT_THM_00024_caratheodory
+
+-- Capítulo 5, Sección 5.5: Medida exterior y medida de Lebesgue en ℝ y ℝⁿ
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_boxSet
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_boxVol
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_lebesgueOuterVal
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_embed1D
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_PRO_00027_lebesgueOuter
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_lebesgueSigma
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_lebesgueMeasure
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_lebesgueOuter1D
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_lebesgueSigma1D
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_DEF_00022_lebesgueMeasure1D
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_PRO_00027_null_iff_elementalMeasureZero
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_PRO_00027_countable_null
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_LEM_00008_finite_box_subadd
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_THM_00025_box_vol
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_THM_00025_borel_subset_lebesgue
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_THM_00025_complete_and_sigmaFinite
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_THM_00025_extends_peano_jordan
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_COR_00006_rationals
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_COR_00006_cantor
+#print axioms TratadoIntegracion.Chapter5.LebesgueMeasure.TINT_COR_00006_smith_volterra_cantor
+
+-- Capítulo 5, Secciones 5.6–5.7: Invariancia geométrica, regularidad y teorema de Vitali (1905)
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_PRO_00028_translateSet
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_PRO_00028_scaleSet
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_PRO_00028_translation_invariance
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_PRO_00028_scaling_and_reflection
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_PRO_00028_translation_invariance_1D
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00026_regularity_characterization
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00026_outer_inner_regularity
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00027_vitaliSet
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00027_vitali_nonmeasurable
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00027_vitali_rigidity
+#print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00027_impossibility_universal_measure

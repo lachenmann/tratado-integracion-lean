@@ -20,4 +20,6 @@ import TratadoIntegracion.Chapter4.Volterra
 import TratadoIntegracion.Chapter5.ExtendedReals
 import TratadoIntegracion.Chapter5.SigmaAlgebrasBorel
 import TratadoIntegracion.Chapter5.Caratheodory
+import TratadoIntegracion.Chapter5.LebesgueMeasure
+import TratadoIntegracion.Chapter5.RegularityVitali
 import TratadoIntegracion.Audit

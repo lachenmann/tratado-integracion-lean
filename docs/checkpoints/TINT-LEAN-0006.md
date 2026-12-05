@@ -1,31 +1,38 @@
 ---
-title: "Checkpoint TINT-LEAN-0006 — Capítulo 5 §§5.2–5.4 (16/24 nodos — Fase 1)"
+title: "Checkpoint TINT-LEAN-0006 — Capítulo 5 completo (24/24 nodos — proof-review)"
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0006"
-version: "0.1.0"
+version: "0.2.0"
 status: "proof-review"
 date: "2026-12-04"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
 mathlib-revision: "520045ab14e26149ee970e2e617ca04b09bde5d6"
-canonical-target: "TINT-C05 v1.0.0 (closed, Fase 1 §§5.2–5.4)"
+canonical-target: "TINT-C05 v1.0.0 (closed, completo §§5.2–5.7)"
 ---
 
-# `TINT-LEAN-0006` — Capítulo 5 (`16/24` nodos — Fase 1 `proof-review`)
+# `TINT-LEAN-0006` — Capítulo 5 completo (`24/24` nodos — `proof-review`)
 
 ## 1. Alcance y estado
 
-- **Estado:** `proof-review` (`v0.1.0`, pendiente de Fase 2 §§5.5–5.7 y de cotejo semántico línea a línea independiente; sin release todavía; última release pública: [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0)).
+- **Estado:** `proof-review` (`v0.2.0`, Capítulo 5 completo §§5.2–5.7 pendiente de cotejo semántico línea a línea independiente y autorización autoral de cierre; **sin nueva etiqueta ni release** — última release pública estable: [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0)).
 - **Base previa cerrada:** Parte I completa (`TINT-LEAN-0001`–`0005`, Capítulos 1–4: `88/88` nodos, `289` declaraciones en `pass`, releases `v0.1.0`–`v0.5.0`).
-- **Aporte de Fase 1 (`TINT-LEAN-0006-A`, §§5.2–5.4 — `16/24` nodos, `92` declaraciones nuevas → `104/112` nodos acumulados, `381` declaraciones totales):**
-  1. `TratadoIntegracion/Chapter5/ExtendedReals.lean` (§5.2, 5 nodos, 41 declaraciones, `choice-use: none`)
-  2. `TratadoIntegracion/Chapter5/SigmaAlgebrasBorel.lean` (§5.3, 6 nodos, 32 declaraciones, `choice-use: none`)
-  3. `TratadoIntegracion/Chapter5/Caratheodory.lean` (§5.4, 5 nodos, 19 declaraciones, `choice-use: none`)
-- **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal` ni `EReal`; `ExtReal` y `NNExtReal` construidos desde cero sobre `ℝ`; `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
-- **Auditoría explícita de elección (`DQA-18`):** los **16/16 nodos** de la Fase 1 (§§5.2–5.4) tienen **`set-theoretic-choice: none`**.
+- **Aporte total del Capítulo 5 (`TINT-LEAN-0006`, §§5.2–5.7 — `24/24` nodos, `123` declaraciones nuevas → `112/112` nodos acumulados, `412` declaraciones totales):**
+  - **Fase 1 (`TINT-LEAN-0006-A`, §§5.2–5.4 — `16/24` nodos, `92` declaraciones; commit `190da8bc3bf9148e7b74ac99dfa14944faf1ed1c`, [Lean CI run 47450890320 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47450890320)):**
+    1. `TratadoIntegracion/Chapter5/ExtendedReals.lean` (§5.2, 5 nodos, 41 declaraciones, `choice-use: none`)
+    2. `TratadoIntegracion/Chapter5/SigmaAlgebrasBorel.lean` (§5.3, 6 nodos, 32 declaraciones, `choice-use: none`)
+    3. `TratadoIntegracion/Chapter5/Caratheodory.lean` (§5.4, 5 nodos, 19 declaraciones, `choice-use: none`)
+  - **Fase 2 (`TINT-LEAN-0006-B`, §§5.5–5.7 — `+8/24` nodos → `24/24` C05, `+31` declaraciones):**
+    4. `TratadoIntegracion/Chapter5/LebesgueMeasure.lean` (§5.5, 5 nodos, 20 declaraciones: `2` `none` + `3` `AC_omega`)
+    5. `TratadoIntegracion/Chapter5/RegularityVitali.lean` (§§5.6–5.7, 3 nodos, 11 declaraciones: `2` `AC_omega` + `1` **`AC`** pleno)
+- **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal` ni `Mathlib.Data.Real.EReal`; `ExtReal`, `NNExtReal`, `SigmaAlgebra`, `OuterMeasure`, `λ_n*`, `ℒ(ℝⁿ)`, `λ_n`, regularidad y el conjunto de Vitali construidos íntegramente desde cero sobre `ℝ`; `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
+- **Auditoría explícita de elección (`DQA-18`) en el Capítulo 5 (`24/24` nodos):**
+  - **`18` nodos con `set-theoretic-choice: none`:** los `16` nodos de Fase 1 (§§5.2–5.4) más `TINT-DEF-00022` (§5.5.1) y `TINT-LEM-00008` (§5.5.3).
+  - **`5` nodos con `set-theoretic-choice: AC_omega`:** `TINT-PRO-00027` (§5.5.2), `TINT-THM-00025` (§5.5.4), `TINT-COR-00006` (§5.5.5), `TINT-PRO-00028` (§5.6.1) y `TINT-THM-00026` (§5.6.2).
+  - **`1` nodo con `set-theoretic-choice: AC` (primera aparición del axioma de elección pleno en `TINT`):** `TINT-THM-00027` (§5.7.1, Teorema de Vitali 1905).
 
-## 2. Mapa 1-a-1 de nodos certificados en Fase 1 (`16/24` nodos de C05)
+## 2. Mapa 1-a-1 de nodos certificados del Capítulo 5 (`24/24` nodos)
 
 | `result-id` | Localizador `TINT-C05` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` | `lean-meta-axioms` |
 |---|---|---|---|---|---|
@@ -45,27 +52,38 @@ canonical-target: "TINT-C05 v1.0.0 (closed, Fase 1 §§5.2–5.4)"
 | `TINT-CEX-00013` | §5.4.3 | `Chapter5/Caratheodory.lean` | `TINT_CEX_00013_countingVal`, `_countingMeasure`, `_continuity_from_above_fails` | `none` | `[propext, Classical.choice, Quot.sound]` |
 | `TINT-DEF-00021` | §5.4.4 | `Chapter5/Caratheodory.lean` | `TINT_DEF_00021_OuterMeasure`, `_CaratheodoryMeasurable` | `none` | `[propext, Classical.choice, Quot.sound]` |
 | `TINT-THM-00024` | §5.4.5 | `Chapter5/Caratheodory.lean` | `TINT_THM_00024_caratheodorySigma`, `_caratheodoryMeasure`, `_caratheodory` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-DEF-00022` | §5.5.1 | `Chapter5/LebesgueMeasure.lean` | `TINT_DEF_00022_boxSet`, `_boxVol`, `_lebesgueOuterVal`, `_embed1D`, `_lebesgueSigma`, `_lebesgueMeasure`, `_lebesgueOuter1D`, `_lebesgueSigma1D`, `_lebesgueMeasure1D` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-PRO-00027` | §5.5.2 | `Chapter5/LebesgueMeasure.lean` | `TINT_PRO_00027_lebesgueOuter`, `_null_iff_elementalMeasureZero`, `_countable_null` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-LEM-00008` | §5.5.3 | `Chapter5/LebesgueMeasure.lean` | `TINT_LEM_00008_finite_box_subadd` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00025` | §5.5.4 | `Chapter5/LebesgueMeasure.lean` | `TINT_THM_00025_box_vol`, `_borel_subset_lebesgue`, `_complete_and_sigmaFinite`, `_extends_peano_jordan` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-COR-00006` | §5.5.5 | `Chapter5/LebesgueMeasure.lean` | `TINT_COR_00006_rationals`, `_cantor`, `_smith_volterra_cantor` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-PRO-00028` | §5.6.1 | `Chapter5/RegularityVitali.lean` | `TINT_PRO_00028_translateSet`, `_scaleSet`, `_translation_invariance`, `_scaling_and_reflection`, `_translation_invariance_1D` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00026` | §5.6.2 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00026_regularity_characterization`, `_outer_inner_regularity` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00027` | §5.7.1 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00027_vitaliSet`, `_vitali_nonmeasurable`, `_vitali_rigidity`, `_impossibility_universal_measure` | **`AC`** | `[propext, Classical.choice, Quot.sound]` |
 
-## 3. Evidencia de compilación, auditoría y escaneo estático (Fase 1)
+## 3. Evidencia de compilación, auditoría, escaneo estático y CI
 
 ```text
-✔ [2230/2235] Built TratadoIntegracion.Chapter5.ExtendedReals (18s)
-✔ [2231/2235] Built TratadoIntegracion.Chapter5.SigmaAlgebrasBorel (21s)
-✔ [2232/2235] Built TratadoIntegracion.Chapter5.Caratheodory (17s)
-ℹ [2233/2235] Built TratadoIntegracion.Audit (16s)
-✔ [2234/2235] Built TratadoIntegracion (16s)
-Build completed successfully (2235 jobs).
-TOTAL=381 BAD=0 SORRY_AX=0
-Static scan checked 23 files: 0 violations.
+✔ [2234/2237] Built TratadoIntegracion.Chapter5.RegularityVitali (20s)
+ℹ [2235/2237] Built TratadoIntegracion.Audit (17s)
+✔ [2236/2237] Built TratadoIntegracion (16s)
+Build completed successfully (2237 jobs).
+TOTAL=412 BAD=0 SORRY_AX=0
+Static scan checked 25 files: 0 violations.
 PIN_DIFF_EXIT=0
 ```
 
-## 4. Hashes SHA-256 de fuentes nuevas/modificadas (Fase 1)
+- **CI Fase 1 (`TINT-LEAN-0006-A`, commit `190da8bc3bf9148e7b74ac99dfa14944faf1ed1c`):** [Lean CI run 47450890320 — PASS](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47450890320).
+- **CI Fase 2 (`TINT-LEAN-0006-B`, Capítulo 5 completo `24/24`):** verificado tras push a `main` (pendiente de cotejo semántico independiente antes de autorizar el cierre y la release `v0.6.0`).
+
+## 4. Hashes SHA-256 de fuentes nuevas/modificadas (`TINT-LEAN-0006` completo)
 
 | Archivo | SHA-256 |
 |---|---|
-| `TratadoIntegracion.lean` | `47ea87ec5c2657f8c2d0fb75f7c5ac6b7c66ee8a6c331658f58b1357cd70ab56` |
-| `TratadoIntegracion/Audit.lean` | `11d1a752ff625081daef30917dd698e5a61ece6c02a200c94641cf61661af02d` |
+| `TratadoIntegracion.lean` | `a457d92440095043fde7adfb9c3fcdb383ec1ba6b23080fb07108714592fea01` |
+| `TratadoIntegracion/Audit.lean` | `f08a211718b52dea0d8dbe693a4b2bd02dbbc06842b6559b564c9fdcdd6772c1` |
 | `TratadoIntegracion/Chapter5/ExtendedReals.lean` | `244829a1861b34a22ed75d686ff9905f4b93cfdd971b669b8a53c7fb4b9cffad` |
 | `TratadoIntegracion/Chapter5/SigmaAlgebrasBorel.lean` | `298804548e21b4dcbaabedbc8a9c8baf8102c982cc5958d72c0cbe0233c8b347` |
 | `TratadoIntegracion/Chapter5/Caratheodory.lean` | `76a3331fd16cc7b87a798f71ae50912f79382e0774c2eb2079cbef8217e547b6` |
+| `TratadoIntegracion/Chapter5/LebesgueMeasure.lean` | `dcb2822af5f7f39f0aac3cfd7f84e42335f32ff255534233e373a5aef6596929` |
+| `TratadoIntegracion/Chapter5/RegularityVitali.lean` | `629b9f4fb554bdb150cf5c129e21afa8a06c759d88d40daf45255b94693b6002` |

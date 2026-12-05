@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.5.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.5.0) (**Parte I completa `closed v1.0.0`**: Capítulos 1–4, **88/88 nodos**, **289 declaraciones** en `pass`; releases `v0.1.0`–`v0.5.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md)) |
-| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0006`](docs/checkpoints/TINT-LEAN-0006.md) (Capítulo 5 §§5.2–5.4 — Fase 1 `16/24` nodos, `92` declaraciones en `proof-review`; `104` nodos / `381` declaraciones totales en el repositorio) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0006`](docs/checkpoints/TINT-LEAN-0006.md) (Capítulo 5 completo §§5.2–5.7 — `24/24` nodos, `123` declaraciones en `proof-review`; `112` nodos / `412` declaraciones totales en el repositorio) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -137,7 +137,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00021` | §4.5.6 | `Chapter4/Volterra.lean` | `TINT_THM_00021_volterra` | `none` |
 | `TINT-COR-00005` | §4.5.7 | `Chapter4/Volterra.lean` | `TINT_COR_00005_ftc2_integrability_essential` | `none` |
 
-## Nodos certificados — Capítulo 5 (`16/24` nodos — Fase 1, `TINT-LEAN-0006`, `proof-review`)
+## Nodos certificados — Capítulo 5 (`24/24` nodos — completo, `TINT-LEAN-0006`, `proof-review`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
@@ -157,6 +157,14 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-CEX-00013` | §5.4.3 | `Chapter5/Caratheodory.lean` | `TINT_CEX_00013_countingVal`, `_countingMeasure`, `_continuity_from_above_fails` | `none` |
 | `TINT-DEF-00021` | §5.4.4 | `Chapter5/Caratheodory.lean` | `TINT_DEF_00021_OuterMeasure`, `_CaratheodoryMeasurable` | `none` |
 | `TINT-THM-00024` | §5.4.5 | `Chapter5/Caratheodory.lean` | `TINT_THM_00024_caratheodorySigma`, `_caratheodoryMeasure`, `_caratheodory` | `none` |
+| `TINT-DEF-00022` | §5.5.1 | `Chapter5/LebesgueMeasure.lean` | `TINT_DEF_00022_boxSet`, `_boxVol`, `_lebesgueOuterVal`, `_embed1D`, `_lebesgueSigma`, `_lebesgueMeasure`, `_lebesgueOuter1D`, `_lebesgueSigma1D`, `_lebesgueMeasure1D` | `none` |
+| `TINT-PRO-00027` | §5.5.2 | `Chapter5/LebesgueMeasure.lean` | `TINT_PRO_00027_lebesgueOuter`, `_null_iff_elementalMeasureZero`, `_countable_null` | **`AC_omega`** |
+| `TINT-LEM-00008` | §5.5.3 | `Chapter5/LebesgueMeasure.lean` | `TINT_LEM_00008_finite_box_subadd` | `none` |
+| `TINT-THM-00025` | §5.5.4 | `Chapter5/LebesgueMeasure.lean` | `TINT_THM_00025_box_vol`, `_borel_subset_lebesgue`, `_complete_and_sigmaFinite`, `_extends_peano_jordan` | **`AC_omega`** |
+| `TINT-COR-00006` | §5.5.5 | `Chapter5/LebesgueMeasure.lean` | `TINT_COR_00006_rationals`, `_cantor`, `_smith_volterra_cantor` | **`AC_omega`** |
+| `TINT-PRO-00028` | §5.6.1 | `Chapter5/RegularityVitali.lean` | `TINT_PRO_00028_translateSet`, `_scaleSet`, `_translation_invariance`, `_scaling_and_reflection`, `_translation_invariance_1D` | **`AC_omega`** |
+| `TINT-THM-00026` | §5.6.2 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00026_regularity_characterization`, `_outer_inner_regularity` | **`AC_omega`** |
+| `TINT-THM-00027` | §5.7.1 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00027_vitaliSet`, `_vitali_nonmeasurable`, `_vitali_rigidity`, `_impossibility_universal_measure` | **`AC`** |
 
 ## Reproducibilidad local
 

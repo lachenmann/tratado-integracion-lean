@@ -1,12 +1,17 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Unreleased] — `TINT-LEAN-0006` (`proof-review` — Capítulo 5 §§5.2–5.4, Fase 1 `16/24` nodos)
+## [Unreleased] — `TINT-LEAN-0006` (`proof-review` — Capítulo 5 completo §§5.2–5.7, `24/24` nodos)
+
+### Añadido (`TINT-LEAN-0006-B` — Medida de Lebesgue, regularidad y Vitali, `+8/24` → `24/24` nodos de C05)
+- Módulo `TratadoIntegracion/Chapter5/LebesgueMeasure.lean` certificando 5 nodos de §5.5 (`TINT-DEF-00022` [`none`], `TINT-PRO-00027` [`AC_omega`], `TINT-LEM-00008` [`none`], `TINT-THM-00025` [`AC_omega`, volumen exacto de cajas, `ℬ(ℝⁿ) ⊆ ℒ(ℝⁿ)`, completitud, `σ`-finitud y extensión exacta de Peano–Jordan], `TINT-COR-00006` [`AC_omega`, `λ₁(ℚ) = 0`, `λ₁(C) = 0`, `λ₁(K) = 1/2`]; 20 declaraciones).
+- Módulo `TratadoIntegracion/Chapter5/RegularityVitali.lean` certificando 3 nodos de §§5.6–5.7 (`TINT-PRO-00028` [`AC_omega`, invariancia por traslaciones, homogeneidad de escalado `|c|^n` y reflexiones], `TINT-THM-00026` [`AC_omega`, caracterización quíntuple y regularidad exterior por abiertos e interior por compactos], `TINT-THM-00027` [**`AC`** pleno, Teorema de Vitali 1905: conjunto no medible, rigidez interna e imposibilidad de medida universal invariante sobre `𝒫(ℝ)`]; 11 declaraciones).
+- Verificación local verde: `Build completed successfully (2237 jobs)`, `TOTAL=412 BAD=0 SORRY_AX=0`, `0` violaciones estáticas en 25 archivos, `PIN_DIFF_EXIT=0`; acta técnica actualizada en `docs/checkpoints/TINT-LEAN-0006.md` (`v0.2.0`, `status: proof-review`).
 
 ### Añadido (`TINT-LEAN-0006-A` — Núcleo abstracto y topológico de C05, `16/24` nodos, `choice-use: none`)
 - Módulo `TratadoIntegracion/Chapter5/ExtendedReals.lean` certificando 5 nodos de §5.2 (`TINT-DEF-00015`, `TINT-CNV-00002`, `TINT-PRO-00023`, `TINT-DEF-00016`, `TINT-THM-00022`; 41 declaraciones, construcción propia de `ExtReal` y `NNExtReal`, biyección triangular de Cantor vía `TINT_PRO_00001_sum_naturals` y teorema de Tonelli discreto).
 - Módulo `TratadoIntegracion/Chapter5/SigmaAlgebrasBorel.lean` certificando 6 nodos de §5.3 (`TINT-DEF-00017`, `TINT-PRO-00024`, `TINT-DEF-00018`, `TINT-THM-00023` [Heine–Borel en `ℝⁿ` por bisección diádica determinista], `TINT-DEF-00019`, `TINT-PRO-00025`; 32 declaraciones).
 - Módulo `TratadoIntegracion/Chapter5/Caratheodory.lean` certificando 5 nodos de §5.4 (`TINT-DEF-00020`, `TINT-PRO-00026`, `TINT-CEX-00013` [medida de conteo sobre `ℕ`], `TINT-DEF-00021`, `TINT-THM-00024` [Teorema de Carathéodory 1914]; 19 declaraciones).
-- Verificación local verde: `TOTAL=381 BAD=0 SORRY_AX=0`, `0` violaciones estáticas, `PIN_DIFF_EXIT=0`; acta técnica en `docs/checkpoints/TINT-LEAN-0006.md` (`status: proof-review`).
+- Commit `190da8bc3bf9148e7b74ac99dfa14944faf1ed1c`, `Lean CI` run `47450890320` PASS (`TOTAL=381 BAD=0 SORRY_AX=0`).
 
 ## [0.5.0] — 2026-12-04 (`TINT-LEAN-0005`, `closed v1.0.0` — Parte I completa `88/88` nodos)
 
