@@ -23,7 +23,7 @@ canonical-target: "TINT-C06 v1.0.0 (closed, §§6.2–6.7 completos)"
     1. `TratadoIntegracion/Chapter6/MeasurableFunctions.lean` (`1931` líneas, §6.2, `5` nodos, `23` declaraciones, `choice-use: none`)
     2. `TratadoIntegracion/Chapter6/LebesgueIntegralNN.lean` (`855` líneas, §6.3, `5` nodos, `15` declaraciones, `choice-use: none`)
     3. `TratadoIntegracion/Chapter6/MonotoneFatou.lean` (`663` líneas, §6.4, `4` nodos, `9` declaraciones: `3` `none` + `1` `AC_omega`)
-  - **Fase 2 (`TINT-LEAN-0007-B`, §§6.5–6.7 — `+9/23` nodos, `+30` declaraciones → `23/23` C06, `135/135` acumulados):**
+  - **Fase 2 (`TINT-LEAN-0007-B`, §§6.5–6.7 — `+9/23` nodos, `+30` declaraciones → `23/23` C06, `135/135` acumulados; commit `4f8086aeba7acf10923aa2c55edfc963e9a3110c`, `Lean CI` run [`47690504704`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47690504704) PASS):**
     4. `TratadoIntegracion/Chapter6/DominatedConvergence.lean` (`2338` líneas, §6.5, `5` nodos, `20` declaraciones: `4` `none` + `1` `AC_omega`)
     5. `TratadoIntegracion/Chapter6/RiemannComparisonVolterra.lean` (`1920` líneas, §§6.6–6.7, `4` nodos, `10` declaraciones: `4` `AC_omega`)
 - **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal` ni `EReal`; toda la teoría de funciones medibles, funciones simples, integral en Etapas 1–3 (`ℒ¹`), teoremas de convergencia (Beppo Levi, Fatou, Lebesgue), comparación Riemann–Lebesgue, TFC de Lebesgue para derivadas acotadas y rescate de la función de Volterra (`TINT-THM-00021`) se construye íntegramente sobre `Chapter1`–`Chapter5`; `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
@@ -86,7 +86,7 @@ PIN_DIFF_EXIT=0
 
 - **Integración continua (`Lean CI`):**
   - Fase 1 (`TINT-LEAN-0007-A`, commit `92d2582069e880986ec72a824dd5cc1b75b9944e`): **PASS** — run [`47685158596`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47685158596).
-  - Fase 2 (`TINT-LEAN-0007-B`, integración completa 23/23): pendiente de registro inmediato tras push a `main`.
+  - Fase 2 (`TINT-LEAN-0007-B`, commit `4f8086aeba7acf10923aa2c55edfc963e9a3110c`, integración completa `23/23`): **PASS** — run [`47690504704`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47690504704).
 
 ## 5. Hashes SHA-256 de fuentes (Fase 2 — Capítulo 6 completo)
 
