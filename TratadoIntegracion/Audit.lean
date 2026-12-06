@@ -25,6 +25,8 @@ import TratadoIntegracion.Chapter5.RegularityVitali
 import TratadoIntegracion.Chapter6.MeasurableFunctions
 import TratadoIntegracion.Chapter6.LebesgueIntegralNN
 import TratadoIntegracion.Chapter6.MonotoneFatou
+import TratadoIntegracion.Chapter6.DominatedConvergence
+import TratadoIntegracion.Chapter6.RiemannComparisonVolterra
 
 /-!
 # Auditoría metateórica de axiomas — Capítulos 1–6 (`TINT-LEAN-0001`–`0007`)
@@ -553,3 +555,37 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_CEX_00014_sliding
 #print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_CEX_00014_tail
 #print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_CEX_00014_strict_fatou_and_decreasing_failure
+
+-- Capítulo 6, Sección 6.5: Integral de Lebesgue en la Etapa 3 (ℒ¹) y convergencia dominada (Lebesgue 1908)
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_DEF_00028_L1Integrable
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_DEF_00028_l1Integrable_iff_abs
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_DEF_00028_l1Integral
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_DEF_00028_l1IntegralOn
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_DEF_00028_l1Add
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_DEF_00028_l1Sub
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_PRO_00033_linearity
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_PRO_00033_mono_and_triangle
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_PRO_00033_ae_invariance
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_PRO_00033_countable_additivity
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_THM_00031_dominated_convergence
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_THM_00031_dominated_convergence_real
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_COR_00008_bounded_convergence
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_COR_00008_continuity_under_integral
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_COR_00008_leibniz_diff_under_integral
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_CEX_00015_flatBlock
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_CEX_00015_flatEnvelope
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_CEX_00015_spikeEnvelope
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_CEX_00015_triangleEnvelope
+#print axioms TratadoIntegracion.Chapter6.DominatedConvergence.TINT_CEX_00015_dominant_essential
+
+-- Capítulo 6, Secciones 6.6–6.7: Comparación con Riemann, TFC de Lebesgue y rescate de Volterra (1881)
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00032_dyadicPart
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00032_dyadicLower
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00032_dyadicUpper
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00032_darboux_envelopes
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00032_riemann_subset_lebesgue
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00032_strict_inclusion_and_crisis1
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_CEX_00016_altHarmonicStep
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_CEX_00016_improper_riemann_not_L1
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00033_lebesgue_ftc_bounded_deriv
+#print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_COR_00009_volterra_rescue

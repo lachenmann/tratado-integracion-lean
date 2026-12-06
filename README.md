@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.6.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.6.0) (**Capítulos 1–5 completos `closed v1.0.0`**: **112/112 nodos**, **412 declaraciones** en `pass`, `0` en `proof-review`; releases `v0.1.0`–`v0.6.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md)) |
-| Checkpoints activos (`proof-review`) | `TINT-LEAN-0007` (**Capítulo 6 — Fase 1 §§6.2–6.4**: `14/23` nodos, `47` declaraciones en `proof-review`, acta [C06](docs/checkpoints/TINT-LEAN-0007.md)) |
+| Checkpoints activos (`proof-review`) | `TINT-LEAN-0007` (**Capítulo 6 completo §§6.2–6.7**: `23/23` nodos, `77` declaraciones en `proof-review` → `135/135` nodos y `489` declaraciones acumuladas, acta [C06](docs/checkpoints/TINT-LEAN-0007.md)) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -166,7 +166,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00026` | §5.6.2 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00026_regularity_characterization`, `_outer_inner_regularity` | **`AC_omega`** |
 | `TINT-THM-00027` | §5.7.1 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00027_vitaliSet`, `_vitali_nonmeasurable`, `_vitali_rigidity`, `_impossibility_universal_measure` | **`AC`** |
 
-## Nodos en revisión — Capítulo 6 (`14/23` nodos Fase 1, `TINT-LEAN-0007`, `proof-review v0.1.0`)
+## Nodos en revisión — Capítulo 6 (`23/23` nodos completos, `TINT-LEAN-0007`, `proof-review v0.2.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones auditadas | `set-theoretic-choice` |
 |---|---|---|---|---|
@@ -184,6 +184,15 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-COR-00007` | §6.4.2 | `Chapter6/MonotoneFatou.lean` | `TINT_COR_00007_add_and_linear`, `_beppo_levi_series`, `_inducedMeasure` | `none` |
 | `TINT-THM-00030` | §6.4.3 | `Chapter6/MonotoneFatou.lean` | `TINT_THM_00030_fatou` | `none` |
 | `TINT-CEX-00014` | §6.4.4 | `Chapter6/MonotoneFatou.lean` | `TINT_CEX_00014_spike`, `_sliding`, `_tail`, `_strict_fatou_and_decreasing_failure` | **`AC_omega`** |
+| `TINT-DEF-00028` | §6.5.1 | `Chapter6/DominatedConvergence.lean` | `TINT_DEF_00028_L1Integrable`, `_l1Integrable_iff_abs`, `_l1Integral`, `_l1IntegralOn`, `_l1Add`, `_l1Sub` | `none` |
+| `TINT-PRO-00033` | §6.5.2 | `Chapter6/DominatedConvergence.lean` | `TINT_PRO_00033_linearity`, `_mono_and_triangle`, `_ae_invariance`, `_countable_additivity` | `none` |
+| `TINT-THM-00031` | §6.5.3 | `Chapter6/DominatedConvergence.lean` | `TINT_THM_00031_dominated_convergence`, `_dominated_convergence_real` | `none` |
+| `TINT-COR-00008` | §6.5.4 | `Chapter6/DominatedConvergence.lean` | `TINT_COR_00008_bounded_convergence`, `_continuity_under_integral`, `_leibniz_diff_under_integral` | `none` |
+| `TINT-CEX-00015` | §6.5.5 | `Chapter6/DominatedConvergence.lean` | `TINT_CEX_00015_flatBlock`, `_flatEnvelope`, `_spikeEnvelope`, `_triangleEnvelope`, `_dominant_essential` | **`AC_omega`** |
+| `TINT-THM-00032` | §6.6.1 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_THM_00032_dyadicPart`, `_dyadicLower`, `_dyadicUpper`, `_darboux_envelopes`, `_riemann_subset_lebesgue`, `_strict_inclusion_and_crisis1` | **`AC_omega`** |
+| `TINT-CEX-00016` | §6.6.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_CEX_00016_altHarmonicStep`, `_improper_riemann_not_L1` | **`AC_omega`** |
+| `TINT-THM-00033` | §6.7.1 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_THM_00033_lebesgue_ftc_bounded_deriv` | **`AC_omega`** |
+| `TINT-COR-00009` | §6.7.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_COR_00009_volterra_rescue` | **`AC_omega`** |
 
 ## Reproducibilidad local
 

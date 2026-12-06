@@ -1,12 +1,16 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Sin publicar] — `TINT-LEAN-0007` (`proof-review` — Capítulo 6)
+## [Sin publicar] — `TINT-LEAN-0007` (`proof-review v0.2.0` — Capítulo 6 completo, `23/23` nodos → `135/135` acumulados)
 
-### Añadido (`TINT-LEAN-0007-A` — Fase 1 del Capítulo 6, §§6.2–6.4, `14/23` nodos, `47` declaraciones)
+### Añadido (`TINT-LEAN-0007-A` — Fase 1 del Capítulo 6, §§6.2–6.4, `14/23` nodos, `47` declaraciones; commit `92d2582069e880986ec72a824dd5cc1b75b9944e`, `Lean CI` run `47685158596` PASS)
 - `TratadoIntegracion/Chapter6/MeasurableFunctions.lean` (§6.2, `5` nodos, `23` declaraciones, `choice-use: none`): `σ`-álgebra traza, funciones medibles extendidas/no negativas/reales/Borel/Lebesgue, caracterización por los cuatro rayos y Borel, estabilidad algebraica y bajo extremos/límites numerables, funciones simples no negativas y aproximación simple diádica (`TINT-THM-00028`).
 - `TratadoIntegracion/Chapter6/LebesgueIntegralNN.lean` (§6.3, `5` nodos, `15` declaraciones, `choice-use: none`): integral en Etapa 1 (independencia de la representación por átomos medibles, linealidad, monotonía, medida inducida), integral en Etapa 2 por supremo de simples, relación `μ`-c.t.p. con envoltura medible nula y propiedades básicas (consistencia, homogeneidad, Markov, anulación e invariancia `μ`-c.t.p.).
 - `TratadoIntegracion/Chapter6/MonotoneFatou.lean` (§6.4, `4` nodos, `9` declaraciones: `3` `none` + `1` `AC_omega`): Teorema de Convergencia Monótona (Beppo Levi 1906), aditividad/linealidad/serie de Beppo Levi/medida inducida, Lema de Fatou (1906) y los tres contraejemplos de desigualdad estricta y fracaso decreciente (`TINT-CEX-00014` bajo `λ₁`).
-- Acta técnica inicial en `docs/checkpoints/TINT-LEAN-0007.md` (`v0.1.0`, `status: proof-review`, `TOTAL=459`, `BAD=0`, `SORRY_AX=0`, `PIN_DIFF_EXIT=0`).
+
+### Añadido (`TINT-LEAN-0007-B` — Fase 2 del Capítulo 6, §§6.5–6.7, `+9/23` → `23/23` nodos, `+30` → `77` declaraciones C06)
+- `TratadoIntegracion/Chapter6/DominatedConvergence.lean` (§6.5, `5` nodos, `20` declaraciones: `4` `none` + `1` `AC_omega`): integral de Lebesgue en Etapa 3 (`ℒ¹(μ)`), linealidad/monotonía/desigualdad triangular/invariancia c.t.p./`σ`-aditividad (`TINT-PRO-00033`), Teorema de Convergencia Dominada de Lebesgue 1908 en espacios de medida arbitrarios (`TINT-THM-00031`), convergencia acotada, continuidad y derivación paramétrica de Leibniz bajo el signo integral (`TINT-COR-00008`), y los tres contraejemplos que prueban la esencialidad de la dominante `g ∈ ℒ¹` (`TINT-CEX-00015`).
+- `TratadoIntegracion/Chapter6/RiemannComparisonVolterra.lean` (§§6.6–6.7, `4` nodos, `10` declaraciones, `AC_omega` heredado de `λ₁`): envolventes diádicas Borel-medibles, inclusión `ℛ([a, b]) ⊂neq ℒ¹([a, b], λ₁)` con coincidencia de integrales y resolución completa de la Crisis I (`TINT-THM-00032`: Dirichlet, `1_K` de SVC y convergencia `L¹` de `TINT-CEX-00010`), escalera armónica alternada impropiamente Riemann-integrable fuera de `ℒ¹([0, +∞), λ₁)` (`TINT-CEX-00016`), TFC de Lebesgue para derivadas acotadas (`TINT-THM-00033`) y rescate completo de la función de Volterra de 1881 cerrando la Crisis III (`TINT-COR-00009`).
+- Acta técnica consolidada en `docs/checkpoints/TINT-LEAN-0007.md` (`v0.2.0`, `status: proof-review`, `TOTAL=489`, `BAD=0`, `SORRY_AX=0`, `STATIC_VIOLATIONS=0`, `PIN_DIFF_EXIT=0`).
 
 ## [0.6.0] — 2026-12-04 (`TINT-LEAN-0006`, `closed v1.0.0` — Capítulos 1–5 completos `112/112` nodos)
 

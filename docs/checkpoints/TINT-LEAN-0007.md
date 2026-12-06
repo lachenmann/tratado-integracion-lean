@@ -1,34 +1,38 @@
 ---
-title: "Checkpoint TINT-LEAN-0007 — Capítulo 6 Fase 1 (§§6.2–6.4, 14/23 nodos — proof-review v0.1.0)"
+title: "Checkpoint TINT-LEAN-0007 — Capítulo 6 completo (§§6.2–6.7, 23/23 nodos — proof-review v0.2.0)"
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0007"
-version: "0.1.0"
+version: "0.2.0"
 status: "proof-review"
 date: "2026-12-06"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
 mathlib-revision: "520045ab14e26149ee970e2e617ca04b09bde5d6"
-canonical-target: "TINT-C06 v1.0.0 (closed, Fase 1 §§6.2–6.4)"
+canonical-target: "TINT-C06 v1.0.0 (closed, §§6.2–6.7 completos)"
 ---
 
-# `TINT-LEAN-0007` — Capítulo 6 (`proof-review v0.1.0` — Fase 1 §§6.2–6.4, `14/23` nodos)
+# `TINT-LEAN-0007` — Capítulo 6 completo (`proof-review v0.2.0` — §§6.2–6.7, `23/23` nodos → `135/135` acumulados)
 
 ## 1. Alcance y estado
 
-- **Estado:** **`proof-review` (`v0.1.0`)** — Fase 1 (`TINT-LEAN-0007-A`, §§6.2–6.4, `14/23` nodos del Capítulo 6) compilada con `0` errores, `0` warnings y `0` violaciones estáticas; pendiente Fase 2 (`TINT-LEAN-0007-B`, §§6.5–6.7, `+9/23` nodos) y posterior cotejo semántico independiente.
+- **Estado:** **`proof-review` (`v0.2.0`)** — Capítulo 6 completo (`23/23` nodos, `77` declaraciones auditadas en `5` módulos: Fase 1 §§6.2–6.4 + Fase 2 §§6.5–6.7) compilado con `0` errores, `0` warnings y `0` violaciones estáticas; pendiente cotejo semántico línea a línea independiente antes de cerrar `TINT-LEAN-0007` y publicar `v0.7.0`.
 - **Base previa cerrada:** Capítulos 1–5 completos (`TINT-LEAN-0001`–`0006`: `112/112` nodos, `412` declaraciones en `pass`, releases `v0.1.0`–`v0.6.0`).
-- **Aporte de Fase 1 (`TINT-LEAN-0007-A`, §§6.2–6.4 — `14/23` nodos, `47` declaraciones nuevas → `126` nodos y `459` declaraciones auditadas):**
-  1. `TratadoIntegracion/Chapter6/MeasurableFunctions.lean` (§6.2, `5` nodos, `23` declaraciones, `choice-use: none`)
-  2. `TratadoIntegracion/Chapter6/LebesgueIntegralNN.lean` (§6.3, `5` nodos, `15` declaraciones, `choice-use: none`)
-  3. `TratadoIntegracion/Chapter6/MonotoneFatou.lean` (§6.4, `4` nodos, `9` declaraciones: `3` `none` + `1` `AC_omega`)
-- **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal` ni `EReal`; toda la teoría de funciones medibles, funciones simples no negativas, integral de Etapas 1–2, convergencia monótona (Beppo Levi 1906) y lema de Fatou (1906) se construye íntegramente sobre `Chapter1`–`Chapter5`; `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
-- **Auditoría explícita de elección (`DQA-18`) en Fase 1 (`14/23` nodos):**
-  - **`13` nodos con `set-theoretic-choice: none`:** todos los nodos de §§6.2–6.3 (`TINT-DEF-00023`, `TINT-PRO-00029`, `TINT-PRO-00030`, `TINT-DEF-00024`, `TINT-THM-00028`, `TINT-DEF-00025`, `TINT-PRO-00031`, `TINT-DEF-00026`, `TINT-DEF-00027`, `TINT-PRO-00032`) más `TINT-THM-00029`, `TINT-COR-00007` y `TINT-THM-00030` en §6.4.
-  - **`1` nodo con `set-theoretic-choice: AC_omega`:** `TINT-CEX-00014` (§6.4.4, heredado de `λ₁` de `Chapter5/LebesgueMeasure.lean`).
+- **Aporte total del Capítulo 6 (`TINT-LEAN-0007` — `23/23` nodos, `77` declaraciones nuevas → `135/135` nodos y `489` declaraciones auditadas):**
+  - **Fase 1 (`TINT-LEAN-0007-A`, §§6.2–6.4 — `14/23` nodos, `47` declaraciones; commit `92d2582069e880986ec72a824dd5cc1b75b9944e`, `Lean CI` run [`47685158596`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47685158596) PASS):**
+    1. `TratadoIntegracion/Chapter6/MeasurableFunctions.lean` (`1931` líneas, §6.2, `5` nodos, `23` declaraciones, `choice-use: none`)
+    2. `TratadoIntegracion/Chapter6/LebesgueIntegralNN.lean` (`855` líneas, §6.3, `5` nodos, `15` declaraciones, `choice-use: none`)
+    3. `TratadoIntegracion/Chapter6/MonotoneFatou.lean` (`663` líneas, §6.4, `4` nodos, `9` declaraciones: `3` `none` + `1` `AC_omega`)
+  - **Fase 2 (`TINT-LEAN-0007-B`, §§6.5–6.7 — `+9/23` nodos, `+30` declaraciones → `23/23` C06, `135/135` acumulados):**
+    4. `TratadoIntegracion/Chapter6/DominatedConvergence.lean` (`2338` líneas, §6.5, `5` nodos, `20` declaraciones: `4` `none` + `1` `AC_omega`)
+    5. `TratadoIntegracion/Chapter6/RiemannComparisonVolterra.lean` (`1920` líneas, §§6.6–6.7, `4` nodos, `10` declaraciones: `4` `AC_omega`)
+- **Política anti-atajos (`DQA-14`):** `0` imports de `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal` ni `EReal`; toda la teoría de funciones medibles, funciones simples, integral en Etapas 1–3 (`ℒ¹`), teoremas de convergencia (Beppo Levi, Fatou, Lebesgue), comparación Riemann–Lebesgue, TFC de Lebesgue para derivadas acotadas y rescate de la función de Volterra (`TINT-THM-00021`) se construye íntegramente sobre `Chapter1`–`Chapter5`; `autoImplicit = false`; `warningAsError = true`; `0` `sorry` / `admit` / `axiom` local / `unsafe`; pines inalterados (`PIN_DIFF_EXIT=0`).
+- **Auditoría explícita de elección (`DQA-18`) del Capítulo 6 (`23/23` nodos):**
+  - **`17` nodos con `set-theoretic-choice: none`:** todos los nodos de §§6.2–6.3 (`TINT-DEF-00023`, `TINT-PRO-00029`, `TINT-PRO-00030`, `TINT-DEF-00024`, `TINT-THM-00028`, `TINT-DEF-00025`, `TINT-PRO-00031`, `TINT-DEF-00026`, `TINT-DEF-00027`, `TINT-PRO-00032`), los teoremas abstractos de §6.4 (`TINT-THM-00029`, `TINT-COR-00007`, `TINT-THM-00030`) y los teoremas abstractos de §6.5 (`TINT-DEF-00028`, `TINT-PRO-00033`, `TINT-THM-00031`, `TINT-COR-00008`).
+  - **`6` nodos con `set-theoretic-choice: AC_omega`:** `TINT-CEX-00014` (§6.4.4), `TINT-CEX-00015` (§6.5.5), `TINT-THM-00032` (§6.6.1), `TINT-CEX-00016` (§6.6.2), `TINT-THM-00033` (§6.7.1) y `TINT-COR-00009` (§6.7.2) — todos heredando `AC_omega` exclusivamente de la medida de Lebesgue `λ₁` de `Chapter5/LebesgueMeasure.lean`.
   - **`0` nodos con `set-theoretic-choice: AC`.**
 
-## 2. Mapa 1-a-1 de nodos de Fase 1 (`14/23` nodos — `proof-review`)
+## 2. Mapa 1-a-1 de nodos del Capítulo 6 (`23/23` nodos — `proof-review`)
 
 | `result-id` | Localizador `TINT-C06` | Módulo Lean | Declaraciones auditadas | `set-theoretic-choice` | `lean-meta-axioms` |
 |---|---|---|---|---|---|
@@ -46,23 +50,52 @@ canonical-target: "TINT-C06 v1.0.0 (closed, Fase 1 §§6.2–6.4)"
 | `TINT-COR-00007` | §6.4.2 | `Chapter6/MonotoneFatou.lean` | `TINT_COR_00007_add_and_linear`, `_beppo_levi_series`, `_inducedMeasure` | `none` | `[propext, Classical.choice, Quot.sound]` |
 | `TINT-THM-00030` | §6.4.3 | `Chapter6/MonotoneFatou.lean` | `TINT_THM_00030_fatou` | `none` | `[propext, Classical.choice, Quot.sound]` |
 | `TINT-CEX-00014` | §6.4.4 | `Chapter6/MonotoneFatou.lean` | `TINT_CEX_00014_spike`, `_sliding`, `_tail`, `_strict_fatou_and_decreasing_failure` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-DEF-00028` | §6.5.1 | `Chapter6/DominatedConvergence.lean` | `TINT_DEF_00028_L1Integrable`, `_l1Integrable_iff_abs`, `_l1Integral`, `_l1IntegralOn`, `_l1Add`, `_l1Sub` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-PRO-00033` | §6.5.2 | `Chapter6/DominatedConvergence.lean` | `TINT_PRO_00033_linearity`, `_mono_and_triangle`, `_ae_invariance`, `_countable_additivity` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00031` | §6.5.3 | `Chapter6/DominatedConvergence.lean` | `TINT_THM_00031_dominated_convergence`, `_dominated_convergence_real` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-COR-00008` | §6.5.4 | `Chapter6/DominatedConvergence.lean` | `TINT_COR_00008_bounded_convergence`, `_continuity_under_integral`, `_leibniz_diff_under_integral` | `none` | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-CEX-00015` | §6.5.5 | `Chapter6/DominatedConvergence.lean` | `TINT_CEX_00015_flatBlock`, `_flatEnvelope`, `_spikeEnvelope`, `_triangleEnvelope`, `_dominant_essential` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00032` | §6.6.1 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_THM_00032_dyadicPart`, `_dyadicLower`, `_dyadicUpper`, `_darboux_envelopes`, `_riemann_subset_lebesgue`, `_strict_inclusion_and_crisis1` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-CEX-00016` | §6.6.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_CEX_00016_altHarmonicStep`, `_improper_riemann_not_L1` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-THM-00033` | §6.7.1 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_THM_00033_lebesgue_ftc_bounded_deriv` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
+| `TINT-COR-00009` | §6.7.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_COR_00009_volterra_rescue` | **`AC_omega`** | `[propext, Classical.choice, Quot.sound]` |
 
-## 3. Evidencia de compilación, auditoría y escaneo estático (Fase 1)
+## 3. Notas de fidelidad y diseño técnico
+
+- **Espacio de medida arbitrario no completo en §6.5 (`TINT-THM-00031`):** la prueba del Teorema de Convergencia Dominada (Lebesgue 1908) opera en un espacio de medida `(X, ℳ, μ)` arbitrario sin suponer completitud, acotando los conjuntos excepcionales con la envoltura medible nula canónica `N_total := N_conv ∪ N_g ∪ ⋃_k (N_dom k ∪ N_fin k)`.
+- **Regla de Leibniz secuencial (`TINT-COR-00008`):** tanto la continuidad como la derivación paramétrica bajo el signo integral se demuestran directamente vía `TINT_THM_00031_dominated_convergence_real` para toda sucesión `t_k → t₀` (y `t_k ≠ t₀` en Leibniz), combinada con el teorema del valor medio real de Lagrange sobre `[t₀, t_k]` / `[t_k, t₀]`.
+- **Envolventes diádicas y completitud de `λ₁` (`TINT-THM-00032`):** para `f ∈ ℛ([a, b])`, las escalonadas diádicas `u_k ≤ f ≤ v_k` producen envolventes Borel-medibles `u ≤ f ≤ v` con `∫_{[a, b]} u dλ₁ = L(f)` y `∫_{[a, b]} v dλ₁ = U(f)`; cuando `L(f) = U(f)`, la completitud de `λ₁` (`(TINT_THM_00024_caratheodory ...).2`) transfiere la `ℒ(ℝ)`-medibilidad de `u` a `f · 1_{[a, b]}` e identifica ambas integrales. La parte 3 resuelve de forma explícita la Crisis I completa (`D ∉ ℛ([a, b])` con integral `0`, `1_K ∉ ℛ([0, 1])` con integral `1/2`, y convergencia `L¹` de `TINT_CEX_00010_dirichletApprox` a `D`).
+- **TFC de Lebesgue y rescate de Volterra (`TINT-THM-00033`, `TINT-COR-00009`):** `TINT_THM_00033_lebesgue_ftc_bounded_deriv` prolonga `F` continuamente a `[a, b + 1]` y aplica DCT a los cocientes incrementales `g_k(x) = (k + 1)(F_ext(x + 1/(k + 1)) - F_ext(x))`, cuya integral de Riemann se calcula exactamente por cambio de variable (`TINT_THM_00012_change_of_variables`) y aditividad por intervalos (`TINT_PRO_00011_interval_additivity`). `TINT_COR_00009_volterra_rescue` instancia dicho teorema sobre `TINT_DEF_00014_volterra` y `TINT_DEF_00014_volterraDeriv` de `Chapter4/Volterra.lean`, cerrando la Crisis III.
+
+## 4. Evidencia de compilación, auditoría y escaneo estático (Fase 1 + Fase 2)
 
 ```text
-✔ [2239/2240] Built TratadoIntegracion (18s)
-Build completed successfully (2240 jobs).
-TOTAL=459 (452 con axiomas + 7 sin axiomas) BAD=0 SORRY_AX=0
-STATIC_VIOLATIONS=0 (28 archivos .lean)
+✔ [2238/2242] Built TratadoIntegracion.Chapter6.DominatedConvergence (36s)
+✔ [2239/2242] Built TratadoIntegracion.Chapter6.RiemannComparisonVolterra (40s)
+ℹ [2240/2242] Built TratadoIntegracion.Audit (19s)
+✔ [2241/2242] Built TratadoIntegracion (19s)
+Build completed successfully (2242 jobs).
+LAKE_BUILD_EXIT=0
+AUDIT_EXIT=0
+TOTAL=489 (WITH_AXIOMS=482, AXIOM_FREE=7)
+BAD=0
+SORRY_AX=0
+STATIC_VIOLATIONS=0
 PIN_DIFF_EXIT=0
 ```
 
-## 4. Hashes SHA-256 de fuentes (Fase 1)
+- **Integración continua (`Lean CI`):**
+  - Fase 1 (`TINT-LEAN-0007-A`, commit `92d2582069e880986ec72a824dd5cc1b75b9944e`): **PASS** — run [`47685158596`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47685158596).
+  - Fase 2 (`TINT-LEAN-0007-B`, integración completa 23/23): pendiente de registro inmediato tras push a `main`.
 
-| Archivo | SHA-256 |
-|---|---|
-| `TratadoIntegracion.lean` | `4f91540ca62f2bb6dec1f5d22cdb7fe18fbb19fe28a4999fd08850e6d5c04f4b` |
-| `TratadoIntegracion/Audit.lean` | `bb4c31a7d3bc61560fedaef8bd498604f4915747b244561246f3d1fa73f42c76` |
-| `TratadoIntegracion/Chapter6/MeasurableFunctions.lean` | `dcd83c114d73a6236002406ae63e4b09664af79944f494c2e66413d3ac196d58` |
-| `TratadoIntegracion/Chapter6/LebesgueIntegralNN.lean` | `bfe5341a9516fe382296d74d49d562e27852400f1f35ba3b6e2055d469a4fa49` |
-| `TratadoIntegracion/Chapter6/MonotoneFatou.lean` | `a578a3989eb80a461495eb8faf0ccba94933412b26101acc3b6b7ce5808908f7` |
+## 5. Hashes SHA-256 de fuentes (Fase 2 — Capítulo 6 completo)
+
+| Archivo | Líneas | SHA-256 |
+|---|---:|---|
+| `TratadoIntegracion.lean` | 30 | `bfc1225cfcf9748901a3318bf78dd42dce4226ddbff1a4646ac930d7beedb951` |
+| `TratadoIntegracion/Audit.lean` | 591 | `a9dbbcd282069b68e868da46804d4f686e6133eb99d2ecf4188c7e122912b6d3` |
+| `TratadoIntegracion/Chapter6/MeasurableFunctions.lean` | 1931 | `dcd83c114d73a6236002406ae63e4b09664af79944f494c2e66413d3ac196d58` |
+| `TratadoIntegracion/Chapter6/LebesgueIntegralNN.lean` | 855 | `bfe5341a9516fe382296d74d49d562e27852400f1f35ba3b6e2055d469a4fa49` |
+| `TratadoIntegracion/Chapter6/MonotoneFatou.lean` | 663 | `a578a3989eb80a461495eb8faf0ccba94933412b26101acc3b6b7ce5808908f7` |
+| `TratadoIntegracion/Chapter6/DominatedConvergence.lean` | 2338 | `f1871fa343e97d76f0ae860d14419793d6204267d8329a1d1c82e18dd42c8fc3` |
+| `TratadoIntegracion/Chapter6/RiemannComparisonVolterra.lean` | 1920 | `2f7afe8f5b85c1cf6879e2f09b55d572595dc030f0ca0fc322b392576de46f09` |

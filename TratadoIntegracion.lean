@@ -25,4 +25,6 @@ import TratadoIntegracion.Chapter5.RegularityVitali
 import TratadoIntegracion.Chapter6.MeasurableFunctions
 import TratadoIntegracion.Chapter6.LebesgueIntegralNN
 import TratadoIntegracion.Chapter6.MonotoneFatou
+import TratadoIntegracion.Chapter6.DominatedConvergence
+import TratadoIntegracion.Chapter6.RiemannComparisonVolterra
 import TratadoIntegracion.Audit
