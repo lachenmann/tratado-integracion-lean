@@ -1,5 +1,13 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [Sin publicar] — `TINT-LEAN-0007` (`proof-review` — Capítulo 6)
+
+### Añadido (`TINT-LEAN-0007-A` — Fase 1 del Capítulo 6, §§6.2–6.4, `14/23` nodos, `47` declaraciones)
+- `TratadoIntegracion/Chapter6/MeasurableFunctions.lean` (§6.2, `5` nodos, `23` declaraciones, `choice-use: none`): `σ`-álgebra traza, funciones medibles extendidas/no negativas/reales/Borel/Lebesgue, caracterización por los cuatro rayos y Borel, estabilidad algebraica y bajo extremos/límites numerables, funciones simples no negativas y aproximación simple diádica (`TINT-THM-00028`).
+- `TratadoIntegracion/Chapter6/LebesgueIntegralNN.lean` (§6.3, `5` nodos, `15` declaraciones, `choice-use: none`): integral en Etapa 1 (independencia de la representación por átomos medibles, linealidad, monotonía, medida inducida), integral en Etapa 2 por supremo de simples, relación `μ`-c.t.p. con envoltura medible nula y propiedades básicas (consistencia, homogeneidad, Markov, anulación e invariancia `μ`-c.t.p.).
+- `TratadoIntegracion/Chapter6/MonotoneFatou.lean` (§6.4, `4` nodos, `9` declaraciones: `3` `none` + `1` `AC_omega`): Teorema de Convergencia Monótona (Beppo Levi 1906), aditividad/linealidad/serie de Beppo Levi/medida inducida, Lema de Fatou (1906) y los tres contraejemplos de desigualdad estricta y fracaso decreciente (`TINT-CEX-00014` bajo `λ₁`).
+- Acta técnica inicial en `docs/checkpoints/TINT-LEAN-0007.md` (`v0.1.0`, `status: proof-review`, `TOTAL=459`, `BAD=0`, `SORRY_AX=0`, `PIN_DIFF_EXIT=0`).
+
 ## [0.6.0] — 2026-12-04 (`TINT-LEAN-0006`, `closed v1.0.0` — Capítulos 1–5 completos `112/112` nodos)
 
 ### Añadido y cerrado (`TINT-LEAN-0006` — Certificación completa y cierre del Capítulo 5, §§5.2–5.7, `24/24` nodos)

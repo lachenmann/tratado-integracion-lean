@@ -22,4 +22,7 @@ import TratadoIntegracion.Chapter5.SigmaAlgebrasBorel
 import TratadoIntegracion.Chapter5.Caratheodory
 import TratadoIntegracion.Chapter5.LebesgueMeasure
 import TratadoIntegracion.Chapter5.RegularityVitali
+import TratadoIntegracion.Chapter6.MeasurableFunctions
+import TratadoIntegracion.Chapter6.LebesgueIntegralNN
+import TratadoIntegracion.Chapter6.MonotoneFatou
 import TratadoIntegracion.Audit

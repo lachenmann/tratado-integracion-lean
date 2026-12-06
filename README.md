@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–5:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal` ni equivalentes de teoría de la medida o integración de Mathlib.
+- **Prohibición estricta en Capítulos 1–6:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal` ni equivalentes de teoría de la medida o integración de Mathlib.
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.6.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.6.0) (**Capítulos 1–5 completos `closed v1.0.0`**: **112/112 nodos**, **412 declaraciones** en `pass`, `0` en `proof-review`; releases `v0.1.0`–`v0.6.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; Capítulos 1–5 100 % certificados) |
+| Checkpoints activos (`proof-review`) | `TINT-LEAN-0007` (**Capítulo 6 — Fase 1 §§6.2–6.4**: `14/23` nodos, `47` declaraciones en `proof-review`, acta [C06](docs/checkpoints/TINT-LEAN-0007.md)) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -165,6 +165,25 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-PRO-00028` | §5.6.1 | `Chapter5/RegularityVitali.lean` | `TINT_PRO_00028_translateSet`, `_scaleSet`, `_translation_invariance`, `_scaling_and_reflection`, `_translation_invariance_1D` | **`AC_omega`** |
 | `TINT-THM-00026` | §5.6.2 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00026_regularity_characterization`, `_outer_inner_regularity` | **`AC_omega`** |
 | `TINT-THM-00027` | §5.7.1 | `Chapter5/RegularityVitali.lean` | `TINT_THM_00027_vitaliSet`, `_vitali_nonmeasurable`, `_vitali_rigidity`, `_impossibility_universal_measure` | **`AC`** |
+
+## Nodos en revisión — Capítulo 6 (`14/23` nodos Fase 1, `TINT-LEAN-0007`, `proof-review v0.1.0`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones auditadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00023` | §6.2.1 | `Chapter6/MeasurableFunctions.lean` | `TINT_DEF_00023_traceSigma`, `_ExtMeasurable`, `_NNMeasurable`, `_RealMeasurable`, `_BorelMeasurable`, `_BorelMeasurableR`, `_LebesgueMeasurable`, `_LebesgueMeasurableR` | `none` |
+| `TINT-PRO-00029` | §6.2.2 | `Chapter6/MeasurableFunctions.lean` | `TINT_PRO_00029_ray_equivalences`, `_borel_characterization`, `_continuous_borel_measurable`, `_comp_borel_measurable` | `none` |
+| `TINT-PRO-00030` | §6.2.3 | `Chapter6/MeasurableFunctions.lean` | `TINT_PRO_00030_algebra`, `_countable_limits` | `none` |
+| `TINT-DEF-00024` | §6.2.4 | `Chapter6/MeasurableFunctions.lean` | `TINT_DEF_00024_indicator`, `_nnIndicator`, `_SimpleNNFun`, `_SimpleNNFun.canonical_repr`, `_SimpleNNFun.ofFinsetSum` | `none` |
+| `TINT-THM-00028` | §6.2.5 | `Chapter6/MeasurableFunctions.lean` | `TINT_THM_00028_dyadicLevel`, `_dyadicTop`, `_dyadicApprox`, `_simple_approximation` | `none` |
+| `TINT-DEF-00025` | §6.3.1 | `Chapter6/LebesgueIntegralNN.lean` | `TINT_DEF_00025_simpleIntegral`, `_simpleIntegralOn` | `none` |
+| `TINT-PRO-00031` | §6.3.2 | `Chapter6/LebesgueIntegralNN.lean` | `TINT_PRO_00031_repr_independent`, `_simpleIntegralOn_eq`, `_linearity_and_mono`, `_inducedMeasure`, `_inducedMeasure_spec` | `none` |
+| `TINT-DEF-00026` | §6.3.3 | `Chapter6/LebesgueIntegralNN.lean` | `TINT_DEF_00026_nnIntegral`, `_nnIntegralOn` | `none` |
+| `TINT-DEF-00027` | §6.3.4 | `Chapter6/LebesgueIntegralNN.lean` | `TINT_DEF_00027_AlmostEverywhere` | `none` |
+| `TINT-PRO-00032` | §6.3.5 | `Chapter6/LebesgueIntegralNN.lean` | `TINT_PRO_00032_consistent_simple`, `_mono_homog_null`, `_markov`, `_zero_and_finite_ae`, `_ae_invariance` | `none` |
+| `TINT-THM-00029` | §6.4.1 | `Chapter6/MonotoneFatou.lean` | `TINT_THM_00029_monotone_convergence` | `none` |
+| `TINT-COR-00007` | §6.4.2 | `Chapter6/MonotoneFatou.lean` | `TINT_COR_00007_add_and_linear`, `_beppo_levi_series`, `_inducedMeasure` | `none` |
+| `TINT-THM-00030` | §6.4.3 | `Chapter6/MonotoneFatou.lean` | `TINT_THM_00030_fatou` | `none` |
+| `TINT-CEX-00014` | §6.4.4 | `Chapter6/MonotoneFatou.lean` | `TINT_CEX_00014_spike`, `_sliding`, `_tail`, `_strict_fatou_and_decreasing_failure` | **`AC_omega`** |
 
 ## Reproducibilidad local
 

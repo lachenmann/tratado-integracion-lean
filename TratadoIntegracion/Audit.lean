@@ -22,9 +22,12 @@ import TratadoIntegracion.Chapter5.SigmaAlgebrasBorel
 import TratadoIntegracion.Chapter5.Caratheodory
 import TratadoIntegracion.Chapter5.LebesgueMeasure
 import TratadoIntegracion.Chapter5.RegularityVitali
+import TratadoIntegracion.Chapter6.MeasurableFunctions
+import TratadoIntegracion.Chapter6.LebesgueIntegralNN
+import TratadoIntegracion.Chapter6.MonotoneFatou
 
 /-!
-# Auditoría metateórica de axiomas — Capítulos 1–5 (`TINT-LEAN-0001`–`0006`)
+# Auditoría metateórica de axiomas — Capítulos 1–6 (`TINT-LEAN-0001`–`0007`)
 
 Ejecutar con:
 
@@ -497,3 +500,56 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00027_vitali_nonmeasurable
 #print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00027_vitali_rigidity
 #print axioms TratadoIntegracion.Chapter5.RegularityVitali.TINT_THM_00027_impossibility_universal_measure
+
+-- Capítulo 6, Sección 6.2: Funciones medibles y aproximación por funciones simples
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_traceSigma
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_ExtMeasurable
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_NNMeasurable
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_RealMeasurable
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_BorelMeasurable
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_BorelMeasurableR
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_LebesgueMeasurable
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00023_LebesgueMeasurableR
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_PRO_00029_ray_equivalences
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_PRO_00029_borel_characterization
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_PRO_00029_continuous_borel_measurable
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_PRO_00029_comp_borel_measurable
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_PRO_00030_algebra
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_PRO_00030_countable_limits
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00024_indicator
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00024_nnIndicator
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00024_SimpleNNFun
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00024_SimpleNNFun.canonical_repr
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_DEF_00024_SimpleNNFun.ofFinsetSum
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_THM_00028_dyadicLevel
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_THM_00028_dyadicTop
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_THM_00028_dyadicApprox
+#print axioms TratadoIntegracion.Chapter6.MeasurableFunctions.TINT_THM_00028_simple_approximation
+
+-- Capítulo 6, Sección 6.3: La integral de Lebesgue en las Etapas 1 y 2
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_DEF_00025_simpleIntegral
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_DEF_00025_simpleIntegralOn
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00031_repr_independent
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00031_simpleIntegralOn_eq
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00031_linearity_and_mono
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00031_inducedMeasure
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00031_inducedMeasure_spec
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_DEF_00026_nnIntegral
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_DEF_00026_nnIntegralOn
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_DEF_00027_AlmostEverywhere
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00032_consistent_simple
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00032_mono_homog_null
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00032_markov
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00032_zero_and_finite_ae
+#print axioms TratadoIntegracion.Chapter6.LebesgueIntegralNN.TINT_PRO_00032_ae_invariance
+
+-- Capítulo 6, Sección 6.4: Convergencia monótona (Beppo Levi 1906) y el lema de Fatou (1906)
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_THM_00029_monotone_convergence
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_COR_00007_add_and_linear
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_COR_00007_beppo_levi_series
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_COR_00007_inducedMeasure
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_THM_00030_fatou
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_CEX_00014_spike
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_CEX_00014_sliding
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_CEX_00014_tail
+#print axioms TratadoIntegracion.Chapter6.MonotoneFatou.TINT_CEX_00014_strict_fatou_and_decreasing_failure
