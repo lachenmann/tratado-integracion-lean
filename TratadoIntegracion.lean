@@ -27,4 +27,7 @@ import TratadoIntegracion.Chapter6.LebesgueIntegralNN
 import TratadoIntegracion.Chapter6.MonotoneFatou
 import TratadoIntegracion.Chapter6.DominatedConvergence
 import TratadoIntegracion.Chapter6.RiemannComparisonVolterra
+import TratadoIntegracion.Chapter7.ExtensionCompletion
+import TratadoIntegracion.Chapter7.ProductMeasure
+import TratadoIntegracion.Chapter7.FubiniTonelli
 import TratadoIntegracion.Audit

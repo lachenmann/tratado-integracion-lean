@@ -27,9 +27,12 @@ import TratadoIntegracion.Chapter6.LebesgueIntegralNN
 import TratadoIntegracion.Chapter6.MonotoneFatou
 import TratadoIntegracion.Chapter6.DominatedConvergence
 import TratadoIntegracion.Chapter6.RiemannComparisonVolterra
+import TratadoIntegracion.Chapter7.ExtensionCompletion
+import TratadoIntegracion.Chapter7.ProductMeasure
+import TratadoIntegracion.Chapter7.FubiniTonelli
 
 /-!
-# Auditoría metateórica de axiomas — Capítulos 1–6 (`TINT-LEAN-0001`–`0007`)
+# Auditoría metateórica de axiomas — Capítulos 1–7 (`TINT-LEAN-0001`–`0008`, §§7.2–7.4)
 
 Ejecutar con:
 
@@ -589,3 +592,58 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_CEX_00016_improper_riemann_not_L1
 #print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_THM_00033_lebesgue_ftc_bounded_deriv
 #print axioms TratadoIntegracion.Chapter6.RiemannComparisonVolterra.TINT_COR_00009_volterra_rescue
+
+-- Capítulo 7, Sección 7.2: Teorema π-λ de Dynkin, Carathéodory–Hahn y completación
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_DEF_00029_PreMeasure
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_DEF_00029_IsSigmaFinitePreMeasure
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_DEF_00029_IsPiSystem
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_DEF_00029_IsLambdaSystem
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_THM_00034_lambdaGenerated
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_THM_00034_pi_lambda
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_COR_00010_uniqueness_pi_system
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_THM_00035_inducedOuterVal
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_THM_00035_inducedOuter
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_THM_00035_extendedMeasure
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_THM_00035_caratheodory_hahn
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_DEF_00030_completedSets
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_DEF_00030_completedVal
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_PRO_00034_well_defined
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_PRO_00034_completedSigma
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_PRO_00034_completedMeasure
+#print axioms TratadoIntegracion.Chapter7.ExtensionCompletion.TINT_PRO_00034_completion_properties
+
+-- Capítulo 7, Sección 7.3: Espacios medibles producto, secciones, medida producto y contraejemplo AC aislado
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_DEF_00031_measurableRectangles
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_DEF_00031_productSigma
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_DEF_00031_sectionX
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_DEF_00031_sectionY
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_DEF_00031_funSectionX
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_DEF_00031_funSectionY
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00035_section_set_measurable
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00035_section_fun_measurable
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_THM_00036_section_measures_and_iterated
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_THM_00036_productMeasure
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_THM_00036_productMeasure_spec
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_prodEquiv
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_borelLebesgueMeasure
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_borel_product
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_lebesgue_eq_borel_completion
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_borel_product_measure
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_lebesgueProdTargetSigma
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_lebesgueProdTargetMeasure
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_PRO_00036_lebesgue_product_and_completion
+#print axioms TratadoIntegracion.Chapter7.ProductMeasure.TINT_CEX_00019_product_lebesgue_not_complete
+
+-- Capítulo 7, Sección 7.4: Teoremas de Tonelli (1909) y Fubini (1907), versión completada y contraejemplos críticos
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_THM_00037_tonelli
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_THM_00038_fubini
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_COR_00011_completed_approx
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_COR_00011_completed_tonelli
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_COR_00011_completed_fubini
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00017_borelUnit
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00017_lebesgueUnit
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00017_countingUnit
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00017_diagonal
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00017_diagonal_non_sigma_finite
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00018_band
+#print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00018_alternating_band_no_fubini

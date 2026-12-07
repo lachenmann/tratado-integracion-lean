@@ -1,5 +1,13 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [Unreleased] — `TINT-LEAN-0008` (`proof-review` — Capítulo 7)
+
+### Añadido (`TINT-LEAN-0008-A`, Fase 1 §§7.2–7.4 — `16/24` nodos, `49` declaraciones)
+- `TratadoIntegracion/Chapter7/ExtensionCompletion.lean` (§7.2, `6` nodos, `17` declaraciones: `4` `none` + `2` `AC_omega`): premedidas y sistemas `π`/`λ` (`TINT-DEF-00029`), teorema `π`-`λ` de Dynkin (`TINT-THM-00034`), unicidad de medidas `σ`-finitas (`TINT-COR-00010`), teorema de extensión de Carathéodory–Hahn (`TINT-THM-00035`), y completación de espacios de medida (`TINT-DEF-00030`, `TINT-PRO-00034`).
+- `TratadoIntegracion/Chapter7/ProductMeasure.lean` (§7.3, `5` nodos, `20` declaraciones: `3` `none` + `1` `AC_omega` + `1` hoja aislada **`AC`**): `σ`-álgebra producto y secciones (`TINT-DEF-00031`, `TINT-PRO-00035`), existencia y unicidad de la medida producto `μ × ν` (`TINT-THM-00036`), factorización de Borel y completación de Lebesgue `λ_{m+n} = \overline{λ_m × λ_n}` (`TINT-PRO-00036`), y contraejemplo aislado de no completitud del producto `ℒ(ℝ) ⊗ ℒ(ℝ)` usando `TINT_THM_00027_vitaliSet` (`TINT-CEX-00019`, hoja aislada **`AC`**).
+- `TratadoIntegracion/Chapter7/FubiniTonelli.lean` (§7.4, `5` nodos, `12` declaraciones: `3` `none` + `2` `AC_omega`, sin referencia a `TINT-CEX-00019`): Teorema de Tonelli (`TINT-THM-00037`), Teorema de Fubini (`TINT-THM-00038`), versión para la completación (`TINT-COR-00011`), contraejemplo de la diagonal bajo `λ₁ × #` (`TINT-CEX-00017`) y banda alternada en `ℕ × ℕ` (`TINT-CEX-00018`).
+- `TratadoIntegracion/Audit.lean` actualizado a `538` declaraciones (`BAD=0`, `SORRY_AX=0`, `STATIC_VIOLATIONS=0`, `PIN_DIFF_EXIT=0`) y acta técnica `docs/checkpoints/TINT-LEAN-0008.md` en `status: proof-review`.
+
 ## [0.7.0] — 2026-12-06 (`TINT-LEAN-0007`, `closed v1.0.0` — Capítulos 1–6 completos `135/135` nodos)
 
 ### Añadido y cerrado (`TINT-LEAN-0007` — Certificación completa y cierre del Capítulo 6, §§6.2–6.7, `23/23` nodos)

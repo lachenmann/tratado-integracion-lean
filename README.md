@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–6:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal` ni equivalentes de teoría de la medida o integración de Mathlib.
+- **Prohibición estricta en Capítulos 1–7:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib.
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.7.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.7.0) (**Capítulos 1–6 completos `closed v1.0.0`**: **135/135 nodos**, **489 declaraciones** en `pass`, `0` en `proof-review`; releases `v0.1.0`–`v0.7.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos pendientes en `proof-review`) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0008`](docs/checkpoints/TINT-LEAN-0008.md) (Capítulo 7 Fase 1 §§7.2–7.4: **`16/24` nodos**, `49` declaraciones en `proof-review`; acumulado en `main`: `151` nodos, `538` declaraciones) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -193,6 +193,27 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-CEX-00016` | §6.6.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_CEX_00016_altHarmonicStep`, `_improper_riemann_not_L1` | **`AC_omega`** |
 | `TINT-THM-00033` | §6.7.1 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_THM_00033_lebesgue_ftc_bounded_deriv` | **`AC_omega`** |
 | `TINT-COR-00009` | §6.7.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_COR_00009_volterra_rescue` | **`AC_omega`** |
+
+## Nodos en revisión (`proof-review`) — Capítulo 7 (`TINT-LEAN-0008`, Fase 1 §§7.2–7.4: `16/24` nodos)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00029` | §7.2.1 | `Chapter7/ExtensionCompletion.lean` | `TINT_DEF_00029_PreMeasure`, `_IsSigmaFinitePreMeasure`, `_IsPiSystem`, `_IsLambdaSystem` | `none` |
+| `TINT-THM-00034` | §7.2.2 | `Chapter7/ExtensionCompletion.lean` | `TINT_THM_00034_lambdaGenerated`, `_pi_lambda` | `none` |
+| `TINT-COR-00010` | §7.2.3 | `Chapter7/ExtensionCompletion.lean` | `TINT_COR_00010_uniqueness_pi_system` | `none` |
+| `TINT-THM-00035` | §7.2.4 | `Chapter7/ExtensionCompletion.lean` | `TINT_THM_00035_inducedOuterVal`, `_inducedOuter`, `_extendedMeasure`, `_caratheodory_hahn` | **`AC_omega`** |
+| `TINT-DEF-00030` | §7.2.5 | `Chapter7/ExtensionCompletion.lean` | `TINT_DEF_00030_completedSets`, `_completedVal` | `none` |
+| `TINT-PRO-00034` | §7.2.6 | `Chapter7/ExtensionCompletion.lean` | `TINT_PRO_00034_well_defined`, `_completedSigma`, `_completedMeasure`, `_completion_properties` | **`AC_omega`** |
+| `TINT-DEF-00031` | §7.3.1 | `Chapter7/ProductMeasure.lean` | `TINT_DEF_00031_measurableRectangles`, `_productSigma`, `_sectionX`, `_sectionY`, `_funSectionX`, `_funSectionY` | `none` |
+| `TINT-PRO-00035` | §7.3.2 | `Chapter7/ProductMeasure.lean` | `TINT_PRO_00035_section_set_measurable`, `_section_fun_measurable` | `none` |
+| `TINT-THM-00036` | §7.3.3 | `Chapter7/ProductMeasure.lean` | `TINT_THM_00036_section_measures_and_iterated`, `_productMeasure`, `_productMeasure_spec` | `none` |
+| `TINT-PRO-00036` | §7.3.4 | `Chapter7/ProductMeasure.lean` | `TINT_PRO_00036_prodEquiv`, `_borelLebesgueMeasure`, `_borel_product`, `_lebesgue_eq_borel_completion`, `_borel_product_measure`, `_lebesgueProdTargetSigma`, `_lebesgueProdTargetMeasure`, `_lebesgue_product_and_completion` | **`AC_omega`** |
+| `TINT-CEX-00019` | §7.3.5 | `Chapter7/ProductMeasure.lean` | `TINT_CEX_00019_product_lebesgue_not_complete` | **`AC`** |
+| `TINT-THM-00037` | §7.4.1 | `Chapter7/FubiniTonelli.lean` | `TINT_THM_00037_tonelli` | `none` |
+| `TINT-THM-00038` | §7.4.2 | `Chapter7/FubiniTonelli.lean` | `TINT_THM_00038_fubini` | `none` |
+| `TINT-COR-00011` | §7.4.3 | `Chapter7/FubiniTonelli.lean` | `TINT_COR_00011_completed_approx`, `_completed_tonelli`, `_completed_fubini` | **`AC_omega`** |
+| `TINT-CEX-00017` | §7.4.4 | `Chapter7/FubiniTonelli.lean` | `TINT_CEX_00017_borelUnit`, `_lebesgueUnit`, `_countingUnit`, `_diagonal`, `_diagonal_non_sigma_finite` | **`AC_omega`** |
+| `TINT-CEX-00018` | §7.4.5 | `Chapter7/FubiniTonelli.lean` | `TINT_CEX_00018_band`, `_alternating_band_no_fubini` | `none` |
 
 ## Reproducibilidad local
 
