@@ -30,4 +30,6 @@ import TratadoIntegracion.Chapter6.RiemannComparisonVolterra
 import TratadoIntegracion.Chapter7.ExtensionCompletion
 import TratadoIntegracion.Chapter7.ProductMeasure
 import TratadoIntegracion.Chapter7.FubiniTonelli
+import TratadoIntegracion.Chapter7.LinearLebesgue
+import TratadoIntegracion.Chapter7.ChangeOfVariables
 import TratadoIntegracion.Audit

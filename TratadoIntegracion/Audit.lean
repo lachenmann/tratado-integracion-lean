@@ -30,9 +30,11 @@ import TratadoIntegracion.Chapter6.RiemannComparisonVolterra
 import TratadoIntegracion.Chapter7.ExtensionCompletion
 import TratadoIntegracion.Chapter7.ProductMeasure
 import TratadoIntegracion.Chapter7.FubiniTonelli
+import TratadoIntegracion.Chapter7.LinearLebesgue
+import TratadoIntegracion.Chapter7.ChangeOfVariables
 
 /-!
-# Auditoría metateórica de axiomas — Capítulos 1–7 (`TINT-LEAN-0001`–`0008`, §§7.2–7.4)
+# Auditoría metateórica de axiomas — Capítulos 1–7 (`TINT-LEAN-0001`–`0008`, 159/159 nodos)
 
 Ejecutar con:
 
@@ -647,3 +649,58 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00017_diagonal_non_sigma_finite
 #print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00018_band
 #print axioms TratadoIntegracion.Chapter7.FubiniTonelli.TINT_CEX_00018_alternating_band_no_fubini
+
+-- Capítulo 7, Sección 7.5: Transformaciones lineales, determinante de Leibniz propio y medida de Lebesgue
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_IsLinearMapRn
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_MatrixRn
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_stdBasis
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_matApply
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_matOfLinear
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_matMul
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_matId
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_matTranspose
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_IsInvertibleMat
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_vecInfNorm
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_matInfNorm
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_permInversions
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_permSign
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_leibnizDet
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_permMat
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_scaleMat
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_shearMat
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_DEF_00032_IsOrthogonalMat
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_ElemMat
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_ElemMat.toMat
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_ElemMat.inv
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_elemListProd
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_IsRREF
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_gauss_reduction
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_row_and_elem_ops
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_det_mul_transpose_orth
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_LEM_00009_norm_and_continuity
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_THM_00039_linear_measure
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_THM_00039_linear_nnIntegral
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_THM_00039_linear_l1Integral
+#print axioms TratadoIntegracion.Chapter7.LinearLebesgue.TINT_COR_00012_orthogonal_isometry_invariance
+
+-- Capítulo 7, Sección 7.6: Cambio de variables C¹, coordenadas polares e integral gaussiana
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_DEF_00033_HasFrechetDerivAtN
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_DEF_00033_HasPartialDerivAt
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_DEF_00033_partialDeriv
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_DEF_00033_jacobianMat
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_DEF_00033_IsContinuousOnN
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_DEF_00033_IsC1On
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_DEF_00033_IsC1Diffeo
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_LEM_00010_frechet_and_chain
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_LEM_00010_lipschitz_on_box
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_LEM_00010_lusin_N
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_LEM_00010_cubic_distortion
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_THM_00040_change_of_variables
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polarU
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polarSlit
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polarV
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polarPhi
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_exp
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polarPsi
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polar_coordinates
+#print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_gaussian_integral

@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.7.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.7.0) (**Capítulos 1–6 completos `closed v1.0.0`**: **135/135 nodos**, **489 declaraciones** en `pass`, `0` en `proof-review`; releases `v0.1.0`–`v0.7.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md)) |
-| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0008`](docs/checkpoints/TINT-LEAN-0008.md) (Capítulo 7 Fase 1 §§7.2–7.4: **`16/24` nodos**, `49` declaraciones en `proof-review`; acumulado en `main`: `151` nodos, `538` declaraciones) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0008`](docs/checkpoints/TINT-LEAN-0008.md) (Capítulo 7 completo §§7.2–7.6: **`24/24` nodos**, `100` declaraciones en `proof-review`; acumulado en `main`: `159` nodos, `589` declaraciones) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -194,7 +194,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00033` | §6.7.1 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_THM_00033_lebesgue_ftc_bounded_deriv` | **`AC_omega`** |
 | `TINT-COR-00009` | §6.7.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_COR_00009_volterra_rescue` | **`AC_omega`** |
 
-## Nodos en revisión (`proof-review`) — Capítulo 7 (`TINT-LEAN-0008`, Fase 1 §§7.2–7.4: `16/24` nodos)
+## Nodos en revisión (`proof-review`) — Capítulo 7 (`TINT-LEAN-0008`, completo §§7.2–7.6: `24/24` nodos)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
@@ -214,6 +214,14 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-COR-00011` | §7.4.3 | `Chapter7/FubiniTonelli.lean` | `TINT_COR_00011_completed_approx`, `_completed_tonelli`, `_completed_fubini` | **`AC_omega`** |
 | `TINT-CEX-00017` | §7.4.4 | `Chapter7/FubiniTonelli.lean` | `TINT_CEX_00017_borelUnit`, `_lebesgueUnit`, `_countingUnit`, `_diagonal`, `_diagonal_non_sigma_finite` | **`AC_omega`** |
 | `TINT-CEX-00018` | §7.4.5 | `Chapter7/FubiniTonelli.lean` | `TINT_CEX_00018_band`, `_alternating_band_no_fubini` | `none` |
+| `TINT-DEF-00032` | §7.5.1 | `Chapter7/LinearLebesgue.lean` | `TINT_DEF_00032_IsLinearMapRn`, `_MatrixRn`, `_stdBasis`, `_matApply`, `_matOfLinear`, `_matMul`, `_matId`, `_matTranspose`, `_IsInvertibleMat`, `_vecInfNorm`, `_matInfNorm`, `_permInversions`, `_permSign`, `_leibnizDet`, `_permMat`, `_scaleMat`, `_shearMat`, `_IsOrthogonalMat` | `none` |
+| `TINT-LEM-00009` | §7.5.2 | `Chapter7/LinearLebesgue.lean` | `TINT_LEM_00009_ElemMat`, `_ElemMat.toMat`, `_ElemMat.inv`, `_elemListProd`, `_IsRREF`, `_gauss_reduction`, `_row_and_elem_ops`, `_det_mul_transpose_orth`, `_norm_and_continuity` | `none` |
+| `TINT-THM-00039` | §7.5.3 | `Chapter7/LinearLebesgue.lean` | `TINT_THM_00039_linear_measure`, `_linear_nnIntegral`, `_linear_l1Integral` | **`AC_omega`** |
+| `TINT-COR-00012` | §7.5.4 | `Chapter7/LinearLebesgue.lean` | `TINT_COR_00012_orthogonal_isometry_invariance` | **`AC_omega`** |
+| `TINT-DEF-00033` | §7.6.1 | `Chapter7/ChangeOfVariables.lean` | `TINT_DEF_00033_HasFrechetDerivAtN`, `_HasPartialDerivAt`, `_partialDeriv`, `_jacobianMat`, `_IsContinuousOnN`, `_IsC1On`, `_IsC1Diffeo` | `none` |
+| `TINT-LEM-00010` | §7.6.2 | `Chapter7/ChangeOfVariables.lean` | `TINT_LEM_00010_frechet_and_chain`, `_lipschitz_on_box`, `_lusin_N`, `_cubic_distortion` | **`AC_omega`** |
+| `TINT-THM-00040` | §7.6.3 | `Chapter7/ChangeOfVariables.lean` | `TINT_THM_00040_change_of_variables` | **`AC_omega`** |
+| `TINT-COR-00013` | §7.6.4 | `Chapter7/ChangeOfVariables.lean` | `TINT_COR_00013_polarU`, `_polarSlit`, `_polarV`, `_polarPhi`, `_exp`, `_polarPsi`, `_polar_coordinates`, `_gaussian_integral` | **`AC_omega`** |
 
 ## Reproducibilidad local
 
