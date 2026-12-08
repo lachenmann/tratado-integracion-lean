@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.7.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.7.0) (**Capítulos 1–6 completos `closed v1.0.0`**: **135/135 nodos**, **489 declaraciones** en `pass`, `0` en `proof-review`; releases `v0.1.0`–`v0.7.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md)) |
-| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0008`](docs/checkpoints/TINT-LEAN-0008.md) (Capítulo 7 completo §§7.2–7.6: **`24/24` nodos**, `100` declaraciones en `proof-review`; acumulado en `main`: `159` nodos, `589` declaraciones) |
+| Última release cerrada | [`v0.8.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.8.0) (**Capítulos 1–7 completos `closed v1.0.0`**: **159/159 nodos**, **589 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas; releases `v0.1.0`–`v0.8.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md)) |
+| Checkpoints activos (`proof-review`) | Ninguno (`0` en `proof-review`; siguiente previsto: Capítulo 8) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -194,7 +194,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00033` | §6.7.1 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_THM_00033_lebesgue_ftc_bounded_deriv` | **`AC_omega`** |
 | `TINT-COR-00009` | §6.7.2 | `Chapter6/RiemannComparisonVolterra.lean` | `TINT_COR_00009_volterra_rescue` | **`AC_omega`** |
 
-## Nodos en revisión (`proof-review`) — Capítulo 7 (`TINT-LEAN-0008`, completo §§7.2–7.6: `24/24` nodos)
+## Nodos certificados — Capítulo 7 (`24/24` nodos, `TINT-LEAN-0008`, `closed v1.0.0` / `v0.8.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|

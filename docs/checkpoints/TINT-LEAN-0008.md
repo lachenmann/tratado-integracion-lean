@@ -1,22 +1,25 @@
 ---
-title: "Checkpoint TINT-LEAN-0008 — Capítulo 7 completo (§§7.2–7.6, 24/24 nodos — proof-review)"
+title: "Checkpoint TINT-LEAN-0008 — Capítulo 7 completo (§§7.2–7.6, 24/24 nodos — closed v1.0.0 / v0.8.0)"
 project: "Tratado de integración"
 project-id: "TINT"
 checkpoint-id: "TINT-LEAN-0008"
-version: "0.2.0"
-status: "proof-review"
+version: "1.0.0"
+status: "closed"
 date: "2026-12-07"
 lean-version: "leanprover/lean4:v4.32.1"
 mathlib-version: "v4.32.1"
 mathlib-revision: "520045ab14e26149ee970e2e617ca04b09bde5d6"
 canonical-target: "TINT-C07 v1.0.0 (closed, Cap. 7 completo §§7.2–7.6)"
+release-tag: "v0.8.0"
+release-url: "https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.8.0"
 ---
 
-# `TINT-LEAN-0008` — Capítulo 7 completo (`proof-review` — §§7.2–7.6, `24/24` nodos → `159/159` acumulados)
+# `TINT-LEAN-0008` — Capítulo 7 completo (`closed v1.0.0` / [`v0.8.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.8.0) — §§7.2–7.6, `24/24` nodos → `159/159` acumulados)
 
 ## 1. Alcance y estado
 
-- **Estado:** **`proof-review` (`v0.2.0`)** — Capítulo 7 completo en ambas fases (`TINT-LEAN-0008-A` §§7.2–7.4 + `TINT-LEAN-0008-B` §§7.5–7.6: **`24/24` nodos** del Capítulo 7, **`100` declaraciones nuevas** → **`159` nodos totales** en repositorio: `135` `pass` C01–C06 + `24` `proof-review` C07; **`589` declaraciones auditadas**). La última release pública cerrada sigue siendo [`v0.7.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.7.0) (Capítulos 1–6 completos).
+- **Estado:** **`closed` (`v1.0.0`)** — Release pública [`v0.8.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.8.0) (**Capítulos 1–7 completos 100 % certificados en Lean 4: `159/159` nodos en `pass`, `589` declaraciones auditadas, `0` en `proof-review`**). Cotejo semántico línea a línea independiente de los 5 módulos de `Chapter7/` completado con dictamen **`PASS (24/24 nodos, 100 declaraciones, 0 discrepancias semánticas, 0 atajos, 0 fugas de TINT-CEX-00019)`** y cierre autorizado formalmente por el autor del tratado (A. Peña).
+- **Base previa cerrada:** Capítulos 1–6 completos (`TINT-LEAN-0001`–`0007`: `135/135` nodos, `489` declaraciones en `pass`, releases `v0.1.0`–`v0.7.0`).
 - **Módulos del Capítulo 7 (`5` módulos, `11 871` líneas, `24/24` nodos, `100` declaraciones):**
   1. `TratadoIntegracion/Chapter7/ExtensionCompletion.lean` (`956` líneas, §7.2, `6` nodos, `17` declaraciones: `4` `none` + `2` `AC_omega`)
   2. `TratadoIntegracion/Chapter7/ProductMeasure.lean` (`1693` líneas, §7.3, `5` nodos, `20` declaraciones: `3` `none` + `1` `AC_omega` + `1` hoja aislada **`AC`** `TINT-CEX-00019`)
@@ -32,7 +35,7 @@ canonical-target: "TINT-C07 v1.0.0 (closed, Cap. 7 completo §§7.2–7.6)"
   - **Fase 1 (`TINT-LEAN-0008-A`):** commit `7269f8c31ffff8614718588acb2924bc401c9659`, run [`47942808512`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47942808512) — **`PASS`**.
   - **Fase 2 (`TINT-LEAN-0008-B`):** commit `3ff9f635c646aef73963ecb1385afe19e71246bf`, run [`47955817821`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47955817821) — **`PASS`**.
 
-## 2. Mapa 1-a-1 de nodos del Capítulo 7 (`24/24` nodos — `proof-review`)
+## 2. Mapa 1-a-1 de nodos del Capítulo 7 (`24/24` nodos — `pass`, `closed v1.0.0` / `v0.8.0`)
 
 | `result-id` | Localizador `TINT-C07` | Módulo Lean | Declaraciones auditadas | `set-theoretic-choice` | `lean-meta-axioms` |
 |---|---|---|---|---|---|
