@@ -30,7 +30,7 @@ canonical-target: "TINT-C07 v1.0.0 (closed, Cap. 7 completo §§7.2–7.6)"
   - **`1` hoja aislada con `set-theoretic-choice: AC`:** `TINT-CEX-00019` (aislada al final de `ProductMeasure.lean`, heredando `AC` exclusivamente de `TINT_THM_00027_vitaliSet`; `CEX19_LEAKS=0`: ningún otro módulo del tratado la importa o invoca).
 - **CI remota (`Lean CI`):**
   - **Fase 1 (`TINT-LEAN-0008-A`):** commit `7269f8c31ffff8614718588acb2924bc401c9659`, run [`47942808512`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47942808512) — **`PASS`**.
-  - **Fase 2 (`TINT-LEAN-0008-B`):** pendiente de ejecución tras el push de `main` (se actualizará con el enlace oficial del run tras completar el workflow).
+  - **Fase 2 (`TINT-LEAN-0008-B`):** commit `3ff9f635c646aef73963ecb1385afe19e71246bf`, run [`47955817821`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/47955817821) — **`PASS`**.
 
 ## 2. Mapa 1-a-1 de nodos del Capítulo 7 (`24/24` nodos — `proof-review`)
 
