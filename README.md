@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–7:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib.
+- **Prohibición estricta en Capítulos 1–8:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno** (`0` referencias a Vitali ni Hahn–Banach).
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.8.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.8.0) (**Capítulos 1–7 completos `closed v1.0.0`**: **159/159 nodos**, **589 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas; releases `v0.1.0`–`v0.8.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md)) |
-| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0009`](docs/checkpoints/TINT-LEAN-0009.md) (`TINT-C08` §§8.2–8.6 completo: **25/25 nodos**, **112 declaraciones** en `proof-review`; acumulado Tomo I: **184/184 nodos**, **701 declaraciones**; sin tag ni release `v0.9.0`) |
+| Última release cerrada | [`v0.9.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.9.0) (**Tomo I completo — Capítulos 1–8 `closed v1.0.0`**: **184/184 nodos**, **701 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` en C08; releases `v0.1.0`–`v0.9.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md)) |
+| Checkpoints activos (`proof-review`) | Ninguno (`0` en `proof-review`; **Tomo I certificado al 100 %**; siguiente previsto: Tomo II) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -223,7 +223,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00040` | §7.6.3 | `Chapter7/ChangeOfVariables.lean` | `TINT_THM_00040_change_of_variables` | **`AC_omega`** |
 | `TINT-COR-00013` | §7.6.4 | `Chapter7/ChangeOfVariables.lean` | `TINT_COR_00013_polarU`, `_polarSlit`, `_polarV`, `_polarPhi`, `_exp`, `_polarPsi`, `_polar_coordinates`, `_gaussian_integral` | **`AC_omega`** |
 
-## Nodos en revisión — Capítulo 8 (`25/25` nodos, `TINT-LEAN-0009`, `status: proof-review`, sin tag ni release `v0.9.0`)
+## Nodos certificados — Capítulo 8 (`25/25` nodos, `TINT-LEAN-0009`, `closed v1.0.0` / `v0.9.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
