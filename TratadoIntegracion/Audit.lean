@@ -37,10 +37,12 @@ import TratadoIntegracion.Chapter8.RieszFischer
 import TratadoIntegracion.Chapter8.DensitySeparability
 import TratadoIntegracion.Chapter8.ConvergenceModesLusin
 import TratadoIntegracion.Chapter8.HilbertDuality
+import TratadoIntegracion.Chapter9.VitaliCovering
+import TratadoIntegracion.Chapter9.HardyLittlewoodMaximal
 
 /-!
-# Auditoría metateórica de axiomas — Capítulos 1–7 (`TINT-LEAN-0001`–`0008`, 159/159 nodos)
-  y Capítulo 8 completo (`TINT-LEAN-0009`, 25/25 nodos — `proof-review`, 184/184 acumulados)
+# Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos)
+  y Capítulo 9 Fase 1/2 (`TINT-LEAN-0010`, 12/26 nodos — `proof-review`, 196/210 acumulados)
 
 Ejecutar con:
 
@@ -832,3 +834,37 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_CEX_00023_contEmbedIcc01
 #print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_CEX_00023_cont_isometric_closed_subspace
 #print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_CEX_00023_evalZero_not_L1_representable
+
+-- Capítulo 9, Sección 9.2: Bolas euclidianas, cubrimientos de Vitali y duplicación de λ_n
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_DEF_00039_euclidNorm
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_DEF_00039_euclidDist
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_DEF_00039_euclidBall
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_DEF_00039_closedEuclidBall
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_DEF_00039_dilateBall
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_PRO_00043_euclidNorm_axioms_and_equiv
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_PRO_00043_euclidBall_open_and_borel
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_PRO_00043_ratBalls
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_PRO_00043_ratBall_countable_basis
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_LEM_00012_vitali_finite_3r
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_THM_00049_vitali_countable_5r
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_COR_00015_vitali_arbitrary_5r
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_PRO_00048_omegaN
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_PRO_00048_ball_volume_and_doubling
+#print axioms TratadoIntegracion.Chapter9.VitaliCovering.TINT_PRO_00048_vitali_finite_measure_bound
+
+-- Capítulo 9, Sección 9.3: Operador maximal de Hardy–Littlewood y fórmula de capa
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_DEF_00040_InL1Loc
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_DEF_00040_ballAvgAbs
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_DEF_00040_ballAvg
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_DEF_00040_hlMaximal
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_DEF_00040_hlMaximalUncentered
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_DEF_00040_hlMaximalTrunc
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_PRO_00044_maximal_centered_uncentered_equiv
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_PRO_00044_maximal_open_superlevel_and_borel
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_PRO_00044_maximal_sublinear_homog_ae
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_PRO_00044_maximal_LInf_bound
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_THM_00050_weak_1_1_maximal
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_THM_00050_maximal_finite_ae_L1Loc
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_PRO_00045_layer_cake
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_COR_00016_strong_pp_maximal
+#print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_CEX_00024_maximal_lower_tail_and_not_L1

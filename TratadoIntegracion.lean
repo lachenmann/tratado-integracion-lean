@@ -37,4 +37,6 @@ import TratadoIntegracion.Chapter8.RieszFischer
 import TratadoIntegracion.Chapter8.DensitySeparability
 import TratadoIntegracion.Chapter8.ConvergenceModesLusin
 import TratadoIntegracion.Chapter8.HilbertDuality
+import TratadoIntegracion.Chapter9.VitaliCovering
+import TratadoIntegracion.Chapter9.HardyLittlewoodMaximal
 import TratadoIntegracion.Audit
