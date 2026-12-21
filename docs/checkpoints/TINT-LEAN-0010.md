@@ -63,4 +63,4 @@ Formalización en nivel `lean-structural` sobre `ℝ` (sin atajos de teoría de 
 
 - **Fase 1/2 (`main`):** commit `e9c06bc8a3e5aed80a37869cce7f9c89202f5854`; `Lean CI` run `50857990960` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50857990960`).
 - **Fase 2/2 (`main`):** commit `7cc9589467d0f1487dc84a0ab25f66de4eb20b2e`; `Lean CI` run `50911954386` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50911954386`).
-- **Cierre oficial `v0.10.0`:** pendiente de verificación en `main` tras tag y `git push --tags`.
+- **Cierre oficial `v0.10.0`:** commit `9f03778cf07f28765c7ab5d2a5159be0a49e89a2`; `Lean CI` run `50917876378` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50917876378`); GitHub Release [`v0.10.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.10.0).
