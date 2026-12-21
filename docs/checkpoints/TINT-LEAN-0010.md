@@ -49,4 +49,4 @@ Formalización en nivel `lean-structural` sobre `ℝ` (sin atajos de teoría de 
 
 ## 4. CI en GitHub Actions
 
-- **Fase 1/2 (`main`):** pendiente de registro tras el push (ver sección final tras completar el run remoto de `Lean CI`).
+- **Fase 1/2 (`main`):** commit `e9c06bc8a3e5aed80a37869cce7f9c89202f5854`; `Lean CI` run `50857990960` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50857990960`).
