@@ -6,7 +6,7 @@ import TratadoIntegracion.Chapter4.QuadraticIncompleteness
 
 Certificación en nivel `lean-structural` sobre `ℝ` de los dos resultados de §8.3 de
 `TINT-C08 v1.0.0` (100 % libre de `AC` pleno; cero referencias a Vitali ni a `TINT-CEX-00019`,
-y sin importar `Mathlib.MeasureTheory`, `intervalIntegral`, `Real.exp`, `Real.log`, `Real.rpow`
+y sin importar atajos de teoría de la medida, integración, exponencial/logaritmo/potencia real
 ni espacios normados/de Hilbert preconstruidos de Mathlib):
 
 - `TINT-THM-00043` (`choice-use: AC_omega`): Teorema de Riesz–Fischer (1907, 1910):
