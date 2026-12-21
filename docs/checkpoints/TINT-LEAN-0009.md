@@ -27,7 +27,7 @@ Formalización en nivel `lean-structural` sobre `ℝ` (sin atajos de teoría de 
 
 | Módulo | Nodos `TINT-*` | Declaraciones | `choice-use` (tratado) | Estado |
 | --- | --- | ---: | --- | --- |
-| `TratadoIntegracion/Chapter8/RealPowersLp.lean` | `TINT-LEM-00011`, `TINT-DEF-00034`, `TINT-PRO-00037`, `TINT-THM-00041`, `TINT-THM-00042`, `TINT-DEF-00035`, `TINT-PRO-00038`, `TINT-PRO-00039`, `TINT-CEX-00020` | 56 | `none` (`TINT-LEM-00011`, `DEF-00034`, `PRO-00037`, `THM-00041`, `THM-00042`, `DEF-00035`, `PRO-00038`, `PRO-00039` según grafo); `AC_omega` en `TINT-CEX-00020` / finitud `μ`-c.t.p. (0 `AC` pleno) | `proof-review` |
+| `TratadoIntegracion/Chapter8/RealPowersLp.lean` | `TINT-LEM-00011`, `TINT-DEF-00034`, `TINT-PRO-00037`, `TINT-THM-00041`, `TINT-THM-00042`, `TINT-DEF-00035`, `TINT-PRO-00038`, `TINT-PRO-00039`, `TINT-CEX-00020` | 56 | `8` `none` + `1` `AC_omega` (`TINT-CEX-00020`; 0 `AC` pleno) | `proof-review` |
 | `TratadoIntegracion/Chapter8/RieszFischer.lean` | `TINT-THM-00043`, `TINT-COR-00014` | 6 | `AC_omega` (0 `AC` pleno) | `proof-review` |
 | **Total Fase 1/2** | **11/25 nodos C08** | **62** | **100 % libre de `AC` pleno** | **`proof-review`** |
 
@@ -55,5 +55,5 @@ Formalización en nivel `lean-structural` sobre `ℝ` (sin atajos de teoría de 
 
 ## 3. CI en GitHub Actions
 
-- **Commit (`main`, sin tag ni release):** _pendiente de push_
-- **Run ID / URL (`Lean CI`):** _pendiente de verificación_
+- **Commits (`main`, sin tag ni release):** `fe00856cb3e0c72d754832efbeb8ec4168e41fa1` (código Fase 1/2; run `50709014680`: compilación + 651 `#print axioms` PASS, 2 falsos positivos de docstring en `RieszFischer.lean:9`) → `77afd70f9744eae01ec485c2aa35dc81902a15c7` (docstring reescrito)
+- **Run ID / URL (`Lean CI`):** `50709385090` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50709385090`)
