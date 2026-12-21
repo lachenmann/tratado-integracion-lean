@@ -32,4 +32,6 @@ import TratadoIntegracion.Chapter7.ProductMeasure
 import TratadoIntegracion.Chapter7.FubiniTonelli
 import TratadoIntegracion.Chapter7.LinearLebesgue
 import TratadoIntegracion.Chapter7.ChangeOfVariables
+import TratadoIntegracion.Chapter8.RealPowersLp
+import TratadoIntegracion.Chapter8.RieszFischer
 import TratadoIntegracion.Audit

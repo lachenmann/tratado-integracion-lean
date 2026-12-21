@@ -32,9 +32,12 @@ import TratadoIntegracion.Chapter7.ProductMeasure
 import TratadoIntegracion.Chapter7.FubiniTonelli
 import TratadoIntegracion.Chapter7.LinearLebesgue
 import TratadoIntegracion.Chapter7.ChangeOfVariables
+import TratadoIntegracion.Chapter8.RealPowersLp
+import TratadoIntegracion.Chapter8.RieszFischer
 
 /-!
 # Auditoría metateórica de axiomas — Capítulos 1–7 (`TINT-LEAN-0001`–`0008`, 159/159 nodos)
+  y Capítulo 8 Fase 1/2 (`TINT-LEAN-0009`, 11/25 nodos — `proof-review`)
 
 Ejecutar con:
 
@@ -704,3 +707,69 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polarPsi
 #print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_polar_coordinates
 #print axioms TratadoIntegracion.Chapter7.ChangeOfVariables.TINT_COR_00013_gaussian_integral
+
+-- Capítulo 8, Sección 8.2: Potencias reales, Young, Hölder, Minkowski, cocientes Lp e inclusiones
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_exp
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_exp_deriv
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_exp_add
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_exp_pos
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_exp_strictMono_bijective
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_ln
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_ln_properties
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_rpow
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_rpow_properties
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_young_inequality
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_LEM_00011_add_rpow_le
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_Exponent
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_conjExponent
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_conj_identity
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_nnPow
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_essSup
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_lpNorm
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_InLp
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00034_InLInf
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00037_realRep
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00037_essSup_ae_bound
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00037_essSup_le_of_ae_bound
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00037_homog_ae_zero
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00037_finite_ae_and_realRep
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_THM_00041_holder
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_THM_00041_holder_l1
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_THM_00041_cauchy_schwarz
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_THM_00042_lpAdd
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_THM_00042_minkowski
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_THM_00042_lpReal_vector_seminorm
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_RealNormedSpace
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_IsCauchy
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_TendstoNorm
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_IsClosedSet
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_IsDenseSet
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_IsBanachSpace
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_RealInnerProductSpace
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_IsHilbertSpace
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_aeRel
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_aeRel_equiv
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_DEF_00035_LpQuotient
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_lpQuot_zero
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_lpQuot_add
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_lpQuot_smul
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_lpQuot_neg
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_lpQuot_norm
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_lpQuot_normedSpace
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_lpQuot_trivial_of_zero_measure
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_l2Quot_inner
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_l2Quot_innerProductSpace
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00038_l2Quot_norm_and_cs
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00039_finite_measure_norm_mono
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_PRO_00039_finite_measure_inclusion
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_CEX_00020_powSingularity
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_CEX_00020_powTail
+#print axioms TratadoIntegracion.Chapter8.RealPowersLp.TINT_CEX_00020_strict_inclusion_unit_and_incomparable_R
+
+-- Capítulo 8, Sección 8.3: Teorema de Riesz–Fischer y resolución de la Crisis II
+#print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_THM_00043_riesz_fischer_pre
+#print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_THM_00043_riesz_fischer_banach
+#print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_THM_00043_l2_hilbert
+#print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_COR_00014_riemann_l2_isometry
+#print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_COR_00014_crisis2_svc_converges
+#print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_COR_00014_crisis2_invFourth_converges
