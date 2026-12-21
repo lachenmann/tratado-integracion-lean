@@ -34,4 +34,7 @@ import TratadoIntegracion.Chapter7.LinearLebesgue
 import TratadoIntegracion.Chapter7.ChangeOfVariables
 import TratadoIntegracion.Chapter8.RealPowersLp
 import TratadoIntegracion.Chapter8.RieszFischer
+import TratadoIntegracion.Chapter8.DensitySeparability
+import TratadoIntegracion.Chapter8.ConvergenceModesLusin
+import TratadoIntegracion.Chapter8.HilbertDuality
 import TratadoIntegracion.Audit

@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.8.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.8.0) (**Capítulos 1–7 completos `closed v1.0.0`**: **159/159 nodos**, **589 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas; releases `v0.1.0`–`v0.8.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` en `proof-review`; siguiente previsto: Capítulo 8) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0009`](docs/checkpoints/TINT-LEAN-0009.md) (`TINT-C08` §§8.2–8.6 completo: **25/25 nodos**, **112 declaraciones** en `proof-review`; acumulado Tomo I: **184/184 nodos**, **701 declaraciones**; sin tag ni release `v0.9.0`) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -222,6 +222,36 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-LEM-00010` | §7.6.2 | `Chapter7/ChangeOfVariables.lean` | `TINT_LEM_00010_frechet_and_chain`, `_lipschitz_on_box`, `_lusin_N`, `_cubic_distortion` | **`AC_omega`** |
 | `TINT-THM-00040` | §7.6.3 | `Chapter7/ChangeOfVariables.lean` | `TINT_THM_00040_change_of_variables` | **`AC_omega`** |
 | `TINT-COR-00013` | §7.6.4 | `Chapter7/ChangeOfVariables.lean` | `TINT_COR_00013_polarU`, `_polarSlit`, `_polarV`, `_polarPhi`, `_exp`, `_polarPsi`, `_polar_coordinates`, `_gaussian_integral` | **`AC_omega`** |
+
+## Nodos en revisión — Capítulo 8 (`25/25` nodos, `TINT-LEAN-0009`, `status: proof-review`, sin tag ni release `v0.9.0`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-LEM-00011` | §8.2.1 | `Chapter8/RealPowersLp.lean` | `TINT_LEM_00011_exp`, `_exp_deriv`, `_exp_add`, `_exp_pos`, `_exp_strictMono_bijective`, `_ln`, `_ln_properties`, `_rpow`, `_rpow_properties`, `_young_inequality`, `_add_rpow_le` | `none` |
+| `TINT-DEF-00034` | §8.2.2 | `Chapter8/RealPowersLp.lean` | `TINT_DEF_00034_Exponent`, `_conjExponent`, `_conj_identity`, `_nnPow`, `_essSup`, `_lpNorm`, `_InLp`, `_InLInf` | `none` |
+| `TINT-PRO-00037` | §8.2.3 | `Chapter8/RealPowersLp.lean` | `TINT_PRO_00037_realRep`, `_essSup_ae_bound`, `_essSup_le_of_ae_bound`, `_homog_ae_zero`, `_finite_ae_and_realRep` | `none` |
+| `TINT-THM-00041` | §8.2.4 | `Chapter8/RealPowersLp.lean` | `TINT_THM_00041_holder`, `_holder_l1`, `_cauchy_schwarz` | `none` |
+| `TINT-THM-00042` | §8.2.5 | `Chapter8/RealPowersLp.lean` | `TINT_THM_00042_lpAdd`, `_minkowski`, `_lpReal_vector_seminorm` | `none` |
+| `TINT-DEF-00035` | §8.2.6 | `Chapter8/RealPowersLp.lean` | `TINT_DEF_00035_RealNormedSpace`, `_IsCauchy`, `_TendstoNorm`, `_IsClosedSet`, `_IsDenseSet`, `_IsBanachSpace`, `_RealInnerProductSpace`, `_IsHilbertSpace`, `_aeRel`, `_LpQuotient` | `none` |
+| `TINT-PRO-00038` | §8.2.7 | `Chapter8/RealPowersLp.lean` | `TINT_PRO_00038_aeRel_equiv`, `_lpQuot_zero`, `_lpQuot_add`, `_lpQuot_smul`, `_lpQuot_neg`, `_lpQuot_norm`, `_lpQuot_normedSpace`, `_lpQuot_trivial_of_zero_measure`, `_l2Quot_inner`, `_l2Quot_innerProductSpace`, `_l2Quot_norm_and_cs` | `none` |
+| `TINT-PRO-00039` | §8.2.8 | `Chapter8/RealPowersLp.lean` | `TINT_PRO_00039_finite_measure_norm_mono`, `_finite_measure_inclusion` | `none` |
+| `TINT-CEX-00020` | §8.2.9 | `Chapter8/RealPowersLp.lean` | `TINT_CEX_00020_powSingularity`, `_powTail`, `_strict_inclusion_unit_and_incomparable_R` | **`AC_omega`** |
+| `TINT-THM-00043` | §8.3.1 | `Chapter8/RieszFischer.lean` | `TINT_THM_00043_riesz_fischer_pre`, `_riesz_fischer_banach`, `_l2_hilbert` | **`AC_omega`** |
+| `TINT-COR-00014` | §8.3.2 | `Chapter8/RieszFischer.lean` | `TINT_COR_00014_riemann_l2_isometry`, `_crisis2_svc_converges`, `_crisis2_invFourth_converges` | **`AC_omega`** |
+| `TINT-PRO-00040` | §8.4.1 | `Chapter8/DensitySeparability.lean` | `TINT_PRO_00040_IsIntegrableSimple`, `_integrableSimple_subset_Lp`, `_simple_approx_Lp`, `_simple_dense_Lp` | `none` |
+| `TINT-DEF-00036` | §8.4.2 | `Chapter8/DensitySeparability.lean` | `TINT_DEF_00036_supportN`, `_IsCcRn`, `_IsStepFunRn`, `_IsRatStepFunRn`, `_translateFun`, `_IsSeparableNormedSpace` | `none` |
+| `TINT-THM-00044` | §8.4.3 | `Chapter8/DensitySeparability.lean` | `TINT_THM_00044_ratStep_dense_Lp`, `_Cc_subset_and_dense_Lp`, `_translation_continuous_Lp`, `_Lp_separable` | **`AC_omega`** |
+| `TINT-CEX-00021` | §8.4.4 | `Chapter8/DensitySeparability.lean` | `TINT_CEX_00021_heavisideStep`, `_LInf_translation_and_continuous_failure`, `_LInf_not_separable` | **`AC_omega`** |
+| `TINT-DEF-00037` | §8.5.1 | `Chapter8/ConvergenceModesLusin.lean` | `TINT_DEF_00037_TendstoInMeasure`, `_TendstoAlmostUniform` | `none` |
+| `TINT-PRO-00041` | §8.5.2 | `Chapter8/ConvergenceModesLusin.lean` | `TINT_PRO_00041_limit_in_measure_ae_unique`, `_lp_imp_in_measure`, `_almost_uniform_imp_ae_and_measure`, `_riesz_1909_subseq` | `none` |
+| `TINT-THM-00045` | §8.5.3 | `Chapter8/ConvergenceModesLusin.lean` | `TINT_THM_00045_egorov` | `none` |
+| `TINT-CEX-00022` | §8.5.4 | `Chapter8/ConvergenceModesLusin.lean` | `TINT_CEX_00022_typewriterInterval`, `_typewriterFun`, `_typewriter_separation`, `_slidingBlock`, `_sliding_separation`, `_growingPeak`, `_peak_separation` | **`AC_omega`** |
+| `TINT-THM-00046` | §8.5.5 | `Chapter8/ConvergenceModesLusin.lean` | `TINT_THM_00046_lusin_Rn`, `_lusin_extension_Icc` | **`AC_omega`** |
+| `TINT-DEF-00038` | §8.6.1 | `Chapter8/HilbertDuality.lean` | `TINT_DEF_00038_BoundedLinearFunctional`, `_opNorm`, `_dualSpace`, `_IsOrthogonal`, `_orthComplement` | `none` |
+| `TINT-THM-00047` | §8.6.2 | `Chapter8/HilbertDuality.lean` | `TINT_THM_00047_parallelogram_L2`, `_orthogonal_projection_L2`, `_orthogonal_decomposition_L2` | **`AC_omega`** |
+| `TINT-THM-00048` | §8.6.3 | `Chapter8/HilbertDuality.lean` | `TINT_THM_00048_rieszMap`, `_riesz_frechet_L2` | **`AC_omega`** |
+| `TINT-PRO-00042` | §8.6.4 | `Chapter8/HilbertDuality.lean` | `TINT_PRO_00042_dualPairing`, `_pairing_bounded_linear`, `_pairing_isometry_gt_one`, `_pairing_isometry_p_one_sigmaFinite` | `none` |
+| `TINT-CEX-00023` | §8.6.5 | `Chapter8/HilbertDuality.lean` | `TINT_CEX_00023_contEmbedIcc01`, `_cont_isometric_closed_subspace`, `_evalZero_not_L1_representable` | **`AC_omega`** |
 
 ## Reproducibilidad local
 

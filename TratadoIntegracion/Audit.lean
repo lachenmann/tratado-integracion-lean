@@ -34,10 +34,13 @@ import TratadoIntegracion.Chapter7.LinearLebesgue
 import TratadoIntegracion.Chapter7.ChangeOfVariables
 import TratadoIntegracion.Chapter8.RealPowersLp
 import TratadoIntegracion.Chapter8.RieszFischer
+import TratadoIntegracion.Chapter8.DensitySeparability
+import TratadoIntegracion.Chapter8.ConvergenceModesLusin
+import TratadoIntegracion.Chapter8.HilbertDuality
 
 /-!
 # Auditoría metateórica de axiomas — Capítulos 1–7 (`TINT-LEAN-0001`–`0008`, 159/159 nodos)
-  y Capítulo 8 Fase 1/2 (`TINT-LEAN-0009`, 11/25 nodos — `proof-review`)
+  y Capítulo 8 completo (`TINT-LEAN-0009`, 25/25 nodos — `proof-review`, 184/184 acumulados)
 
 Ejecutar con:
 
@@ -773,3 +776,59 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_COR_00014_riemann_l2_isometry
 #print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_COR_00014_crisis2_svc_converges
 #print axioms TratadoIntegracion.Chapter8.RieszFischer.TINT_COR_00014_crisis2_invFourth_converges
+
+-- Capítulo 8, Sección 8.4: Densidad, continuidad de traslaciones y separabilidad en Lp
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_PRO_00040_IsIntegrableSimple
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_PRO_00040_integrableSimple_subset_Lp
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_PRO_00040_simple_approx_Lp
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_PRO_00040_simple_dense_Lp
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_DEF_00036_supportN
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_DEF_00036_IsCcRn
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_DEF_00036_IsStepFunRn
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_DEF_00036_IsRatStepFunRn
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_DEF_00036_translateFun
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_DEF_00036_IsSeparableNormedSpace
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_THM_00044_ratStep_dense_Lp
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_THM_00044_Cc_subset_and_dense_Lp
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_THM_00044_translation_continuous_Lp
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_THM_00044_Lp_separable
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_CEX_00021_heavisideStep
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_CEX_00021_LInf_translation_and_continuous_failure
+#print axioms TratadoIntegracion.Chapter8.DensitySeparability.TINT_CEX_00021_LInf_not_separable
+
+-- Capítulo 8, Sección 8.5: Modos de convergencia, F. Riesz (1909), Egorov (1911) y Lusin (1912)
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_DEF_00037_TendstoInMeasure
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_DEF_00037_TendstoAlmostUniform
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_PRO_00041_limit_in_measure_ae_unique
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_PRO_00041_lp_imp_in_measure
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_PRO_00041_almost_uniform_imp_ae_and_measure
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_PRO_00041_riesz_1909_subseq
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_THM_00045_egorov
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_CEX_00022_typewriterInterval
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_CEX_00022_typewriterFun
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_CEX_00022_typewriter_separation
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_CEX_00022_slidingBlock
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_CEX_00022_sliding_separation
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_CEX_00022_growingPeak
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_CEX_00022_peak_separation
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_THM_00046_lusin_Rn
+#print axioms TratadoIntegracion.Chapter8.ConvergenceModesLusin.TINT_THM_00046_lusin_extension_Icc
+
+-- Capítulo 8, Sección 8.6: Geometría de Hilbert, Riesz–Fréchet en L² y dualidad de Lp
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_DEF_00038_BoundedLinearFunctional
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_DEF_00038_opNorm
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_DEF_00038_dualSpace
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_DEF_00038_IsOrthogonal
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_DEF_00038_orthComplement
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_THM_00047_parallelogram_L2
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_THM_00047_orthogonal_projection_L2
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_THM_00047_orthogonal_decomposition_L2
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_THM_00048_rieszMap
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_THM_00048_riesz_frechet_L2
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_PRO_00042_dualPairing
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_PRO_00042_pairing_bounded_linear
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_PRO_00042_pairing_isometry_gt_one
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_PRO_00042_pairing_isometry_p_one_sigmaFinite
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_CEX_00023_contEmbedIcc01
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_CEX_00023_cont_isometric_closed_subspace
+#print axioms TratadoIntegracion.Chapter8.HilbertDuality.TINT_CEX_00023_evalZero_not_L1_representable

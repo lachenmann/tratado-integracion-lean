@@ -1,5 +1,17 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [Sin publicar — `TINT-LEAN-0009` en `proof-review`, sin tag ni release `v0.9.0`]
+
+### Añadido en `proof-review` (`TINT-LEAN-0009` — Capítulo 8 completo, §§8.2–8.6, `25/25` nodos, `112` declaraciones; `184/184` acumulados / `701` declaraciones)
+- **Fase 1/2 (§§8.2–8.3, `11/25` nodos, `62` declaraciones; commits `fe00856cb3e0c72d754832efbeb8ec4168e41fa1` → `77afd70f9744eae01ec485c2aa35dc81902a15c7`, `Lean CI` run `50709385090` PASS):**
+  - `TratadoIntegracion/Chapter8/RealPowersLp.lean` (§8.2, `9` nodos, `56` declaraciones: `8` `none` + `1` `AC_omega`): exponencial/logaritmo/potencias reales propias, Young, Hölder, Minkowski, espacios normados/Hilbert propios, cocientes `L^p(μ)`, inclusión en medida finita y contraejemplos `TINT-CEX-00020`.
+  - `TratadoIntegracion/Chapter8/RieszFischer.lean` (§8.3, `2` nodos, `6` declaraciones: `2` `AC_omega`): teorema de Riesz–Fischer (`L^p` Banach y `L²` Hilbert) y resolución definitiva de la Crisis II (`TINT-COR-00014`).
+- **Fase 2/2 (§§8.4–8.6, `+14/25` → `25/25` nodos, `+50` → `112` declaraciones C08):**
+  - `TratadoIntegracion/Chapter8/DensitySeparability.lean` (§8.4, `4` nodos, `17` declaraciones: `2` `none` + `2` `AC_omega`): funciones simples integrables (`TINT-PRO-00040`), soporte/`C_c(ℝⁿ)`/escalonadas racionales/traslaciones/separabilidad (`TINT-DEF-00036`), densidad de escalonadas racionales y `C_c(ℝⁿ)`, continuidad de traslaciones y separabilidad de `L^p(ℝⁿ, λ_n)` (`TINT-THM-00044`), y fracasos/no separabilidad de `L^∞(ℝ, λ₁)` (`TINT-CEX-00021`).
+  - `TratadoIntegracion/Chapter8/ConvergenceModesLusin.lean` (§8.5, `5` nodos, `16` declaraciones: `3` `none` + `2` `AC_omega`): convergencia en medida y casi uniforme (`TINT-DEF-00037`), unicidad, implicaciones y extracción de F. Riesz 1909 (`TINT-PRO-00041`), teorema de Egorov 1911 (`TINT-THM-00045`), separación completa con máquina de escribir, deriva al infinito y pico creciente (`TINT-CEX-00022`), y teorema de Lusin 1912 en `ℝⁿ` con extensión continua afín en `[a, b]` (`TINT-THM-00046`).
+  - `TratadoIntegracion/Chapter8/HilbertDuality.lean` (§8.6, `5` nodos, `17` declaraciones: `2` `none` + `3` `AC_omega`): funcionales lineales acotados, dual `V*` y complemento ortogonal (`TINT-DEF-00038`), paralelogramo, proyección y descomposición ortogonal en `L²(μ)` (`TINT-THM-00047`), teorema de Riesz–Fréchet en `L²(μ)` (`TINT-THM-00048`), emparejamiento de dualidad e isometrías `L^q ↪ (L^p)*` (`TINT-PRO-00042`), y no representabilidad de `δ₀` sobre `C([0, 1]) ↪ L^∞([0, 1])` (`TINT-CEX-00023`, sin Hahn–Banach ni `AC`).
+- **Verificación local:** `lake build` (`2252 jobs`, 0 errores, 0 warnings), `Audit.lean` (`TOTAL=701 C08_TOTAL=112 BAD=0 SORRY_AX=0`), `STATIC_FILES=40 STATIC_ERRORS=0`, `AC_LEAKS_C08=0`, `C8_FORBIDDEN_EXTRA=0`, `PIN_DIFF_EXIT=0`, `C01_C07_DIFF_EXIT=0`.
+
 ## [0.8.0] — 2026-12-07 (`TINT-LEAN-0008`, `closed v1.0.0` — Capítulos 1–7 completos `159/159` nodos)
 
 ### Añadido y cerrado (`TINT-LEAN-0008` — Certificación completa y cierre del Capítulo 7, §§7.2–7.6, `24/24` nodos)
