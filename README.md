@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–8:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno** (`0` referencias a Vitali ni Hahn–Banach).
+- **Prohibición estricta en Capítulos 1–9:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno**, y el Capítulo 9 es **100 % libre de `AC` pleno y de `DC`** (`0` referencias a Vitali ni Hahn–Banach).
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.9.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.9.0) (**Tomo I completo — Capítulos 1–8 `closed v1.0.0`**: **184/184 nodos**, **701 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` en C08; releases `v0.1.0`–`v0.9.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md)) |
-| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0010 v0.2.0`](docs/checkpoints/TINT-LEAN-0010.md) (**Capítulo 9 completo — §§9.2–9.6: `26/26` nodos / `54` declaraciones nuevas → `210/210` nodos / `755` declaraciones acumuladas**, `100 %` libre de `AC` pleno y `DC`, pendiente cotejo semántico independiente antes de `v0.10.0`) |
+| Última release cerrada | [`v0.10.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.10.0) (**Capítulos 1–9 completos — apertura certificada del Tomo II, paridad 100 %**: **210/210 nodos**, **755 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` en C08–C09; releases `v0.1.0`–`v0.10.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md)) |
+| Checkpoints activos (`proof-review`) | Ninguno (`0` en `proof-review`; **Capítulos 1–9 certificados al 100 %**; siguiente previsto: Capítulo 10) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -253,7 +253,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-PRO-00042` | §8.6.4 | `Chapter8/HilbertDuality.lean` | `TINT_PRO_00042_dualPairing`, `_pairing_bounded_linear`, `_pairing_isometry_gt_one`, `_pairing_isometry_p_one_sigmaFinite` | `none` |
 | `TINT-CEX-00023` | §8.6.5 | `Chapter8/HilbertDuality.lean` | `TINT_CEX_00023_contEmbedIcc01`, `_cont_isometric_closed_subspace`, `_evalZero_not_L1_representable` | **`AC_omega`** |
 
-## Nodos en revisión — Capítulo 9 (`26/26` nodos, `TINT-LEAN-0010`, `proof-review v0.2.0`)
+## Nodos certificados — Capítulo 9 (`26/26` nodos, `TINT-LEAN-0010`, `closed v1.0.0` / `v0.10.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones | `set-theoretic-choice` |
 |---|---|---|---|---|
