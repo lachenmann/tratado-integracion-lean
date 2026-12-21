@@ -1,5 +1,16 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [Sin publicar — `proof-review`] `TINT-LEAN-0010 v0.2.0` — Capítulo 9 completo (§§9.2–9.6, `26/26` nodos / `54` declaraciones → `210/210` nodos / `755` declaraciones acumuladas)
+
+- **Fase 1/2 (§§9.2–9.3, `12/26` nodos, `30` declaraciones; commit `e9c06bc8a3e5aed80a37869cce7f9c89202f5854`, `Lean CI` run `50857990960` PASS):**
+  - `TratadoIntegracion/Chapter9/VitaliCovering.lean` (§9.2, `6` nodos, `15` declaraciones: `4` `none` + `2` `AC_omega`).
+  - `TratadoIntegracion/Chapter9/HardyLittlewoodMaximal.lean` (§9.3, `6` nodos, `15` declaraciones: `1` `none` + `5` `AC_omega`).
+- **Fase 2/2 (§§9.4–9.6, `+14/26` → `26/26` nodos, `+24` → `54` declaraciones C09; `proof-review`):**
+  - `TratadoIntegracion/Chapter9/LebesgueDifferentiation.lean` (§9.4, `4` nodos, `7` declaraciones: `1` `none` + `3` `AC_omega`): puntos de Lebesgue y encogimiento regular (`TINT-DEF-00041`), teorema de diferenciación de Lebesgue (`TINT-THM-00051`), promedios con encogimiento regular y derivada de la integral indefinida (`TINT-COR-00017`), y contraejemplo de rectángulos excéntricos en `ℝ²` (`TINT-CEX-00025`).
+  - `TratadoIntegracion/Chapter9/DensitySteinhaus.lean` (§9.5, `3` nodos, `4` declaraciones: `1` `none` + `2` `AC_omega`): puntos de densidad (`TINT-DEF-00042`), teorema de densidad de Lebesgue y densidad `1/2` en frontera de intervalo (`TINT-THM-00052`), y teorema de Steinhaus sobre `E - E` (`TINT-COR-00018`).
+  - `TratadoIntegracion/Chapter9/MonotoneDifferentiation.lean` (§9.6, `7` nodos, `13` declaraciones: `4` `none` + `3` `AC_omega`): derivados de Dini (`TINT-DEF-00043`), límites laterales y discontinuidades numerables (`TINT-PRO-00046`), lema del sol naciente continuo (`TINT-LEM-00013`) y bilateral monótono por bisección determinista (`TINT-PRO-00047`), diferenciabilidad c.t.p. e integral de `f'` de Lebesgue (`TINT-THM-00053`), teorema de Fubini (1915) para series monótonas (`TINT-COR-00019`), y contraejemplo de desigualdad estricta por serie de saltos sobre `ℚ ∩ (0, 1]` (`TINT-CEX-00026`).
+- **Invariantes locales:** `BUILD_EXIT=0` (`0` errores, `0` warnings), `AUDIT_EXIT=0` (`TOTAL=755 WITH_AX=739 ZERO_AX=16 BAD=0 SORRY_AX=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C09=0`, `PIN_DIFF_EXIT=0`, `C01_C08_DIFF_EXIT=0`. Permanece en `proof-review` (sin tag ni release `v0.10.0`).
+
 ## [0.9.0] — 2026-12-21 (`TINT-LEAN-0009`, `closed v1.0.0` — Tomo I completo: Capítulos 1–8, `184/184` nodos / `701` declaraciones)
 
 ### Añadido y cerrado (`TINT-LEAN-0009` — Certificación completa y cierre del Capítulo 8, §§8.2–8.6, `25/25` nodos)

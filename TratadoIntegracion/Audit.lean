@@ -39,10 +39,13 @@ import TratadoIntegracion.Chapter8.ConvergenceModesLusin
 import TratadoIntegracion.Chapter8.HilbertDuality
 import TratadoIntegracion.Chapter9.VitaliCovering
 import TratadoIntegracion.Chapter9.HardyLittlewoodMaximal
+import TratadoIntegracion.Chapter9.LebesgueDifferentiation
+import TratadoIntegracion.Chapter9.DensitySteinhaus
+import TratadoIntegracion.Chapter9.MonotoneDifferentiation
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos)
-  y Capítulo 9 Fase 1/2 (`TINT-LEAN-0010`, 12/26 nodos — `proof-review`, 196/210 acumulados)
+  y Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos — `proof-review`, 210/210 acumulados)
 
 Ejecutar con:
 
@@ -868,3 +871,33 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_PRO_00045_layer_cake
 #print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_COR_00016_strong_pp_maximal
 #print axioms TratadoIntegracion.Chapter9.HardyLittlewoodMaximal.TINT_CEX_00024_maximal_lower_tail_and_not_L1
+
+-- Capítulo 9, Sección 9.4: Teorema de diferenciación de Lebesgue y encogimiento regular
+#print axioms TratadoIntegracion.Chapter9.LebesgueDifferentiation.TINT_DEF_00041_IsLebesguePoint
+#print axioms TratadoIntegracion.Chapter9.LebesgueDifferentiation.TINT_DEF_00041_ShrinksNicely
+#print axioms TratadoIntegracion.Chapter9.LebesgueDifferentiation.TINT_DEF_00041_ShrinksNicelySeq
+#print axioms TratadoIntegracion.Chapter9.LebesgueDifferentiation.TINT_THM_00051_lebesgue_differentiation
+#print axioms TratadoIntegracion.Chapter9.LebesgueDifferentiation.TINT_COR_00017_shrinking_nicely_diff
+#print axioms TratadoIntegracion.Chapter9.LebesgueDifferentiation.TINT_COR_00017_indefinite_integral_deriv_ae
+#print axioms TratadoIntegracion.Chapter9.LebesgueDifferentiation.TINT_CEX_00025_eccentric_rectangles_failure
+
+-- Capítulo 9, Sección 9.5: Puntos de densidad de Lebesgue y teorema de Steinhaus
+#print axioms TratadoIntegracion.Chapter9.DensitySteinhaus.TINT_DEF_00042_HasLebesgueDensity
+#print axioms TratadoIntegracion.Chapter9.DensitySteinhaus.TINT_THM_00052_lebesgue_density
+#print axioms TratadoIntegracion.Chapter9.DensitySteinhaus.TINT_THM_00052_boundary_density_half
+#print axioms TratadoIntegracion.Chapter9.DensitySteinhaus.TINT_COR_00018_steinhaus
+
+-- Capítulo 9, Sección 9.6: Sol naciente, diferenciabilidad de monótonas y Fubini (1915)
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_DEF_00043_diniUpperRight
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_DEF_00043_diniLowerRight
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_DEF_00043_diniUpperLeft
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_DEF_00043_diniLowerLeft
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_DEF_00043_dini_deriv_iff
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_PRO_00046_leftLim
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_PRO_00046_rightLim
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_PRO_00046_monotone_lateral_limits_and_countable_discont
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_LEM_00013_rising_sun_continuous
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_PRO_00047_rising_sun_monotone_bilateral
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_THM_00053_lebesgue_monotone_diff
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_COR_00019_fubini_1915_monotone_series
+#print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_CEX_00026_strict_lebesgue_ineq_jump_series

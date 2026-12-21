@@ -39,4 +39,7 @@ import TratadoIntegracion.Chapter8.ConvergenceModesLusin
 import TratadoIntegracion.Chapter8.HilbertDuality
 import TratadoIntegracion.Chapter9.VitaliCovering
 import TratadoIntegracion.Chapter9.HardyLittlewoodMaximal
+import TratadoIntegracion.Chapter9.LebesgueDifferentiation
+import TratadoIntegracion.Chapter9.DensitySteinhaus
+import TratadoIntegracion.Chapter9.MonotoneDifferentiation
 import TratadoIntegracion.Audit

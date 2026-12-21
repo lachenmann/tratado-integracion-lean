@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.9.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.9.0) (**Tomo I completo — Capítulos 1–8 `closed v1.0.0`**: **184/184 nodos**, **701 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` en C08; releases `v0.1.0`–`v0.9.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` en `proof-review`; **Tomo I certificado al 100 %**; siguiente previsto: Tomo II) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0010 v0.2.0`](docs/checkpoints/TINT-LEAN-0010.md) (**Capítulo 9 completo — §§9.2–9.6: `26/26` nodos / `54` declaraciones nuevas → `210/210` nodos / `755` declaraciones acumuladas**, `100 %` libre de `AC` pleno y `DC`, pendiente cotejo semántico independiente antes de `v0.10.0`) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -252,6 +252,37 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00048` | §8.6.3 | `Chapter8/HilbertDuality.lean` | `TINT_THM_00048_rieszMap`, `_riesz_frechet_L2` | **`AC_omega`** |
 | `TINT-PRO-00042` | §8.6.4 | `Chapter8/HilbertDuality.lean` | `TINT_PRO_00042_dualPairing`, `_pairing_bounded_linear`, `_pairing_isometry_gt_one`, `_pairing_isometry_p_one_sigmaFinite` | `none` |
 | `TINT-CEX-00023` | §8.6.5 | `Chapter8/HilbertDuality.lean` | `TINT_CEX_00023_contEmbedIcc01`, `_cont_isometric_closed_subspace`, `_evalZero_not_L1_representable` | **`AC_omega`** |
+
+## Nodos en revisión — Capítulo 9 (`26/26` nodos, `TINT-LEAN-0010`, `proof-review v0.2.0`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00039` | §9.2.1 | `Chapter9/VitaliCovering.lean` | `TINT_DEF_00039_euclidNorm`, `_euclidDist`, `_euclidBall`, `_closedEuclidBall`, `_dilateBall` | `none` |
+| `TINT-PRO-00043` | §9.2.2 | `Chapter9/VitaliCovering.lean` | `TINT_PRO_00043_euclidNorm_axioms_and_equiv`, `_euclidBall_open_and_borel`, `_ratBalls`, `_ratBall_countable_basis` | `none` |
+| `TINT-LEM-00012` | §9.2.3 | `Chapter9/VitaliCovering.lean` | `TINT_LEM_00012_vitali_finite_3r` | `none` |
+| `TINT-THM-00049` | §9.2.4 | `Chapter9/VitaliCovering.lean` | `TINT_THM_00049_vitali_countable_5r` | `none` |
+| `TINT-COR-00015` | §9.2.5 | `Chapter9/VitaliCovering.lean` | `TINT_COR_00015_vitali_arbitrary_5r` | **`AC_omega`** |
+| `TINT-PRO-00048` | §9.2.6 | `Chapter9/VitaliCovering.lean` | `TINT_PRO_00048_omegaN`, `_ball_volume_and_doubling`, `_vitali_finite_measure_bound` | **`AC_omega`** |
+| `TINT-DEF-00040` | §9.3.1 | `Chapter9/HardyLittlewoodMaximal.lean` | `TINT_DEF_00040_InL1Loc`, `_ballAvgAbs`, `_ballAvg`, `_hlMaximal`, `_hlMaximalUncentered`, `_hlMaximalTrunc` | `none` |
+| `TINT-PRO-00044` | §9.3.2 | `Chapter9/HardyLittlewoodMaximal.lean` | `TINT_PRO_00044_maximal_centered_uncentered_equiv`, `_maximal_open_superlevel_and_borel`, `_maximal_sublinear_homog_ae`, `_maximal_LInf_bound` | **`AC_omega`** |
+| `TINT-THM-00050` | §9.3.3 | `Chapter9/HardyLittlewoodMaximal.lean` | `TINT_THM_00050_weak_1_1_maximal`, `_maximal_finite_ae_L1Loc` | **`AC_omega`** |
+| `TINT-PRO-00045` | §9.3.4 | `Chapter9/HardyLittlewoodMaximal.lean` | `TINT_PRO_00045_layer_cake` | **`AC_omega`** |
+| `TINT-COR-00016` | §9.3.5 | `Chapter9/HardyLittlewoodMaximal.lean` | `TINT_COR_00016_strong_pp_maximal` | **`AC_omega`** |
+| `TINT-CEX-00024` | §9.3.6 | `Chapter9/HardyLittlewoodMaximal.lean` | `TINT_CEX_00024_maximal_lower_tail_and_not_L1` | **`AC_omega`** |
+| `TINT-DEF-00041` | §9.4.1 | `Chapter9/LebesgueDifferentiation.lean` | `TINT_DEF_00041_IsLebesguePoint`, `_ShrinksNicely`, `_ShrinksNicelySeq` | `none` |
+| `TINT-THM-00051` | §9.4.2 | `Chapter9/LebesgueDifferentiation.lean` | `TINT_THM_00051_lebesgue_differentiation` | **`AC_omega`** |
+| `TINT-COR-00017` | §9.4.3 | `Chapter9/LebesgueDifferentiation.lean` | `TINT_COR_00017_shrinking_nicely_diff`, `_indefinite_integral_deriv_ae` | **`AC_omega`** |
+| `TINT-CEX-00025` | §9.4.4 | `Chapter9/LebesgueDifferentiation.lean` | `TINT_CEX_00025_eccentric_rectangles_failure` | **`AC_omega`** |
+| `TINT-DEF-00042` | §9.5.1 | `Chapter9/DensitySteinhaus.lean` | `TINT_DEF_00042_HasLebesgueDensity` | `none` |
+| `TINT-THM-00052` | §9.5.2 | `Chapter9/DensitySteinhaus.lean` | `TINT_THM_00052_lebesgue_density`, `_boundary_density_half` | **`AC_omega`** |
+| `TINT-COR-00018` | §9.5.3 | `Chapter9/DensitySteinhaus.lean` | `TINT_COR_00018_steinhaus` | **`AC_omega`** |
+| `TINT-DEF-00043` | §9.6.1 | `Chapter9/MonotoneDifferentiation.lean` | `TINT_DEF_00043_diniUpperRight`, `_diniLowerRight`, `_diniUpperLeft`, `_diniLowerLeft`, `_dini_deriv_iff` | `none` |
+| `TINT-PRO-00046` | §9.6.2 | `Chapter9/MonotoneDifferentiation.lean` | `TINT_PRO_00046_leftLim`, `_rightLim`, `_monotone_lateral_limits_and_countable_discont` | `none` |
+| `TINT-LEM-00013` | §9.6.3 | `Chapter9/MonotoneDifferentiation.lean` | `TINT_LEM_00013_rising_sun_continuous` | `none` |
+| `TINT-PRO-00047` | §9.6.4 | `Chapter9/MonotoneDifferentiation.lean` | `TINT_PRO_00047_rising_sun_monotone_bilateral` | `none` |
+| `TINT-THM-00053` | §9.6.5 | `Chapter9/MonotoneDifferentiation.lean` | `TINT_THM_00053_lebesgue_monotone_diff` | **`AC_omega`** |
+| `TINT-COR-00019` | §9.6.6 | `Chapter9/MonotoneDifferentiation.lean` | `TINT_COR_00019_fubini_1915_monotone_series` | **`AC_omega`** |
+| `TINT-CEX-00026` | §9.6.7 | `Chapter9/MonotoneDifferentiation.lean` | `TINT_CEX_00026_strict_lebesgue_ineq_jump_series` | **`AC_omega`** |
 
 ## Reproducibilidad local
 
