@@ -65,4 +65,4 @@ Todas las 19 declaraciones públicas reportan en `TratadoIntegracion/Audit.lean`
 
 ## 4. CI en GitHub Actions
 
-- **Fase 1/2 (`main`):** pendiente de registrar tras push.
+- **Fase 1/2 (`main`):** commit `6a89628c2e1b7a02c953ee54b3d82f9e05fc07b0`; `Lean CI` run `50951756040` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50951756040`).
