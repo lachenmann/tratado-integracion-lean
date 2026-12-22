@@ -73,4 +73,4 @@ Todas las 42 declaraciones públicas de `Chapter10/` reportan en `TratadoIntegra
 ## 4. CI en GitHub Actions
 
 - **Fase 1/2 (`main`):** commit `6a89628c2e1b7a02c953ee54b3d82f9e05fc07b0`; `Lean CI` run `50951756040` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50951756040`).
-- **Fase 2/2 (`main`):** pendiente de registro tras push.
+- **Fase 2/2 (`main`):** commit `a95d33611256bfe63003db0955cf5b5fc9a2d98d`; `Lean CI` run `50991853687` — **PASS** (`https://github.com/lachenmann/tratado-integracion-lean/actions/runs/50991853687`).
