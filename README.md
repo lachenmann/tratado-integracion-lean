@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.10.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.10.0) (**Capítulos 1–9 completos — apertura certificada del Tomo II, paridad 100 %**: **210/210 nodos**, **755 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` en C08–C09; releases `v0.1.0`–`v0.10.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` en `proof-review`; **Capítulos 1–9 certificados al 100 %**; siguiente previsto: Capítulo 10) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0011` (`v0.2.0`, `proof-review`)](docs/checkpoints/TINT-LEAN-0011.md) — **Capítulo 10 completo (Fases 1/2 y 2/2, §§10.2–10.6): `20/20` nodos C10, `42` declaraciones nuevas (`230/230` acumulados, `797` declaraciones auditadas; `0` fugas de `AC` pleno ni `DC`; pendiente cotejo semántico independiente antes de `v0.11.0`)** |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 

@@ -44,11 +44,14 @@ import TratadoIntegracion.Chapter9.DensitySteinhaus
 import TratadoIntegracion.Chapter9.MonotoneDifferentiation
 import TratadoIntegracion.Chapter10.BoundedVariationLebesgue
 import TratadoIntegracion.Chapter10.CantorStaircase
+import TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki
+import TratadoIntegracion.Chapter10.LebesgueFTC
+import TratadoIntegracion.Chapter10.LebesgueDecompositionBV
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
   Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos) y
-  Capítulo 10 Fase 1/2 (`TINT-LEAN-0011`, 7/20 nodos — `proof-review`, 217/230 acumulados)
+  Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `proof-review`, 230/230 acumulados)
 
 Ejecutar con:
 
@@ -927,3 +930,32 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_EXA_00005_cantorFun
 #print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_PRO_00050_cantorFun_properties
 #print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_CEX_00028_cantorFun_breaks_ftc_and_lusinN
+
+-- Capítulo 10, Sección 10.4: Continuidad absoluta, propiedad (N) de Lusin y Banach–Zarecki
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_DEF_00045_IsLipOnIcc
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_DEF_00045_IsACOnIcc
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_DEF_00045_HasLusinN
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_PRO_00051_lip_subset_ac_subset_cont_bv
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_PRO_00051_ACSpace
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_PRO_00051_ac_algebra_and_closed_banach
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_PRO_00051_ac_iff_varCum_and_jordan
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_CEX_00029_sqrt_ac_not_lip
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_PRO_00052_lebesgue_integral_ac
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_LEM_00014_image_outer_measure_bound
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_THM_00055_banach_zarecki
+#print axioms TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki.TINT_COR_00020_const_of_lusinN_and_deriv_zero_ae
+
+-- Capítulo 10, Sección 10.5: Teorema fundamental del cálculo de Lebesgue, partes, cambio de variable y grieta irreductible
+#print axioms TratadoIntegracion.Chapter10.LebesgueFTC.TINT_THM_00056_lebesgue_ftc
+#print axioms TratadoIntegracion.Chapter10.LebesgueFTC.TINT_COR_00021_integration_by_parts_ac
+#print axioms TratadoIntegracion.Chapter10.LebesgueFTC.TINT_THM_00057_monotone_ac_change_of_variables
+#print axioms TratadoIntegracion.Chapter10.LebesgueFTC.TINT_CEX_00030_x2SinInvX2
+#print axioms TratadoIntegracion.Chapter10.LebesgueFTC.TINT_CEX_00030_lebesgue_irreducible_gap
+
+-- Capítulo 10, Sección 10.6: Descomposición canónica de Lebesgue en BV([a, b])
+#print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_DEF_00046_IsSingularBV
+#print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_DEF_00046_bvLeftLim
+#print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_DEF_00046_bvRightLim
+#print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_DEF_00046_jumpPart
+#print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_DEF_00046_IsPureJumpBV
+#print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_THM_00058_lebesgue_decomposition_bv

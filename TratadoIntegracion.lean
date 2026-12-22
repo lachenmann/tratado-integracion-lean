@@ -44,4 +44,7 @@ import TratadoIntegracion.Chapter9.DensitySteinhaus
 import TratadoIntegracion.Chapter9.MonotoneDifferentiation
 import TratadoIntegracion.Chapter10.BoundedVariationLebesgue
 import TratadoIntegracion.Chapter10.CantorStaircase
+import TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki
+import TratadoIntegracion.Chapter10.LebesgueFTC
+import TratadoIntegracion.Chapter10.LebesgueDecompositionBV
 import TratadoIntegracion.Audit

@@ -1,5 +1,17 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [Unreleased] — `TINT-LEAN-0011` (`proof-review v0.2.0` — Capítulo 10 completo, §§10.2–10.6: `20/20` nodos C10, `230/230` acumulados / `797` declaraciones)
+
+### Añadido en `proof-review` (`TINT-LEAN-0011` — sin tag ni release `v0.11.0`)
+- **Fase 1/2 (§§10.2–10.3, `7/20` nodos, `19` declaraciones; commit `6a89628c2e1b7a02c953ee54b3d82f9e05fc07b0`, `Lean CI` run `50951756040` PASS):**
+  - `TratadoIntegracion/Chapter10/BoundedVariationLebesgue.lean` (§10.2, `4` nodos, `12` declaraciones: `3` `none` + `1` `AC_omega`): `TINT-DEF-00044`, `TINT-PRO-00049` (Jordan minimal, continuidad/límites laterales, espacio normado/álgebra/Banach `BV([a, b])`), `TINT-THM-00054` (`T_f' = |f'|` c.t.p. vía Fubini 1915) y `TINT-CEX-00027` (`x sin(π/x) ∈ C \ BV`).
+  - `TratadoIntegracion/Chapter10/CantorStaircase.lean` (§10.3, `3` nodos, `7` declaraciones: `2` `none` + `1` `AC_omega`): `TINT-EXA-00005`, `TINT-PRO-00050` y `TINT-CEX-00028` (escalera de Cantor–Lebesgue).
+- **Fase 2/2 (§§10.4–10.6, `+13/20` → `20/20` nodos, `+23` → `42` declaraciones C10; `797` acumuladas):**
+  - `TratadoIntegracion/Chapter10/AbsoluteContinuityBanachZarecki.lean` (§10.4, `7` nodos, `12` declaraciones: `3` `none` + `4` `AC_omega`): `TINT-DEF-00045` (`Lip`, `AC`, propiedad `(N)` de Lusin), `TINT-PRO-00051` (subálgebra/Banach cerrado y caracterización por `T_F`, `P_F`, `N_F`), `TINT-CEX-00029` (`√x ∈ AC \ Lip`), `TINT-PRO-00052` (continuidad absoluta de la integral de Lebesgue), `TINT-LEM-00014` (cota exterior de la imagen sin selección simultánea), `TINT-THM-00055` (teorema de Banach–Zarecki) y `TINT-COR-00020`.
+  - `TratadoIntegracion/Chapter10/LebesgueFTC.lean` (§10.5, `4` nodos, `5` declaraciones: `4` `AC_omega`): `TINT-THM-00056` (TFC I y II de Lebesgue), `TINT-COR-00021` (integración por partes en `AC`), `TINT-THM-00057` (cambio de variable monótono `AC`) y `TINT-CEX-00030` (`x² sin(1/x²)` — grieta irreductible del TFC de Lebesgue).
+  - `TratadoIntegracion/Chapter10/LebesgueDecompositionBV.lean` (§10.6, `2` nodos, `6` declaraciones: `1` `none` + `1` `AC_omega`): `TINT-DEF-00046` (singular, límites laterales, función de saltos y puramente de saltos) y `TINT-THM-00058` (descomposición canónica única `f = f(a) + f_ac + f_s` y tripartita `f = f(a) + f_ac + f_salto + f_cs`).
+- **Verificación local (`proof-review`):** `lake build` (`2262 jobs`, `0` errores, `0` warnings), `TOTAL=797 WITH_AX=781 ZERO_AX=16 AUDIT_BAD=0 SORRY_AX=0`, `STATIC_ERRORS=0`, `AC_LEAKS_C10=0`, `PIN_DIFF_EXIT=0`, `C01_C09_DIFF_EXIT=0`.
+
 ## [0.10.0] — 2026-12-21 (`TINT-LEAN-0010`, `closed v1.0.0` — Capítulos 1–9 completos: apertura certificada del Tomo II, `210/210` nodos / `755` declaraciones — 100 % de paridad formal)
 
 ### Añadido y cerrado (`TINT-LEAN-0010` — Certificación completa y cierre del Capítulo 9, §§9.2–9.6, `26/26` nodos)
