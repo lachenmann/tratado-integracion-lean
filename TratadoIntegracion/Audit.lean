@@ -42,10 +42,13 @@ import TratadoIntegracion.Chapter9.HardyLittlewoodMaximal
 import TratadoIntegracion.Chapter9.LebesgueDifferentiation
 import TratadoIntegracion.Chapter9.DensitySteinhaus
 import TratadoIntegracion.Chapter9.MonotoneDifferentiation
+import TratadoIntegracion.Chapter10.BoundedVariationLebesgue
+import TratadoIntegracion.Chapter10.CantorStaircase
 
 /-!
-# Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos)
-  y Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos — `proof-review`, 210/210 acumulados)
+# Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
+  Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos) y
+  Capítulo 10 Fase 1/2 (`TINT-LEAN-0011`, 7/20 nodos — `proof-review`, 217/230 acumulados)
 
 Ejecutar con:
 
@@ -901,3 +904,26 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_THM_00053_lebesgue_monotone_diff
 #print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_COR_00019_fubini_1915_monotone_series
 #print axioms TratadoIntegracion.Chapter9.MonotoneDifferentiation.TINT_CEX_00026_strict_lebesgue_ineq_jump_series
+
+-- Capítulo 10, Sección 10.2: Variación acotada BV([a, b]) bajo la luz de Lebesgue
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_DEF_00044_varCum
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_DEF_00044_posVar
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_DEF_00044_negVar
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_DEF_00044_bvNorm
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_DEF_00044_BVSpace
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_PRO_00049_jordan_minimal_decomp
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_PRO_00049_varCum_continuity_and_lateral
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_PRO_00049_bvNormedSpace
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_PRO_00049_bv_algebra_and_banach
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_THM_00054_bv_diff_and_var_deriv
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_CEX_00027_xSinPiOverX
+#print axioms TratadoIntegracion.Chapter10.BoundedVariationLebesgue.TINT_CEX_00027_xSinPiOverX_cont_not_bv
+
+-- Capítulo 10, Sección 10.3: Escalera del diablo de Cantor–Lebesgue
+#print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_EXA_00005_cantorStageFun
+#print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_EXA_00005_cantorStageFun_step_bound
+#print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_EXA_00005_cantorStageFun_eq_piecewise
+#print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_EXA_00005_cantorStageFun_unif_cauchy
+#print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_EXA_00005_cantorFun
+#print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_PRO_00050_cantorFun_properties
+#print axioms TratadoIntegracion.Chapter10.CantorStaircase.TINT_CEX_00028_cantorFun_breaks_ftc_and_lusinN

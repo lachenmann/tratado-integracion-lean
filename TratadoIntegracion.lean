@@ -42,4 +42,6 @@ import TratadoIntegracion.Chapter9.HardyLittlewoodMaximal
 import TratadoIntegracion.Chapter9.LebesgueDifferentiation
 import TratadoIntegracion.Chapter9.DensitySteinhaus
 import TratadoIntegracion.Chapter9.MonotoneDifferentiation
+import TratadoIntegracion.Chapter10.BoundedVariationLebesgue
+import TratadoIntegracion.Chapter10.CantorStaircase
 import TratadoIntegracion.Audit
