@@ -49,11 +49,15 @@ import TratadoIntegracion.Chapter10.LebesgueFTC
 import TratadoIntegracion.Chapter10.LebesgueDecompositionBV
 import TratadoIntegracion.Chapter11.SignedMeasuresHahn
 import TratadoIntegracion.Chapter11.JordanBanachComplex
+import TratadoIntegracion.Chapter11.RadonNikodym
+import TratadoIntegracion.Chapter11.LpDualityComplete
+import TratadoIntegracion.Chapter11.LebesgueStieltjesBridge
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
-  Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos) y
-  Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `proof-review`, 230/230 acumulados)
+  Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos),
+  Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`) y
+  Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `proof-review`, 246/246 acumulados)
 
 Ejecutar con:
 
@@ -993,3 +997,27 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_ComplexMeasure
 #print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_complexTotalVar
 #print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_complexTotalVar_measure
+
+-- Capítulo 11, Sección 11.4: Continuidad absoluta y teorema de Lebesgue–Radon–Nikodym
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_DEF_00049_AbsCont
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_DEF_00049_AbsContSigned
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_DEF_00049_IsRNDerivPos
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_DEF_00049_IsRNDerivSigned
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_PRO_00055_absCont_eps_delta
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_THM_00061_lebesgue_radon_nikodym_unique
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_THM_00061_lebesgue_radon_nikodym_vonNeumann
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_THM_00061_lebesgue_radon_nikodym_variational
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_THM_00062_radon_nikodym_signed_and_complex
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_COR_00022_change_of_measure
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_COR_00022_change_of_measure_L1
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_COR_00022_rn_calculus
+#print axioms TratadoIntegracion.Chapter11.RadonNikodym.TINT_CEX_00031_no_rn_without_sigma_finite
+
+-- Capítulo 11, Sección 11.5: Dualidad completa de los espacios Lp (1 ≤ p < ∞)
+#print axioms TratadoIntegracion.Chapter11.LpDualityComplete.TINT_THM_00063_lp_dual_isometry_sigmaFinite
+#print axioms TratadoIntegracion.Chapter11.LpDualityComplete.TINT_THM_00063_lp_dual_isometry_arbitrary
+#print axioms TratadoIntegracion.Chapter11.LpDualityComplete.TINT_CEX_00032_l1_dual_fails_non_sigma_finite
+
+-- Capítulo 11, Sección 11.6: Medidas de Lebesgue–Stieltjes, BV([a, b]) y diccionario de la Parte III
+#print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_bv_lebesgue_stieltjes_bridge
+#print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_jordan_variations_and_ac

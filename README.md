@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–10:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno**, y los Capítulos 9–10 son **100 % libres de `AC` pleno y de `DC`** (`0` referencias a Vitali ni Hahn–Banach).
+- **Prohibición estricta en Capítulos 1–11:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno**, y los Capítulos 9–11 son **100 % libres de `AC` pleno y de `DC`** (`0` referencias a Vitali ni Hahn–Banach). En el Capítulo 11, además, los cuatro módulos abstractos de §§11.2–11.5 no importan `Chapter9/` ni `Chapter10/` (`DQA-16`).
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.11.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.11.0) (**Ecuador completo del tratado — Capítulos 1–10 certificados al 100 %, paridad 100 %**: **230/230 nodos**, **797 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` en C08–C10; releases `v0.1.0`–`v0.11.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` en `proof-review`; **Ecuador completo Capítulos 1–10 certificado al 100 %**; siguiente previsto: Capítulo 11) |
+| Checkpoints activos (`proof-review`) | **`TINT-LEAN-0012` (`v0.2.0`, `proof-review`)**: Capítulo 11 §§11.2–11.6 completo (`16/16` nodos, `46` declaraciones; `230` `pass` + `16` `proof-review` = **`246/246` nodos / `843` declaraciones**; acta [C11](docs/checkpoints/TINT-LEAN-0012.md); sin tag ni release `v0.12.0`) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -308,6 +308,27 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-CEX-00030` | §10.5.4 | `Chapter10/LebesgueFTC.lean` | `TINT_CEX_00030_x2SinInvX2`, `_lebesgue_irreducible_gap` | **`AC_omega`** |
 | `TINT-DEF-00046` | §10.6.1 | `Chapter10/LebesgueDecompositionBV.lean` | `TINT_DEF_00046_IsSingularBV`, `_bvLeftLim`, `_bvRightLim`, `_jumpPart`, `_IsPureJumpBV` | `none` |
 | `TINT-THM-00058` | §10.6.2 | `Chapter10/LebesgueDecompositionBV.lean` | `TINT_THM_00058_lebesgue_decomposition_bv` | **`AC_omega`** |
+
+## Nodos en revisión — Capítulo 11 (`16/16` nodos, `TINT-LEAN-0012`, `proof-review v0.2.0`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00047` | §11.2.1 | `Chapter11/SignedMeasuresHahn.lean` | `TINT_DEF_00047_SignedMeasure`, `_IsFiniteSigned`, `_IsSigmaFiniteSigned`, `_IsPositiveSet`, `_IsNegativeSet`, `_IsSignedNullSet`, `_IsHahnDecomp` | `none` |
+| `TINT-PRO-00053` | §11.2.2 | `Chapter11/SignedMeasuresHahn.lean` | `TINT_PRO_00053_fin_additivity_and_finite_heredity`, `_continuity_below_and_above`, `_pos_neg_null_stability` | `none` |
+| `TINT-LEM-00015` | §11.2.3 | `Chapter11/SignedMeasuresHahn.lean` | `TINT_LEM_00015_signedMeasure_bddBelow` | **`AC_omega`** |
+| `TINT-THM-00059` | §11.2.4 | `Chapter11/SignedMeasuresHahn.lean` | `TINT_THM_00059_hahn_decomposition` | **`AC_omega`** |
+| `TINT-DEF-00048` | §11.3.1 | `Chapter11/JordanBanachComplex.lean` | `TINT_DEF_00048_MutuallySingular`, `_posVarMeasure`, `_negVarMeasure`, `_totalVarMeasure`, `_MutuallySingularSigned`, `_MutuallySingularSignedPos`, `_FiniteSignedSpace`, `_tvNorm`, `_signedIntegral` | **`AC_omega`** |
+| `TINT-THM-00060` | §11.3.2 | `Chapter11/JordanBanachComplex.lean` | `TINT_THM_00060_jordan_decomposition` | **`AC_omega`** |
+| `TINT-PRO-00054` | §11.3.3 | `Chapter11/JordanBanachComplex.lean` | `TINT_PRO_00054_finiteSigned_normedSpace`, `_finiteSigned_banach`, `_signedIntegral_props`, `_ComplexMeasure`, `_complexTotalVar`, `_complexTotalVar_measure` | **`AC_omega`** |
+| `TINT-DEF-00049` | §11.4.1 | `Chapter11/RadonNikodym.lean` | `TINT_DEF_00049_AbsCont`, `_AbsContSigned`, `_IsRNDerivPos`, `_IsRNDerivSigned` | `none` |
+| `TINT-PRO-00055` | §11.4.2 | `Chapter11/RadonNikodym.lean` | `TINT_PRO_00055_absCont_eps_delta` | **`AC_omega`** |
+| `TINT-THM-00061` | §11.4.3 | `Chapter11/RadonNikodym.lean` | `TINT_THM_00061_lebesgue_radon_nikodym_unique`, `_vonNeumann`, `_variational` | **`AC_omega`** |
+| `TINT-THM-00062` | §11.4.4 | `Chapter11/RadonNikodym.lean` | `TINT_THM_00062_radon_nikodym_signed_and_complex` | **`AC_omega`** |
+| `TINT-COR-00022` | §11.4.5 | `Chapter11/RadonNikodym.lean` | `TINT_COR_00022_change_of_measure`, `_change_of_measure_L1`, `_rn_calculus` | **`AC_omega`** |
+| `TINT-CEX-00031` | §11.4.6 | `Chapter11/RadonNikodym.lean` | `TINT_CEX_00031_no_rn_without_sigma_finite` | **`AC_omega`** |
+| `TINT-THM-00063` | §11.5.1 | `Chapter11/LpDualityComplete.lean` | `TINT_THM_00063_lp_dual_isometry_sigmaFinite`, `_lp_dual_isometry_arbitrary` | **`AC_omega`** |
+| `TINT-CEX-00032` | §11.5.2 | `Chapter11/LpDualityComplete.lean` | `TINT_CEX_00032_l1_dual_fails_non_sigma_finite` | **`AC_omega`** |
+| `TINT-THM-00064` | §11.6.1 | `Chapter11/LebesgueStieltjesBridge.lean` | `TINT_THM_00064_bv_lebesgue_stieltjes_bridge`, `_jordan_variations_and_ac` | **`AC_omega`** |
 
 ## Reproducibilidad local
 
