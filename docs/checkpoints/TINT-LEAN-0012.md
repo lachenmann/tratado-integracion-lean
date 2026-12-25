@@ -37,4 +37,4 @@
 
 - **Fase 1/2 (`main`, `Lean CI`):** **`PASS`** — commit `92a6c7d89fb1587178c2fc172ef44c75c6b41ef8`, run [`51742303950`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51742303950) (`2m36s`, `2026-12-25`).
 - **Fase 2/2 (local):** **`PASS`** — `lake build` (`2267` trabajos, `0` errores, `0` warnings, `LAKE_BUILD_EXIT=0`), `Audit.lean` (`AUDIT_EXIT=0`, `TOTAL=843` (`WITH_AX=826`, `ZERO_AX=17`, `46` de C11: `28` Fase 1 + `18` Fase 2), `SORRY_AX=0`, `AUDIT_BAD=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C11=0`, `C11_ABSTRACT_C09_C10_LEAKS=0`, `C01_C10_AND_F1_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
-- **Fase 2/2 (`main`, `Lean CI`):** *pendiente de push*.
+- **Fase 2/2 (`main`, `Lean CI`):** **`PASS`** — commit `9acadb3f3c65085324582a0e8f9024744179664b`, run [`51817529614`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51817529614) (`3m22s`, `2026-12-25`; `Build Lean 4 project with Mathlib cache` y `Kernel axiom audit and static integrity scan` en `success`).
