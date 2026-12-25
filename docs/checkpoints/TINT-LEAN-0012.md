@@ -31,4 +31,4 @@
 - **Local (`lake build`):** `PASS` (`2264` trabajos, `0` errores, `LAKE_BUILD_EXIT=0`).
 - **Auditoría (`TratadoIntegracion/Audit.lean`):** `PASS` (`AUDIT_EXIT=0`, `TOTAL=825` (`DEP=808`, `NONE=17`, `28` nuevas de C11), `SORRY_AX=0`).
 - **Escaneos e inmutabilidad:** `STATIC_ERRORS=0`, `AC_LEAKS_C11=0`, `C11_ABSTRACT_C09_C10_LEAKS=0`, `C01_C10_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
-- **Remoto (`Lean CI` en `main`):** pendiente de push.
+- **Remoto (`Lean CI` en `main`):** **`PASS`** — commit `92a6c7d89fb1587178c2fc172ef44c75c6b41ef8`, run [`51742303950`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51742303950) (`2m36s`, `2026-12-25`).
