@@ -47,4 +47,6 @@ import TratadoIntegracion.Chapter10.CantorStaircase
 import TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki
 import TratadoIntegracion.Chapter10.LebesgueFTC
 import TratadoIntegracion.Chapter10.LebesgueDecompositionBV
+import TratadoIntegracion.Chapter11.SignedMeasuresHahn
+import TratadoIntegracion.Chapter11.JordanBanachComplex
 import TratadoIntegracion.Audit

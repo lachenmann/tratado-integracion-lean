@@ -47,6 +47,8 @@ import TratadoIntegracion.Chapter10.CantorStaircase
 import TratadoIntegracion.Chapter10.AbsoluteContinuityBanachZarecki
 import TratadoIntegracion.Chapter10.LebesgueFTC
 import TratadoIntegracion.Chapter10.LebesgueDecompositionBV
+import TratadoIntegracion.Chapter11.SignedMeasuresHahn
+import TratadoIntegracion.Chapter11.JordanBanachComplex
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -959,3 +961,35 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_DEF_00046_jumpPart
 #print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_DEF_00046_IsPureJumpBV
 #print axioms TratadoIntegracion.Chapter10.LebesgueDecompositionBV.TINT_THM_00058_lebesgue_decomposition_bv
+
+-- Capítulo 11, Sección 11.2: Medidas con signo y descomposición de Hahn (1921)
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_DEF_00047_SignedMeasure
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_DEF_00047_IsFiniteSigned
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_DEF_00047_IsSigmaFiniteSigned
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_DEF_00047_IsPositiveSet
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_DEF_00047_IsNegativeSet
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_DEF_00047_IsSignedNullSet
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_DEF_00047_IsHahnDecomp
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_PRO_00053_fin_additivity_and_finite_heredity
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_PRO_00053_continuity_below_and_above
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_PRO_00053_pos_neg_null_stability
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_LEM_00015_signedMeasure_bddBelow
+#print axioms TratadoIntegracion.Chapter11.SignedMeasuresHahn.TINT_THM_00059_hahn_decomposition
+
+-- Capítulo 11, Sección 11.3: Descomposición de Jordan, espacio de Banach M(X, ℳ) y medidas complejas
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_MutuallySingular
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_posVarMeasure
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_negVarMeasure
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_totalVarMeasure
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_MutuallySingularSigned
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_MutuallySingularSignedPos
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_FiniteSignedSpace
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_tvNorm
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_DEF_00048_signedIntegral
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_THM_00060_jordan_decomposition
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_finiteSigned_normedSpace
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_finiteSigned_banach
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_signedIntegral_props
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_ComplexMeasure
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_complexTotalVar
+#print axioms TratadoIntegracion.Chapter11.JordanBanachComplex.TINT_PRO_00054_complexTotalVar_measure
