@@ -1,0 +1,35 @@
+# TINT-LEAN-0013 — Formalización Lean 4 del Capítulo 12 (`8/16` nodos, Fase 1/2: §12.2 y §§12.3.1–12.3.5)
+
+- **unit-id:** `TINT-LEAN-0013`
+- **source-unit:** `TINT-C12 v1.0.0` (cerrado en bóveda: `16` nodos propios)
+- **status:** `proof-review`
+- **version:** `0.1.0`
+- **date:** `2026-12-26`
+- **scope:** Fase 1 de 2 — §12.2 y §§12.3.1–12.3.5 (`8/16` nodos de `TINT-C12`; `246` `pass` + `8` `proof-review` = `254/262` acumulados en `TINT-C01..C12`)
+- **toolchain:** `leanprover/lean4:v4.32.1`, Mathlib `v4.32.1` (`autoImplicit = false`, `warningAsError = true`)
+- **base-release:** [`v0.12.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.12.0) (`5366d0bf83a45605e152f337f06b53dd6f0f3480`) — **sin tag ni release `v0.13.0`**
+
+## 1. Módulos formalizados en Fase 1/2 (`8/16` nodos, `22` declaraciones auditadas)
+
+| Módulo | Sección | Nodos (`TINT-C12`) | Declaraciones auditadas | `choice-use` |
+| --- | --- | --- | ---: | --- |
+| `TratadoIntegracion/Chapter12/AbsoluteObstruction.lean` | §12.2 | `TINT-THM-00065`, `TINT-EXA-00006`, `TINT-CEX-00033` (`3`) | `5` | `none` (`EXA-00006`); `AC_omega` sin `DC` (`THM-00065`, `CEX-00033`) |
+| `TratadoIntegracion/Chapter12/ImproperLebesgue.lean` | §§12.3.1–12.3.5 | `TINT-DEF-00050`, `TINT-PRO-00056`, `TINT-CEX-00034`, `TINT-DEF-00051`, `TINT-PRO-00057` (`5`) | `17` | `AC_omega` sin `DC` (`0` `AC` pleno) |
+| **Total Fase 1/2 (`TINT-LEAN-0013`)** | **§12.2 y §§12.3.1–12.3.5** | **`8/16` nodos** | **`22` declaraciones** | **`0` `AC` pleno, `0` `DC`** |
+
+### Declaraciones públicas auditadas (`22`)
+
+- **`AbsoluteObstruction.lean` (`5`):** `TINT_THM_00065_everywhere_deriv_equiv`, `TINT_THM_00065_absolute_integral_impossibility`, `TINT_EXA_00006_oscFamily`, `TINT_EXA_00006_oscFamilyDeriv`, `TINT_CEX_00033_oscFamily_classification`.
+- **`ImproperLebesgue.lean` (`17`):** `TINT_DEF_00050_HasImproperLeft`, `_HasImproperRight`, `_HasImproperInf`, `_IsAbsConvLeft`, `_IsCondConvLeft`, `_IsAbsConvInf`, `_IsCondConvInf`, `TINT_PRO_00056_consistent_L1`, `_consistent_L1_inf`, `_nonneg_iff_L1`, `_linearity`, `_cauchy_criterion`, `TINT_CEX_00034_dirichlet_cond_conv`, `_harmonic_staircase_cond_conv`, `TINT_DEF_00051_IsLocallyL1At`, `_nonLocalL1Set`, `TINT_PRO_00057_nonLocalL1Set_props`.
+
+## 2. Notas de diseño, fidelidad y aislamiento (`DQA-18`)
+
+1. **Aislamiento fundacional absoluto (`DQA-18`):** `0` imports ni menciones de `Chapter5/RegularityVitali.lean`, `TINT_THM_00027_vitaliSet` ni `TINT_CEX_00019` en todo `Chapter12/` (`AC_LEAKS_C12=0`). El lema local `vitali_caratheodory_upper_lsc` en `AbsoluteObstruction.lean` se construye sin `RegularityVitali`.
+2. **Cero atajos (incluso en docstrings y comentarios):** `0` `sorry`, `0` `admit`, `0` `axiom `, `0` `unsafe`, y `0` imports ni menciones literales de módulos o APIs prohibidas (`STATIC_ERRORS=0`).
+3. **Infraestructura propia reutilizada:** trigonometría (`TINT_DEF_00013_sin`, `TINT_DEF_00013_cos`, `TINT_PRO_00021_*` de `Chapter4/Volterra.lean`), potencias/logaritmo reales propios (`TINT_LEM_00011_exp`, `TINT_LEM_00011_ln`, `TINT_LEM_00011_rpow` de `Chapter8/RealPowersLp.lean`), medida e integral de Lebesgue propias (`Chapter5/`–`Chapter6/`), continuidad absoluta e integración por partes (`Chapter10/`), y el testigo `TINT-CEX-00030` (`Chapter10/LebesgueFTC.lean`).
+4. **Pendiente (Fase 2/2):** §12.3.6 y §§12.4–12.6 (`8` nodos restantes: `TINT-CEX-00035`, `TINT-PRO-00058`, `TINT-DEF-00052`, `TINT-LEM-00016`, `TINT-PRO-00059`, `TINT-PRO-00060`, `TINT-THM-00066`, `TINT-LEM-00017`).
+
+## 3. Verificación local y remota (`CI`)
+
+- **Local (Fase 1/2):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2269` trabajos, `0` errores, `0` warnings con `warningAsError = true`), `lake env lean TratadoIntegracion/Audit.lean` (`AUDIT_EXIT=0`, `WITH_AX=849`, `ZERO_AX=17`, `TOTAL=866`, `C12_COUNT=22`, `BAD=0`, `SORRY_AX=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C12=0`, `BOM=0`, `CRLF=0`, `C01_C11_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
+- **Remoto (`main`, `Lean CI`):** pendiente de verificación tras `git push origin main`.

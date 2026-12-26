@@ -52,12 +52,15 @@ import TratadoIntegracion.Chapter11.JordanBanachComplex
 import TratadoIntegracion.Chapter11.RadonNikodym
 import TratadoIntegracion.Chapter11.LpDualityComplete
 import TratadoIntegracion.Chapter11.LebesgueStieltjesBridge
+import TratadoIntegracion.Chapter12.AbsoluteObstruction
+import TratadoIntegracion.Chapter12.ImproperLebesgue
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
   Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos),
-  Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`) y
-  Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `proof-review`, 246/246 acumulados)
+  Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`),
+  Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`) y
+  Capítulo 12 Fase 1/2 (`TINT-LEAN-0013`, 8/16 nodos — `proof-review`, 254/262 acumulados)
 
 Ejecutar con:
 
@@ -1022,3 +1025,29 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_bv_lebesgue_stieltjes_bridge
 #print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_jordan_variations_and_ac
 #print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_singular_iff_and_rn_bridge
+
+-- Capítulo 12, Sección 12.2: Obstrucción absoluta, familia oscilante F_{α,β} y clasificación
+#print axioms TratadoIntegracion.Chapter12.AbsoluteObstruction.TINT_THM_00065_everywhere_deriv_equiv
+#print axioms TratadoIntegracion.Chapter12.AbsoluteObstruction.TINT_THM_00065_absolute_integral_impossibility
+#print axioms TratadoIntegracion.Chapter12.AbsoluteObstruction.TINT_EXA_00006_oscFamily
+#print axioms TratadoIntegracion.Chapter12.AbsoluteObstruction.TINT_EXA_00006_oscFamilyDeriv
+#print axioms TratadoIntegracion.Chapter12.AbsoluteObstruction.TINT_CEX_00033_oscFamily_classification
+
+-- Capítulo 12, Secciones 12.3.1–12.3.5: Integrales impropias de Lebesgue, Dirichlet, escalera armónica y S(f)
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00050_HasImproperLeft
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00050_HasImproperRight
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00050_HasImproperInf
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00050_IsAbsConvLeft
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00050_IsCondConvLeft
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00050_IsAbsConvInf
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00050_IsCondConvInf
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_PRO_00056_consistent_L1
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_PRO_00056_consistent_L1_inf
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_PRO_00056_nonneg_iff_L1
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_PRO_00056_linearity
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_PRO_00056_cauchy_criterion
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_CEX_00034_dirichlet_cond_conv
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_CEX_00034_harmonic_staircase_cond_conv
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00051_IsLocallyL1At
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00051_nonLocalL1Set
+#print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_PRO_00057_nonLocalL1Set_props

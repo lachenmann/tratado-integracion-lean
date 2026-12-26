@@ -52,4 +52,6 @@ import TratadoIntegracion.Chapter11.JordanBanachComplex
 import TratadoIntegracion.Chapter11.RadonNikodym
 import TratadoIntegracion.Chapter11.LpDualityComplete
 import TratadoIntegracion.Chapter11.LebesgueStieltjesBridge
+import TratadoIntegracion.Chapter12.AbsoluteObstruction
+import TratadoIntegracion.Chapter12.ImproperLebesgue
 import TratadoIntegracion.Audit
