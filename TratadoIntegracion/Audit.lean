@@ -1021,3 +1021,4 @@ la teoría objeto del *Tratado de integración*.
 -- Capítulo 11, Sección 11.6: Medidas de Lebesgue–Stieltjes, BV([a, b]) y diccionario de la Parte III
 #print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_bv_lebesgue_stieltjes_bridge
 #print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_jordan_variations_and_ac
+#print axioms TratadoIntegracion.Chapter11.LebesgueStieltjesBridge.TINT_THM_00064_singular_iff_and_rn_bridge

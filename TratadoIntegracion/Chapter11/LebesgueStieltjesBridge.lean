@@ -3860,4 +3860,1340 @@ theorem TINT_THM_00064_jordan_variations_and_ac {a b : ℝ} (hab : a < b)
     fun u v hu huv hv => ⟨stieltjesMeasure_ioc hab hP hu huv hv, stieltjesMeasure_ioc hab hN hu huv hv, stieltjesMeasure_ioc hab hT hu huv hv⟩,
     fun E hE => ⟨hpos_eq E hE, hneg_eq E hE, htv_eq_T E hE⟩, hsing, hAC_iff⟩
 
+/-! ### Auxiliares para Partes 2b y 2c de `TINT-THM-00064` -/
+
+private lemma signedStieltjesMeasure_spec {a b : ℝ} (hab : a < b) {F : ℝ → ℝ}
+    (hf : TINT_DEF_00011_IsBV hab F)
+    (hrc : ∀ x ∈ Set.Ico a b, Tendsto F (nhdsWithin x (Set.Ioi x)) (nhds (F x))) :
+    let hJ := TINT_PRO_00049_jordan_minimal_decomp hab hf
+    let hT : IsStieltjesGenerator a b (TINT_DEF_00044_varCum a F) :=
+      ⟨hJ.1, varCum_rightContinuous hab hf hrc⟩
+    let νF := signedStieltjesMeasure hab hf hrc
+    TINT_DEF_00047_IsFiniteSigned νF ∧
+    νF (leftAtom a b hab) = .finite 0 ∧
+    (∀ u v : ℝ, a ≤ u → u < v → v ≤ b → νF (iocSub a b u v) = .finite (F v - F u)) ∧
+    (∀ E ∈ (borelSigmaIcc a b hab).sets,
+      TINT_DEF_00048_totalVarMeasure νF E = stieltjesMeasure hab hT E) := by
+  intro hJ hT νF
+  have hrcT := varCum_rightContinuous hab hf hrc
+  let hP : IsStieltjesGenerator a b (TINT_DEF_00044_posVar a F) := ⟨hJ.2.1, fun x hx => by
+    have heq : TINT_DEF_00044_posVar a F = fun t => (TINT_DEF_00044_varCum a F t + (F t - F a)) / 2 :=
+      funext fun t => by unfold TINT_DEF_00044_posVar; ring
+    rw [heq]; exact ((hrcT x hx).add ((hrc x hx).sub_const (F a))).div_const 2⟩
+  let hN : IsStieltjesGenerator a b (TINT_DEF_00044_negVar a F) := ⟨hJ.2.2.1, fun x hx => by
+    have heq : TINT_DEF_00044_negVar a F = fun t => (TINT_DEF_00044_varCum a F t - (F t - F a)) / 2 :=
+      funext fun t => by unfold TINT_DEF_00044_negVar; ring
+    rw [heq]; exact ((hrcT x hx).sub ((hrc x hx).sub_const (F a))).div_const 2⟩
+  have hνF_fin : TINT_DEF_00047_IsFiniteSigned νF := fun A hA => by
+    obtain ⟨rp, _, hrp⟩ := (lt_posInf_iff_exists_finite _).mp
+      (lt_of_le_of_lt (measure_le_univ_rn (stieltjesMeasure hab hP) hA) (stieltjesMeasure_isFinite hab hP))
+    exact ⟨rp - (stieltjesMeasure hab hN A).toReal, by dsimp [νF, signedStieltjesMeasure, signedOfPosFin]; rw [hrp]⟩
+  have hνF_a : νF (leftAtom a b hab) = .finite 0 := by
+    dsimp [νF, signedStieltjesMeasure, signedOfPosFin]
+    rw [stieltjesMeasure_leftAtom hab hP, stieltjesMeasure_leftAtom hab hN]; simp [zero_def]
+  have hνF_ioc : ∀ u v : ℝ, a ≤ u → u < v → v ≤ b → νF (iocSub a b u v) = .finite (F v - F u) :=
+    fun u v hu huv hv => by
+      dsimp [νF, signedStieltjesMeasure, signedOfPosFin]
+      rw [stieltjesMeasure_ioc hab hP hu huv hv, stieltjesMeasure_ioc hab hN hu huv hv,
+          ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv))),
+          ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.2.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)))]
+      show TINT_DEF_00015_ExtReal.finite ((TINT_DEF_00044_posVar a F v - TINT_DEF_00044_posVar a F u) -
+        (TINT_DEF_00044_negVar a F v - TINT_DEF_00044_negVar a F u)) = .finite (F v - F u)
+      congr 1; linarith [hJ.2.2.2.2.2.2.1 v ⟨le_trans hu (le_of_lt huv), hv⟩, hJ.2.2.2.2.2.2.1 u ⟨hu, le_trans (le_of_lt huv) hv⟩]
+  -- `totalVarMeasure νF = stieltjesMeasure hab hT`
+  have htv_eq : ∀ E ∈ (borelSigmaIcc a b hab).sets,
+      TINT_DEF_00048_totalVarMeasure νF E = stieltjesMeasure hab hT E := by
+    let hj := TINT_THM_00060_jordan_decomposition νF
+    let μPm := stieltjesMeasure hab hP
+    let μNm := stieltjesMeasure hab hN
+    let μTm := stieltjesMeasure hab hT
+    have hpos_le : ∀ E ∈ (borelSigmaIcc a b hab).sets, TINT_DEF_00048_posVarMeasure νF E ≤ μPm E :=
+      fun E hE => ((hj.2.2.2.2.2.2.1 μPm μNm (stieltjesMeasure_isFinite hab hN) (fun A _ => by
+        obtain ⟨r1, hr1, h1⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μPm ‹_›) (stieltjesMeasure_isFinite hab hP))
+        obtain ⟨r2, hr2, h2⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μNm ‹_›) (stieltjesMeasure_isFinite hab hN))
+        exact Or.inr ⟨r1, r2, hr1, hr2, h1, h2, by dsimp [νF, signedStieltjesMeasure, signedOfPosFin]; rw [h1, h2]; rfl⟩)).1 E hE).1
+    have hneg_le : ∀ E ∈ (borelSigmaIcc a b hab).sets, TINT_DEF_00048_negVarMeasure νF E ≤ μNm E :=
+      fun E hE => ((hj.2.2.2.2.2.2.1 μPm μNm (stieltjesMeasure_isFinite hab hN) (fun A _ => by
+        obtain ⟨r1, hr1, h1⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μPm ‹_›) (stieltjesMeasure_isFinite hab hP))
+        obtain ⟨r2, hr2, h2⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μNm ‹_›) (stieltjesMeasure_isFinite hab hN))
+        exact Or.inr ⟨r1, r2, hr1, hr2, h1, h2, by dsimp [νF, signedStieltjesMeasure, signedOfPosFin]; rw [h1, h2]; rfl⟩)).1 E hE).2
+    have hIic_m : ∀ w : ℝ, { t : Set.Icc a b | t.1 ≤ w } ∈ (borelSigmaIcc a b hab).sets := fun w => by
+      change Subtype.val ⁻¹' Set.Iic w ∈ (borelSigmaIcc a b hab).sets
+      have hw : Set.Iic w ∈ TINT_DEF_00019_borelSigmaR.sets := by
+        have ho : IsOpen (Set.Iic w)ᶜ := isClosed_Iic.isOpen_compl
+        simpa [compl_compl] using TINT_DEF_00019_borelSigmaR.compl_mem (fun _ hM => hM ho)
+      exact borelR_preimage_mem_borelIcc hab hw
+    let g : ℝ → ℝ := fun x => (TINT_DEF_00048_posVarMeasure νF { t : Set.Icc a b | t.1 ≤ x }).toReal
+    let h : ℝ → ℝ := fun x => (TINT_DEF_00048_negVarMeasure νF { t : Set.Icc a b | t.1 ≤ x }).toReal
+    have hgm : MonotoneOn g (Set.Icc a b) := fun u _ v _ huv =>
+      toReal_le_toReal (lt_of_le_of_lt (hpos_le { t : Set.Icc a b | t.1 ≤ v } (hIic_m v))
+        (lt_of_le_of_lt (measure_le_univ_rn μPm (hIic_m v)) (stieltjesMeasure_isFinite hab hP)))
+        (measure_mono_rn _ (hIic_m u) (hIic_m v) fun _ ht => le_trans ht huv)
+    have hhm : MonotoneOn h (Set.Icc a b) := fun u _ v _ huv =>
+      toReal_le_toReal (lt_of_le_of_lt (hneg_le { t : Set.Icc a b | t.1 ≤ v } (hIic_m v))
+        (lt_of_le_of_lt (measure_le_univ_rn μNm (hIic_m v)) (stieltjesMeasure_isFinite hab hN)))
+        (measure_mono_rn _ (hIic_m u) (hIic_m v) fun _ ht => le_trans ht huv)
+    have hgh_eq : ∀ x ∈ Set.Icc a b, F x - F a = g x - h x := fun x hx => by
+      have hI_m := hIic_m x
+      have h1 : νF { t : Set.Icc a b | t.1 ≤ x } = .finite (F x - F a) := by
+        dsimp [νF, signedStieltjesMeasure, signedOfPosFin]
+        rw [stieltjesMeasure_Icc_left hab hP hx, stieltjesMeasure_Icc_left hab hN hx,
+            ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.1 ⟨le_rfl, le_of_lt hab⟩ hx hx.1)),
+            ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.2.1 ⟨le_rfl, le_of_lt hab⟩ hx hx.1))]
+        show TINT_DEF_00015_ExtReal.finite ((TINT_DEF_00044_posVar a F x - TINT_DEF_00044_posVar a F a) -
+          (TINT_DEF_00044_negVar a F x - TINT_DEF_00044_negVar a F a)) = .finite (F x - F a)
+        congr 1; linarith [hJ.2.2.2.2.2.2.1 x hx, hJ.2.2.2.2.1, hJ.2.2.2.2.2.1]
+      rcases hj.2.2.1 _ hI_m with ⟨hpi, _⟩ | ⟨rp, rn, _, _, hrpe, hrne, hv⟩
+      · have := hpos_le _ hI_m; rw [hpi] at this
+        exact False.elim (not_lt_of_ge this (lt_of_le_of_lt (measure_le_univ_rn μPm hI_m) (stieltjesMeasure_isFinite hab hP)))
+      · have hre : F x - F a = rp - rn := congrArg Chapter6.DominatedConvergence.extToReal (h1.symm.trans hv)
+        have hg' : g x = rp := by dsimp [g]; rw [hrpe]; rfl
+        have hh' : h x = rn := by dsimp [h]; rw [hrne]; rfl
+        rw [hg', hh']; exact hre
+    have hmin := (hJ.2.2.2.2.2.2.2.2 (fun x => g x + F a) h (hgm.add_const _) hhm (fun x hx => by linarith [hgh_eq x hx])).1
+    have hpos_eq : ∀ E ∈ (borelSigmaIcc a b hab).sets, TINT_DEF_00048_posVarMeasure νF E = μPm E :=
+      fun E hE => (borelIcc_measure_unique hab μPm (TINT_DEF_00048_posVarMeasure νF)
+        (stieltjesMeasure_isFinite hab hP) (fun S hS => by
+          rcases hS with (rfl | rfl) | ⟨u, v, hu, huv, hv, rfl⟩
+          · rw [μPm.empty, (TINT_DEF_00048_posVarMeasure νF).empty]
+          · rw [stieltjesMeasure_leftAtom hab hP]
+            exact (le_antisymm (le_trans (hpos_le _ (fun _ hM => hM (Or.inl (Or.inr rfl)))) (le_of_eq (stieltjesMeasure_leftAtom hab hP))) (TINT_DEF_00015_NNExtReal.zero_le _)).symm
+          · refine le_antisymm ?_ (hpos_le _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)))
+            rw [stieltjesMeasure_ioc hab hP hu huv hv,
+                ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)))]
+            have hm := (hmin u ⟨hu, le_trans (le_of_lt huv) hv⟩ v ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)).1
+            have hgu : (TINT_DEF_00048_posVarMeasure νF (iocSub a b u v)).toReal = g v - g u := by
+              have hsp : { t : Set.Icc a b | t.1 ≤ v } = { t : Set.Icc a b | t.1 ≤ u } ∪ iocSub a b u v := by
+                ext ⟨t, _⟩; simp only [Set.mem_setOf_eq, Set.mem_union, iocSub]; constructor
+                · intro htv; rcases le_or_gt t u with h1' | h1'; exact Or.inl h1'; exact Or.inr ⟨h1', htv⟩
+                · rintro (h1' | ⟨_, h1'⟩); exact le_trans h1' (le_of_lt huv); exact h1'
+              have hd : Disjoint { t : Set.Icc a b | t.1 ≤ u } (iocSub a b u v) :=
+                Set.disjoint_left.mpr fun _ h1' h2' => not_lt_of_ge h1' h2'.1
+              have hun := TINT_PRO_00026_union_disjoint (μ := TINT_DEF_00048_posVarMeasure νF)
+                (hIic_m u) (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)) hd
+              rw [← hsp] at hun
+              have hfp := lt_of_le_of_lt (hpos_le _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)))
+                (lt_of_le_of_lt (measure_le_univ_rn μPm (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩))) (stieltjesMeasure_isFinite hab hP))
+              have hfu := lt_of_le_of_lt (hpos_le _ (hIic_m u))
+                (lt_of_le_of_lt (measure_le_univ_rn μPm (hIic_m u)) (stieltjesMeasure_isFinite hab hP))
+              obtain ⟨r1, _, hr1⟩ := (lt_posInf_iff_exists_finite _).mp hfu
+              obtain ⟨r2, _, hr2⟩ := (lt_posInf_iff_exists_finite _).mp hfp
+              simp [g, hun, hr1, hr2]
+            have hfin_i := lt_of_le_of_lt (hpos_le _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)))
+              (lt_of_le_of_lt (measure_le_univ_rn μPm (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩))) (stieltjesMeasure_isFinite hab hP))
+            obtain ⟨ri, _, hri⟩ := (lt_posInf_iff_exists_finite _).mp hfin_i
+            rw [hri] at hgu ⊢
+            change TINT_DEF_00044_posVar a F v - TINT_DEF_00044_posVar a F u ≤ ri
+            have hgu_r : ri = g v - g u := hgu
+            linarith [hm]) E hE).symm
+    have hneg_eq : ∀ E ∈ (borelSigmaIcc a b hab).sets, TINT_DEF_00048_negVarMeasure νF E = μNm E :=
+      fun E hE => (borelIcc_measure_unique hab μNm (TINT_DEF_00048_negVarMeasure νF)
+        (stieltjesMeasure_isFinite hab hN) (fun S hS => by
+          rcases hS with (rfl | rfl) | ⟨u, v, hu, huv, hv, rfl⟩
+          · rw [μNm.empty, (TINT_DEF_00048_negVarMeasure νF).empty]
+          · rw [stieltjesMeasure_leftAtom hab hN]
+            exact (le_antisymm (le_trans (hneg_le _ (fun _ hM => hM (Or.inl (Or.inr rfl)))) (le_of_eq (stieltjesMeasure_leftAtom hab hN))) (TINT_DEF_00015_NNExtReal.zero_le _)).symm
+          · refine le_antisymm ?_ (hneg_le _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)))
+            rw [stieltjesMeasure_ioc hab hN hu huv hv,
+                ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.2.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)))]
+            have hm := (hmin u ⟨hu, le_trans (le_of_lt huv) hv⟩ v ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)).2
+            have hhu : (TINT_DEF_00048_negVarMeasure νF (iocSub a b u v)).toReal = h v - h u := by
+              have hsp : { t : Set.Icc a b | t.1 ≤ v } = { t : Set.Icc a b | t.1 ≤ u } ∪ iocSub a b u v := by
+                ext ⟨t, _⟩; simp only [Set.mem_setOf_eq, Set.mem_union, iocSub]; constructor
+                · intro htv; rcases le_or_gt t u with h1' | h1'; exact Or.inl h1'; exact Or.inr ⟨h1', htv⟩
+                · rintro (h1' | ⟨_, h1'⟩); exact le_trans h1' (le_of_lt huv); exact h1'
+              have hd : Disjoint { t : Set.Icc a b | t.1 ≤ u } (iocSub a b u v) :=
+                Set.disjoint_left.mpr fun _ h1' h2' => not_lt_of_ge h1' h2'.1
+              have hun := TINT_PRO_00026_union_disjoint (μ := TINT_DEF_00048_negVarMeasure νF)
+                (hIic_m u) (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)) hd
+              rw [← hsp] at hun
+              have hfp := lt_of_le_of_lt (hneg_le _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)))
+                (lt_of_le_of_lt (measure_le_univ_rn μNm (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩))) (stieltjesMeasure_isFinite hab hN))
+              have hfu := lt_of_le_of_lt (hneg_le _ (hIic_m u))
+                (lt_of_le_of_lt (measure_le_univ_rn μNm (hIic_m u)) (stieltjesMeasure_isFinite hab hN))
+              obtain ⟨r1, _, hr1⟩ := (lt_posInf_iff_exists_finite _).mp hfu
+              obtain ⟨r2, _, hr2⟩ := (lt_posInf_iff_exists_finite _).mp hfp
+              simp [h, hun, hr1, hr2]
+            have hfin_i := lt_of_le_of_lt (hneg_le _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)))
+              (lt_of_le_of_lt (measure_le_univ_rn μNm (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩))) (stieltjesMeasure_isFinite hab hN))
+            obtain ⟨ri, _, hri⟩ := (lt_posInf_iff_exists_finite _).mp hfin_i
+            rw [hri] at hhu ⊢
+            change TINT_DEF_00044_negVar a F v - TINT_DEF_00044_negVar a F u ≤ ri
+            have hhu_r : ri = h v - h u := hhu
+            linarith [hm]) E hE).symm
+    exact fun E hE => (borelIcc_measure_unique hab μTm (TINT_DEF_00048_totalVarMeasure νF)
+      (stieltjesMeasure_isFinite hab hT) (fun S hS => by
+        rcases hS with (rfl | rfl) | ⟨u, v, hu, huv, hv, rfl⟩
+        · rw [μTm.empty, (TINT_DEF_00048_totalVarMeasure νF).empty]
+        · change μTm _ = TINT_DEF_00048_posVarMeasure νF _ + TINT_DEF_00048_negVarMeasure νF _
+          rw [stieltjesMeasure_leftAtom hab hT, hpos_eq _ (fun _ hM => hM (Or.inl (Or.inr rfl))),
+              hneg_eq _ (fun _ hM => hM (Or.inl (Or.inr rfl))),
+              stieltjesMeasure_leftAtom hab hP, stieltjesMeasure_leftAtom hab hN, add_zero]
+        · change μTm _ = TINT_DEF_00048_posVarMeasure νF _ + TINT_DEF_00048_negVarMeasure νF _
+          rw [stieltjesMeasure_ioc hab hT hu huv hv, hpos_eq _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)),
+              hneg_eq _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)),
+              stieltjesMeasure_ioc hab hP hu huv hv, stieltjesMeasure_ioc hab hN hu huv hv,
+              ofReal_of_nonneg (sub_nonneg.mpr (hJ.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv))),
+              ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv))),
+              ofReal_of_nonneg (sub_nonneg.mpr (hJ.2.2.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)))]
+          exact ext_finite (by linarith [hJ.2.2.2.2.2.2.2.1 v ⟨le_trans hu (le_of_lt huv), hv⟩, hJ.2.2.2.2.2.2.2.1 u ⟨hu, le_trans (le_of_lt huv) hv⟩])) E hE).symm
+  exact ⟨hνF_fin, hνF_a, hνF_ioc, htv_eq⟩
+
+private lemma signedStieltjesMeasure_eq_of_ioc {a b : ℝ} (hab : a < b) {F : ℝ → ℝ}
+    (hf : TINT_DEF_00011_IsBV hab F)
+    (hrc : ∀ x ∈ Set.Ico a b, Tendsto F (nhdsWithin x (Set.Ioi x)) (nhds (F x)))
+    (ν' : TINT_DEF_00047_SignedMeasure (borelSigmaIcc a b hab))
+    (hν'_fin : TINT_DEF_00047_IsFiniteSigned ν')
+    (hν'_a : ν' (leftAtom a b hab) = .finite 0)
+    (hν'_ioc : ∀ u v : ℝ, a ≤ u → u < v → v ≤ b → ν' (iocSub a b u v) = .finite (F v - F u)) :
+    ∀ E ∈ (borelSigmaIcc a b hab).sets, ν' E = signedStieltjesMeasure hab hf hrc E := by
+  obtain ⟨hνF_fin, hνF_a, hνF_ioc, _⟩ := signedStieltjesMeasure_spec hab hf hrc
+  obtain ⟨ν0, _, h0a, h0ioc, _, _, huniq⟩ := (TINT_THM_00064_bv_lebesgue_stieltjes_bridge hab).2.1 F hf hrc
+  intro E hE
+  exact (huniq ν' hν'_fin hν'_a hν'_ioc E hE).trans (huniq _ hνF_fin hνF_a hνF_ioc E hE).symm
+
+private lemma extPosPart_mul_extInd {X : Type*} (f : X → TINT_DEF_00015_ExtReal) (E : Set X) :
+    (fun x => extPosPart (TINT_CNV_00002_mulMeasure (f x) (extIndicator E x))) =
+      fun x => extPosPart (f x) * TINT_DEF_00024_nnIndicator E x := funext fun x => by
+  by_cases hx : x ∈ E
+  · simp only [extIndicator, TINT_DEF_00024_indicator, TINT_DEF_00024_nnIndicator, if_pos hx,
+      TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial, mul_one]
+    cases f x <;> simp [extPosPart, mul_one]
+  · simp only [extIndicator, TINT_DEF_00024_indicator, TINT_DEF_00024_nnIndicator, if_neg hx,
+      TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial]
+    cases f x with
+    | negInf => simp [extPosPart, zero_def]
+    | finite r => dsimp [extPosPart]; rw [mul_zero, ofReal_zero_rn, mul_zero]
+    | posInf => simp [extPosPart, zero_def]
+
+private lemma extNegPart_mul_extInd {X : Type*} (f : X → TINT_DEF_00015_ExtReal) (E : Set X) :
+    (fun x => extNegPart (TINT_CNV_00002_mulMeasure (f x) (extIndicator E x))) =
+      fun x => extNegPart (f x) * TINT_DEF_00024_nnIndicator E x := funext fun x => by
+  by_cases hx : x ∈ E
+  · simp only [extIndicator, TINT_DEF_00024_indicator, TINT_DEF_00024_nnIndicator, if_pos hx,
+      TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial, mul_one]
+    cases f x <;> simp [extNegPart, mul_one]
+  · simp only [extIndicator, TINT_DEF_00024_indicator, TINT_DEF_00024_nnIndicator, if_neg hx,
+      TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial]
+    cases f x with
+    | negInf => simp [extNegPart, zero_def]
+    | finite r => dsimp [extNegPart]; rw [mul_zero, neg_zero, ofReal_zero_rn, mul_zero]
+    | posInf => simp [extNegPart, zero_def]
+
+private lemma pair_null_1d (a b : ℝ) :
+    ({a, b} : Set ℝ) ∈ TINT_DEF_00022_lebesgueSigma1D.sets ∧
+    TINT_DEF_00022_lebesgueMeasure1D {a, b} = 0 := by
+  have h1 := lebesgue1D_singleton a
+  have h2 := lebesgue1D_singleton b
+  have heq : ({a, b} : Set ℝ) = {a} ∪ {b} := by
+    ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_union]
+  have hm : ({a, b} : Set ℝ) ∈ TINT_DEF_00022_lebesgueSigma1D.sets := by
+    rw [heq]; exact TINT_DEF_00022_lebesgueSigma1D.union_mem h1.1 h2.1
+  have h0 : TINT_DEF_00022_lebesgueMeasure1D {a, b} = 0 := by
+    rw [heq]
+    have hle := measure_union_le_rn TINT_DEF_00022_lebesgueMeasure1D h1.1 h2.1
+    rw [h1.2, h2.2, add_zero] at hle; exact le_antisymm hle (zero_le _)
+  exact ⟨hm, h0⟩
+
+private lemma nnIntegral_zero_1d :
+    TINT_DEF_00026_nnIntegral TINT_DEF_00022_lebesgueMeasure1D (fun _ => 0) = 0 :=
+  (TINT_PRO_00032_consistent_simple TINT_DEF_00022_lebesgueMeasure1D
+    { toFun := fun _ => 0, nonneg := fun _ => le_rfl,
+      measurable := fun r => by
+        change { x : ℝ | TINT_DEF_00015_ExtReal.finite r < .finite 0 } ∈ _
+        by_cases hr : r < 0
+        · convert TINT_DEF_00022_lebesgueSigma1D.univ_mem using 1; ext; simp [hr]
+        · convert TINT_DEF_00022_lebesgueSigma1D.empty_mem using 1; ext; simp [hr],
+      finite_range := (Set.finite_singleton 0).subset fun _ ⟨_, h⟩ => h.symm }).trans (by
+        unfold TINT_DEF_00025_simpleIntegral
+        exact Finset.sum_eq_zero fun c hc => by
+          have hc0 : c = 0 := by
+            have hm : c ∈ Set.range (fun _ : ℝ => (0 : ℝ)) := by
+              simpa [TINT_DEF_00024_SimpleNNFun.canonicalValues] using hc
+            obtain ⟨_, hx⟩ := hm; exact hx.symm
+          rw [hc0, ofReal_zero_rn, zero_mul])
+
+private lemma exists_borel_null_superset {Z : Set ℝ}
+    (hZ0 : TINT_DEF_00022_lebesgueOuter1D Z = 0) :
+    ∃ G ∈ TINT_DEF_00019_borelSigmaR.sets, Z ⊆ G ∧ TINT_DEF_00022_lebesgueMeasure1D G = 0 := by
+  have hcov : ∀ m : ℕ, ∃ B ∈ TINT_DEF_00019_borelSigmaR.sets,
+      Z ⊆ B ∧ TINT_DEF_00022_lebesgueMeasure1D B ≤ ofReal (1 / ((m : ℝ) + 1)) := fun m => by
+    have hpos : (0 : ℝ) < 1 / ((m : ℝ) + 1) := by positivity
+    have hlt : TINT_DEF_00022_lebesgueOuterVal (n := 1) (TINT_DEF_00022_embed1D '' Z) <
+        finite (1 / ((m : ℝ) + 1)) (le_of_lt hpos) := by
+      have h0 : TINT_DEF_00022_lebesgueOuterVal (n := 1) (TINT_DEF_00022_embed1D '' Z) = 0 := hZ0
+      rw [h0]; exact hpos
+    have hex : ∃ U : ℕ → Option (TratadoIntegracion.Chapter3.MultipleRiemann.TINT_DEF_00008_Rect 1),
+        TINT_DEF_00022_embed1D '' Z ⊆ (⋃ k, TINT_DEF_00022_boxSet (U k)) ∧
+        TINT_DEF_00016_extSeries (fun k => TINT_DEF_00022_boxVol (U k)) <
+          finite (1 / ((m : ℝ) + 1)) (le_of_lt hpos) := by
+      obtain ⟨_, ⟨U, hUsub, hUeq⟩, hlt'⟩ := exists_lt_of_nnInf_lt hlt
+      exact ⟨U, hUsub, hUeq ▸ hlt'⟩
+    obtain ⟨U, hUsub, hUsum⟩ := hex
+    let B : Set ℝ := ⋃ k, TINT_DEF_00022_embed1D ⁻¹' TINT_DEF_00022_boxSet (U k)
+    have hB_open : IsOpen B := isOpen_iUnion fun k => by
+      cases hUk : U k with
+      | none => simp [TINT_DEF_00022_boxSet]
+      | some R =>
+        simp only [TINT_DEF_00022_boxSet]
+        have heq : TINT_DEF_00022_embed1D ⁻¹' R.toOpenSet = Set.Ioo (R.lower 0) (R.upper 0) := by
+          ext x; constructor
+          · intro hx; exact hx 0
+          · intro hx i; fin_cases i; exact hx
+        rw [heq]; exact isOpen_Ioo
+    have hZ_sub_B : Z ⊆ B := fun x hx => by
+      obtain ⟨k, hk⟩ := Set.mem_iUnion.mp (hUsub ⟨x, hx, rfl⟩)
+      exact Set.mem_iUnion.mpr ⟨k, hk⟩
+    have hB_le : TINT_DEF_00022_lebesgueMeasure1D B ≤ ofReal (1 / ((m : ℝ) + 1)) := by
+      have h1 : TINT_DEF_00022_lebesgueOuterVal (n := 1) (TINT_DEF_00022_embed1D '' B) ≤
+          TINT_DEF_00016_extSeries (fun k => TINT_DEF_00022_boxVol (U k)) := by
+        refine nnInf_le ⟨U, fun v ⟨x, hx, hxv⟩ => ?_, rfl⟩
+        obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hx
+        exact Set.mem_iUnion.mpr ⟨k, by rw [← hxv]; exact hk⟩
+      refine le_trans h1 (le_of_lt ?_)
+      rwa [ofReal_of_nonneg (le_of_lt hpos)]
+    exact ⟨B, fun _ hM => hM hB_open, hZ_sub_B, hB_le⟩
+  choose B hBm hZB hBle using hcov
+  let G : Set ℝ := ⋂ m : ℕ, B m
+  have hGm : G ∈ TINT_DEF_00019_borelSigmaR.sets := by
+    have heq : G = (⋃ m : ℕ, (B m)ᶜ)ᶜ := by ext x; simp [G]
+    rw [heq]; exact TINT_DEF_00019_borelSigmaR.compl_mem
+      (TINT_DEF_00019_borelSigmaR.iUnion_mem _ fun m => TINT_DEF_00019_borelSigmaR.compl_mem (hBm m))
+  have hZG : Z ⊆ G := fun x hx => Set.mem_iInter.mpr fun m => hZB m hx
+  have hG0 : TINT_DEF_00022_lebesgueMeasure1D G = 0 := by
+    refine le_antisymm ?_ (zero_le _)
+    cases hGv : TINT_DEF_00022_lebesgueMeasure1D G with
+    | posInf =>
+      have hle := le_trans (measure_mono_rn TINT_DEF_00022_lebesgueMeasure1D
+        (borelR_subset_lebesgue1D hGm) (borelR_subset_lebesgue1D (hBm 0)) (Set.iInter_subset B 0)) (hBle 0)
+      rw [hGv, ofReal_of_nonneg (by positivity)] at hle; cases hle
+    | finite r hr =>
+      have hr0 : r = 0 := by
+        by_contra hne
+        have hrpos : 0 < r := lt_of_le_of_ne hr (Ne.symm hne)
+        obtain ⟨m, hm⟩ := exists_nat_gt (1 / r)
+        have hle := le_trans (measure_mono_rn TINT_DEF_00022_lebesgueMeasure1D
+          (borelR_subset_lebesgue1D hGm) (borelR_subset_lebesgue1D (hBm m)) (Set.iInter_subset B m)) (hBle m)
+        rw [hGv, ofReal_of_nonneg (by positivity)] at hle
+        have h1 : r ≤ 1 / ((m : ℝ) + 1) := hle
+        have h2 : 1 / ((m : ℝ) + 1) < r := by
+          rw [div_lt_iff₀ (by positivity : (0 : ℝ) < (m : ℝ) + 1)]
+          have : 1 < (m : ℝ) * r := by rwa [div_lt_iff₀ hrpos] at hm
+          linarith
+        linarith
+      subst hr0; exact le_rfl
+  exact ⟨G, hGm, hZG, hG0⟩
+
+private noncomputable def liftIccNN {a b : ℝ} (g : Set.Icc a b → TINT_DEF_00015_NNExtReal) :
+    ℝ → TINT_DEF_00015_NNExtReal :=
+  fun x => if hx : x ∈ Set.Icc a b then g ⟨x, hx⟩ else 0
+
+private lemma liftIccNN_measurable {a b : ℝ} (hab : a < b)
+    {g : Set.Icc a b → TINT_DEF_00015_NNExtReal}
+    (hg : TINT_DEF_00023_NNMeasurable (borelSigmaIcc a b hab) g) :
+    TINT_DEF_00023_NNMeasurable TINT_DEF_00022_lebesgueSigma1D (liftIccNN g) := fun r => by
+  have hS : { x : ℝ | ∃ hx : x ∈ Set.Icc a b, TINT_DEF_00015_ExtReal.finite r < (g ⟨x, hx⟩).toExtReal } =
+      Subtype.val '' { y : Set.Icc a b | TINT_DEF_00015_ExtReal.finite r < (g y).toExtReal } := by
+    ext x; constructor
+    · rintro ⟨hx, h⟩; exact ⟨⟨x, hx⟩, h, rfl⟩
+    · rintro ⟨⟨y, hy⟩, h, rfl⟩; exact ⟨hy, h⟩
+  have hSm : Subtype.val '' { y : Set.Icc a b | TINT_DEF_00015_ExtReal.finite r < (g y).toExtReal } ∈
+      TINT_DEF_00022_lebesgueSigma1D.sets :=
+    borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab (hg r))
+  rcases lt_or_ge r 0 with hr | hr
+  · have heq : { x : ℝ | TINT_DEF_00015_ExtReal.finite r < (liftIccNN g x).toExtReal } =
+        (Subtype.val '' { y : Set.Icc a b | TINT_DEF_00015_ExtReal.finite r < (g y).toExtReal }) ∪
+        (Set.Icc a b)ᶜ := by
+      rw [← hS]; ext x; by_cases hx : x ∈ Set.Icc a b
+      · simp only [liftIccNN, dif_pos hx, Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff]
+        exact ⟨fun h => Or.inl ⟨hx, h⟩, fun h => h.elim (fun ⟨_, h1⟩ => h1) (fun hc => (hc hx).elim)⟩
+      · simp only [liftIccNN, dif_neg hx, Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff]
+        exact ⟨fun _ => Or.inr hx, fun _ => hr⟩
+    rw [heq]; exact TINT_DEF_00022_lebesgueSigma1D.union_mem hSm
+      (TINT_DEF_00022_lebesgueSigma1D.compl_mem (lebesgue1D_Icc_mem_and_vol (le_of_lt hab)).1)
+  · have heq : { x : ℝ | TINT_DEF_00015_ExtReal.finite r < (liftIccNN g x).toExtReal } =
+        Subtype.val '' { y : Set.Icc a b | TINT_DEF_00015_ExtReal.finite r < (g y).toExtReal } := by
+      rw [← hS]; ext x; by_cases hx : x ∈ Set.Icc a b
+      · simp only [liftIccNN, dif_pos hx, Set.mem_setOf_eq]
+        exact ⟨fun h => ⟨hx, h⟩, fun ⟨_, h⟩ => h⟩
+      · simp only [liftIccNN, dif_neg hx, Set.mem_setOf_eq]
+        exact ⟨fun h => (not_lt_of_ge hr h).elim, fun ⟨h, _⟩ => (hx h).elim⟩
+    rw [heq]; exact hSm
+
+private noncomputable def liftSimpleIcc {a b : ℝ} (hab : a < b)
+    (s : TINT_DEF_00024_SimpleNNFun (borelSigmaIcc a b hab)) :
+    TINT_DEF_00024_SimpleNNFun TINT_DEF_00022_lebesgueSigma1D where
+  toFun x := if hx : x ∈ Set.Icc a b then s ⟨x, hx⟩ else 0
+  nonneg x := by split_ifs with hx; exact s.nonneg ⟨x, hx⟩; exact le_rfl
+  measurable := fun r => by
+    have h := liftIccNN_measurable hab s.toNNFun_measurable r
+    convert h using 1; ext x; by_cases hx : x ∈ Set.Icc a b
+    · simp only [liftIccNN, TINT_DEF_00024_SimpleNNFun.toNNFun, dif_pos hx, Set.mem_setOf_eq]
+      exact Iff.rfl
+    · simp only [liftIccNN, dif_neg hx, Set.mem_setOf_eq]; rfl
+  finite_range := by
+    refine (s.finite_range.union (Set.finite_singleton (0 : ℝ))).subset ?_
+    rintro _ ⟨x, rfl⟩
+    by_cases hx : x ∈ Set.Icc a b
+    · exact Or.inl ⟨⟨x, hx⟩, by simp [hx]⟩
+    · exact Or.inr (by simp [hx])
+
+private lemma simpleIntegral_liftSimpleIcc {a b : ℝ} (hab : a < b)
+    (s : TINT_DEF_00024_SimpleNNFun (borelSigmaIcc a b hab)) :
+    TINT_DEF_00025_simpleIntegral TINT_DEF_00022_lebesgueMeasure1D (liftSimpleIcc hab s) =
+      TINT_DEF_00025_simpleIntegral (lebesgueIcc a b hab) s := by
+  unfold TINT_DEF_00025_simpleIntegral
+  have hfib : ∀ c : ℝ, c ≠ 0 →
+      (liftSimpleIcc hab s).fiber c = Subtype.val '' (s.fiber c) := fun c hc => by
+    ext x; simp only [TINT_DEF_00024_SimpleNNFun.fiber, liftSimpleIcc, Set.mem_setOf_eq, Set.mem_image]
+    constructor
+    · intro h; by_cases hx : x ∈ Set.Icc a b
+      · rw [dif_pos hx] at h; exact ⟨⟨x, hx⟩, h, rfl⟩
+      · rw [dif_neg hx] at h; exact (hc h.symm).elim
+    · rintro ⟨⟨y, hy⟩, h, rfl⟩; rw [dif_pos hy]; exact h
+  have hsub1 : (liftSimpleIcc hab s).canonicalValues ⊆ insert 0 s.canonicalValues := fun c hc => by
+    obtain ⟨x, hx⟩ := (liftSimpleIcc hab s).finite_range.mem_toFinset.mp hc
+    by_cases hxI : x ∈ Set.Icc a b
+    · refine Finset.mem_insert_of_mem (s.finite_range.mem_toFinset.mpr ⟨⟨x, hxI⟩, ?_⟩)
+      exact (dif_pos hxI : (if h : x ∈ Set.Icc a b then s.toFun ⟨x, h⟩ else 0) = s.toFun ⟨x, hxI⟩).symm.trans hx
+    · refine Finset.mem_insert.mpr (Or.inl ?_)
+      exact hx.symm.trans (dif_neg hxI)
+  have hsub2 : s.canonicalValues ⊆ insert 0 (liftSimpleIcc hab s).canonicalValues := fun c hc => by
+    obtain ⟨⟨y, hy⟩, h⟩ := s.finite_range.mem_toFinset.mp hc
+    refine Finset.mem_insert_of_mem ((liftSimpleIcc hab s).finite_range.mem_toFinset.mpr ⟨y, ?_⟩)
+    exact (dif_pos hy : (if h' : y ∈ Set.Icc a b then s.toFun ⟨y, h'⟩ else 0) = s.toFun ⟨y, hy⟩).trans h
+  have h1 : ∑ c ∈ (liftSimpleIcc hab s).canonicalValues,
+        ofReal c * TINT_DEF_00022_lebesgueMeasure1D ((liftSimpleIcc hab s).fiber c) =
+      ∑ c ∈ insert 0 ((liftSimpleIcc hab s).canonicalValues ∪ s.canonicalValues),
+        ofReal c * TINT_DEF_00022_lebesgueMeasure1D ((liftSimpleIcc hab s).fiber c) :=
+    Finset.sum_subset (fun c hc => Finset.mem_insert_of_mem (Finset.mem_union_left _ hc)) fun c hc hnot => by
+      have h0 : c = 0 := by
+        rcases Finset.mem_insert.mp hc with rfl | hcu
+        · rfl
+        · rcases Finset.mem_union.mp hcu with hL | hR
+          · exact (hnot hL).elim
+          · obtain ⟨⟨y, hy⟩, hyc⟩ := s.finite_range.mem_toFinset.mp hR
+            exact (hnot ((liftSimpleIcc hab s).finite_range.mem_toFinset.mpr ⟨y,
+              (dif_pos hy : (if h' : y ∈ Set.Icc a b then s.toFun ⟨y, h'⟩ else 0) = s.toFun ⟨y, hy⟩).trans hyc⟩)).elim
+      rw [h0, ofReal_zero_rn, zero_mul]
+  have h2 : ∑ c ∈ s.canonicalValues, ofReal c * lebesgueIcc a b hab (s.fiber c) =
+      ∑ c ∈ insert 0 ((liftSimpleIcc hab s).canonicalValues ∪ s.canonicalValues),
+        ofReal c * lebesgueIcc a b hab (s.fiber c) :=
+    Finset.sum_subset (fun c hc => Finset.mem_insert_of_mem (Finset.mem_union_right _ hc)) fun c hc hnot => by
+      have h0 : c = 0 := by
+        rcases Finset.mem_insert.mp hc with rfl | hcu
+        · rfl
+        · rcases Finset.mem_union.mp hcu with hL | hR
+          · rcases Finset.mem_insert.mp (hsub1 hL) with rfl | hR'
+            · rfl
+            · exact (hnot hR').elim
+          · exact (hnot hR).elim
+      rw [h0, ofReal_zero_rn, zero_mul]
+  rw [h1, h2]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  by_cases hc : c = 0
+  · rw [hc, ofReal_zero_rn, zero_mul, zero_mul]
+  · rw [hfib c hc]; rfl
+
+private lemma nnIntegralOn_liftIccNN {a b : ℝ} (hab : a < b)
+    {g : Set.Icc a b → TINT_DEF_00015_NNExtReal}
+    (hg : TINT_DEF_00023_NNMeasurable (borelSigmaIcc a b hab) g)
+    {E : Set (Set.Icc a b)} (hE : E ∈ (borelSigmaIcc a b hab).sets) :
+    TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' E) (liftIccNN g) =
+      TINT_DEF_00026_nnIntegralOn (lebesgueIcc a b hab) E g := by
+  let gE : Set.Icc a b → TINT_DEF_00015_NNExtReal := fun y => g y * TINT_DEF_00024_nnIndicator E y
+  have hgE_m : TINT_DEF_00023_NNMeasurable (borelSigmaIcc a b hab) gE :=
+    nnMeasurable_mul hg (nnMeasurable_nnIndicator hE)
+  have heq_fun : (fun x : ℝ => liftIccNN g x * TINT_DEF_00024_nnIndicator (Subtype.val '' E) x) =
+      liftIccNN gE := funext fun x => by
+    by_cases hx : x ∈ Set.Icc a b
+    · by_cases hxe : (⟨x, hx⟩ : Set.Icc a b) ∈ E
+      · have hxm : x ∈ Subtype.val '' E := ⟨⟨x, hx⟩, hxe, rfl⟩
+        simp [liftIccNN, gE, TINT_DEF_00024_nnIndicator, hx, hxe, hxm]
+      · have hxm : x ∉ Subtype.val '' E := fun ⟨⟨_, _⟩, h, e⟩ => hxe (by cases e; exact h)
+        simp only [liftIccNN, TINT_DEF_00024_nnIndicator, dif_pos hx, if_neg hxm, mul_zero]
+        dsimp [gE]; simp only [TINT_DEF_00024_nnIndicator, if_neg hxe, mul_zero]
+    · have hxm : x ∉ Subtype.val '' E := fun ⟨⟨_, hy⟩, _, e⟩ => hx (e ▸ hy)
+      simp [liftIccNN, TINT_DEF_00024_nnIndicator, hx, hxm]
+  unfold TINT_DEF_00026_nnIntegralOn
+  rw [heq_fun]
+  let s := TINT_THM_00028_dyadicApprox gE hgE_m
+  have hs := TINT_THM_00028_simple_approximation gE hgE_m
+  have hsup1 : nnSeqSup (fun k => (s k).toNNFun) = gE := funext fun y => hs.2.2.2.1 y
+  have hsup2 : nnSeqSup (fun k => (liftSimpleIcc hab (s k)).toNNFun) = liftIccNN gE := funext fun x => by
+    by_cases hx : x ∈ Set.Icc a b
+    · have hrange : (fun k => (liftSimpleIcc hab (s k)).toNNFun x) = fun k => (s k).toNNFun ⟨x, hx⟩ :=
+        funext fun k => ext_finite (dif_pos hx)
+      unfold nnSeqSup; rw [hrange]; dsimp [liftIccNN]; rw [dif_pos hx]; exact hs.2.2.2.1 ⟨x, hx⟩
+    · have hrange : (fun k => (liftSimpleIcc hab (s k)).toNNFun x) = fun _ => 0 :=
+        funext fun k => ext_finite (dif_neg hx)
+      unfold nnSeqSup; rw [hrange]; dsimp [liftIccNN]; rw [dif_neg hx]
+      exact le_antisymm (nnSup_le fun _ ⟨_, h⟩ => h ▸ le_rfl) (zero_le _)
+  have hm1 := (TINT_THM_00029_monotone_convergence (lebesgueIcc a b hab)
+    (fun k => (s k).toNNFun) (fun k => (s k).toNNFun_measurable) (fun k y => by
+      change TINT_DEF_00015_NNExtReal.finite (s k y) ((s k).nonneg y) ≤
+        TINT_DEF_00015_NNExtReal.finite (s (k + 1) y) ((s (k + 1)).nonneg y)
+      exact hs.2.1 k y)).2
+  have hm2 := (TINT_THM_00029_monotone_convergence TINT_DEF_00022_lebesgueMeasure1D
+    (fun k => (liftSimpleIcc hab (s k)).toNNFun) (fun k => (liftSimpleIcc hab (s k)).toNNFun_measurable)
+    (fun k x => by
+      change TINT_DEF_00015_NNExtReal.finite (liftSimpleIcc hab (s k) x) ((liftSimpleIcc hab (s k)).nonneg x) ≤
+        TINT_DEF_00015_NNExtReal.finite (liftSimpleIcc hab (s (k + 1)) x) ((liftSimpleIcc hab (s (k + 1))).nonneg x)
+      show liftSimpleIcc hab (s k) x ≤ liftSimpleIcc hab (s (k + 1)) x
+      dsimp [liftSimpleIcc]; split_ifs with hx; exact hs.2.1 k ⟨x, hx⟩; exact le_rfl)).2
+  have hlhs : TINT_DEF_00026_nnIntegral TINT_DEF_00022_lebesgueMeasure1D (liftIccNN gE) =
+      TINT_PRO_00023_nnSup (Set.range fun k => TINT_DEF_00026_nnIntegral TINT_DEF_00022_lebesgueMeasure1D (liftSimpleIcc hab (s k)).toNNFun) := by
+    rw [← hsup2]; exact hm2
+  have hrhs : TINT_DEF_00026_nnIntegral (lebesgueIcc a b hab) gE =
+      TINT_PRO_00023_nnSup (Set.range fun k => TINT_DEF_00026_nnIntegral (lebesgueIcc a b hab) (s k).toNNFun) := by
+    rw [← hsup1]; exact hm1
+  rw [hlhs, hrhs]
+  congr 1; ext v; simp only [Set.mem_range]; constructor
+  · rintro ⟨k, rfl⟩; refine ⟨k, ?_⟩
+    rw [TINT_PRO_00032_consistent_simple, TINT_PRO_00032_consistent_simple, simpleIntegral_liftSimpleIcc]
+  · rintro ⟨k, rfl⟩; refine ⟨k, ?_⟩
+    rw [TINT_PRO_00032_consistent_simple, TINT_PRO_00032_consistent_simple, simpleIntegral_liftSimpleIcc]
+
+private lemma rn_decomp_unique_fin {X : Type*} {M : TINT_DEF_00017_SigmaAlgebra X}
+    (μ : TINT_DEF_00020_Measure M)
+    (ν νa1 νs1 νa2 νs2 : TINT_DEF_00047_SignedMeasure M)
+    (h1a : TINT_DEF_00047_IsFiniteSigned νa1) (h1s : TINT_DEF_00047_IsFiniteSigned νs1)
+    (h2a : TINT_DEF_00047_IsFiniteSigned νa2) (h2s : TINT_DEF_00047_IsFiniteSigned νs2)
+    (ha1 : TINT_DEF_00049_AbsContSigned νa1 μ) (hs1 : TINT_DEF_00048_MutuallySingularSignedPos νs1 μ)
+    (ha2 : TINT_DEF_00049_AbsContSigned νa2 μ) (hs2 : TINT_DEF_00048_MutuallySingularSignedPos νs2 μ)
+    (heq1 : ∀ E ∈ M.sets, ∃ r1 r2 : ℝ, νa1 E = .finite r1 ∧ νs1 E = .finite r2 ∧ ν E = .finite (r1 + r2))
+    (heq2 : ∀ E ∈ M.sets, ∃ r1 r2 : ℝ, νa2 E = .finite r1 ∧ νs2 E = .finite r2 ∧ ν E = .finite (r1 + r2)) :
+    ∀ E ∈ M.sets, νa1 E = νa2 E ∧ νs1 E = νs2 E := by
+  obtain ⟨A1, B1, hA1, hB1, _, hU1, htv1, hμ1⟩ := hs1
+  obtain ⟨A2, B2, hA2, hB2, _, hU2, htv2, hμ2⟩ := hs2
+  let S := A1 ∪ A2
+  let T := B1 ∩ B2
+  have hS : S ∈ M.sets := M.union_mem hA1 hA2
+  have hT : T ∈ M.sets := M.inter_mem hB1 hB2
+  have hST_d : Disjoint S T := Set.disjoint_left.mpr fun x hxS ⟨hxB1, hxB2⟩ => by
+    rcases hxS with hxA1 | hxA2
+    · exact Set.disjoint_left.mp ‹Disjoint A1 B1› hxA1 hxB1
+    · exact Set.disjoint_left.mp ‹Disjoint A2 B2› hxA2 hxB2
+  have hST_u : S ∪ T = Set.univ := by
+    ext x; simp only [S, T, Set.mem_union, Set.mem_inter_iff, Set.mem_univ, iff_true]
+    rcases (Set.eq_univ_iff_forall.mp hU1 x) with h1 | h1
+    · exact Or.inl (Or.inl h1)
+    · rcases (Set.eq_univ_iff_forall.mp hU2 x) with h2 | h2
+      · exact Or.inl (Or.inr h2)
+      · exact Or.inr ⟨h1, h2⟩
+  have hμS : μ S = 0 := by
+    have hle := measure_union_le_rn μ hA1 hA2
+    rw [hμ1, hμ2, add_zero] at hle; exact le_antisymm hle (zero_le _)
+  have htv1T : TINT_DEF_00048_totalVarMeasure νs1 T = 0 :=
+    le_antisymm (le_trans (measure_mono_rn _ hT hB1 Set.inter_subset_left) (le_of_eq htv1)) (zero_le _)
+  have htv2T : TINT_DEF_00048_totalVarMeasure νs2 T = 0 :=
+    le_antisymm (le_trans (measure_mono_rn _ hT hB2 Set.inter_subset_right) (le_of_eq htv2)) (zero_le _)
+  have hzero_of_tv0 : ∀ (σ : TINT_DEF_00047_SignedMeasure M) (C : Set X), C ∈ M.sets →
+      TINT_DEF_00048_totalVarMeasure σ C = 0 → σ C = .finite 0 := fun σ C hC h0 => by
+    have hj := TINT_THM_00060_jordan_decomposition σ
+    have hp0 : TINT_DEF_00048_posVarMeasure σ C = 0 :=
+      le_antisymm (le_trans (nn_le_add_right_rn _ _) (le_of_eq h0)) (zero_le _)
+    have hn0 : TINT_DEF_00048_negVarMeasure σ C = 0 :=
+      le_antisymm (le_trans (nn_le_add_left_rn _ _) (le_of_eq h0)) (zero_le _)
+    rcases hj.2.2.1 C hC with ⟨hpi, _⟩ | ⟨rp, rn, _, _, hrpe, hrne, hv⟩
+    · rw [hp0] at hpi; cases hpi
+    · rw [hp0] at hrpe; rw [hn0] at hrne
+      have hrp0 : rp = 0 := (congrArg TINT_DEF_00015_NNExtReal.toReal hrpe).symm
+      have hrn0 : rn = 0 := (congrArg TINT_DEF_00015_NNExtReal.toReal hrne).symm
+      rw [hv, hrp0, hrn0, sub_self]
+  intro E hE
+  have hES : E ∩ S ∈ M.sets := M.inter_mem hE hS
+  have hET : E ∩ T ∈ M.sets := M.inter_mem hE hT
+  have hμES : μ (E ∩ S) = 0 :=
+    le_antisymm (le_trans (measure_mono_rn μ hES hS Set.inter_subset_right) (le_of_eq hμS)) (zero_le _)
+  have ha1_ES : νa1 (E ∩ S) = .finite 0 := ha1 (E ∩ S) hES hμES
+  have ha2_ES : νa2 (E ∩ S) = .finite 0 := ha2 (E ∩ S) hES hμES
+  have hs1_ET : νs1 (E ∩ T) = .finite 0 := hzero_of_tv0 νs1 (E ∩ T) hET
+    (le_antisymm (le_trans (measure_mono_rn _ hET hT Set.inter_subset_right) (le_of_eq htv1T)) (zero_le _))
+  have hs2_ET : νs2 (E ∩ T) = .finite 0 := hzero_of_tv0 νs2 (E ∩ T) hET
+    (le_antisymm (le_trans (measure_mono_rn _ hET hT Set.inter_subset_right) (le_of_eq htv2T)) (zero_le _))
+  have hs_ES : νs1 (E ∩ S) = νs2 (E ∩ S) := by
+    obtain ⟨r1, r2, h1, h2, h3⟩ := heq1 (E ∩ S) hES
+    obtain ⟨q1, q2, g1, g2, g3⟩ := heq2 (E ∩ S) hES
+    have hr1 : r1 = 0 := congrArg Chapter6.DominatedConvergence.extToReal (h1.symm.trans ha1_ES)
+    have hq1 : q1 = 0 := congrArg Chapter6.DominatedConvergence.extToReal (g1.symm.trans ha2_ES)
+    have heq_v : r1 + r2 = q1 + q2 := congrArg Chapter6.DominatedConvergence.extToReal (h3.symm.trans g3)
+    rw [h2, g2]; exact congrArg TINT_DEF_00015_ExtReal.finite (by linarith)
+  have ha_ET : νa1 (E ∩ T) = νa2 (E ∩ T) := by
+    obtain ⟨r1, r2, h1, h2, h3⟩ := heq1 (E ∩ T) hET
+    obtain ⟨q1, q2, g1, g2, g3⟩ := heq2 (E ∩ T) hET
+    have hr2 : r2 = 0 := congrArg Chapter6.DominatedConvergence.extToReal (h2.symm.trans hs1_ET)
+    have hq2 : q2 = 0 := congrArg Chapter6.DominatedConvergence.extToReal (g2.symm.trans hs2_ET)
+    have heq_v : r1 + r2 = q1 + q2 := congrArg Chapter6.DominatedConvergence.extToReal (h3.symm.trans g3)
+    rw [h1, g1]; exact congrArg TINT_DEF_00015_ExtReal.finite (by linarith)
+  have hadd_split : ∀ (σ : TINT_DEF_00047_SignedMeasure M), TINT_DEF_00047_IsFiniteSigned σ →
+      ∃ u v : ℝ, σ (E ∩ S) = .finite u ∧ σ (E ∩ T) = .finite v ∧ σ E = .finite (u + v) := fun σ hfin => by
+    obtain ⟨r, hr⟩ := hfin E hE
+    obtain ⟨u, hu, hdiff⟩ := (TINT_PRO_00053_fin_additivity_and_finite_heredity σ).2.1 hES hE Set.inter_subset_left r hr
+    have heq_d : E \ (E ∩ S) = E ∩ T := by
+      ext x; simp only [Set.mem_sdiff, Set.mem_inter_iff]; constructor
+      · rintro ⟨hxE, hn⟩
+        rcases Set.eq_univ_iff_forall.mp hST_u x with h1 | h2
+        · exact (hn ⟨hxE, h1⟩).elim
+        · exact ⟨hxE, h2⟩
+      · rintro ⟨hxE, hxT⟩; exact ⟨hxE, fun ⟨_, hxS⟩ => Set.disjoint_left.mp hST_d hxS hxT⟩
+    rw [heq_d] at hdiff
+    exact ⟨u, r - u, hu, hdiff, by rw [show u + (r - u) = r by ring]; exact hr⟩
+  constructor
+  · obtain ⟨u1, v1, hu1, hv1, he1⟩ := hadd_split νa1 h1a
+    obtain ⟨u2, v2, hu2, hv2, he2⟩ := hadd_split νa2 h2a
+    have h1 : u1 = u2 := congrArg Chapter6.DominatedConvergence.extToReal (hu1.symm.trans (ha1_ES.trans (ha2_ES.symm.trans hu2)))
+    have h2 : v1 = v2 := congrArg Chapter6.DominatedConvergence.extToReal (hv1.symm.trans (ha_ET.trans hv2))
+    rw [he1, he2, h1, h2]
+  · obtain ⟨u1, v1, hu1, hv1, he1⟩ := hadd_split νs1 h1s
+    obtain ⟨u2, v2, hu2, hv2, he2⟩ := hadd_split νs2 h2s
+    have h1 : u1 = u2 := congrArg Chapter6.DominatedConvergence.extToReal (hu1.symm.trans (hs_ES.trans hu2))
+    have h2 : v1 = v2 := congrArg Chapter6.DominatedConvergence.extToReal (hv1.symm.trans (hs1_ET.trans (hs2_ET.symm.trans hv2)))
+    rw [he1, he2, h1, h2]
+
+private lemma stieltjes_singular_of_monotone {a b : ℝ} (hab : a < b) {H : ℝ → ℝ}
+    (hH : IsStieltjesGenerator a b H) (hH_sing : TINT_DEF_00046_IsSingularBV a b H) :
+    TINT_DEF_00048_MutuallySingular (stieltjesMeasure hab hH) (lebesgueIcc a b hab) := by
+  let μH := stieltjesMeasure hab hH
+  obtain ⟨νa, νs, h, _, _, hadd, _, hsing, hrn, hhint⟩ :=
+    TINT_THM_00061_lebesgue_radon_nikodym_vonNeumann (lebesgueIcc a b hab) μH
+      (lebesgueIcc_isFinite a b hab) (stieltjesMeasure_isFinite hab hH)
+  let hR : ℝ → TINT_DEF_00015_ExtReal := fun x => (liftIccNN h x).toExtReal
+  have hhR_nn : TINT_DEF_00023_NNMeasurable TINT_DEF_00022_lebesgueSigma1D (liftIccNN h) :=
+    liftIccNN_measurable hab hrn.1
+  have hhR_m : TINT_DEF_00023_ExtMeasurable TINT_DEF_00022_lebesgueSigma1D hR := hhR_nn
+  have hhR_pos : (fun x => extPosPart (hR x)) = liftIccNN h := funext fun x => by
+    dsimp [hR]; cases liftIccNN h x with
+    | finite r hr => dsimp [extPosPart, TINT_DEF_00015_NNExtReal.toExtReal]; exact ofReal_of_nonneg hr
+    | posInf => rfl
+  have hhR_neg : (fun x => extNegPart (hR x)) = fun _ => 0 := funext fun x => by
+    dsimp [hR]; cases liftIccNN h x with
+    | finite r hr =>
+      dsimp [extNegPart, TINT_DEF_00015_NNExtReal.toExtReal, ofReal]
+      exact ext_finite (max_eq_right (neg_nonpos.mpr hr))
+    | posInf => rfl
+  have hIcc_eq_univ : Subtype.val '' (Set.univ : Set (Set.Icc a b)) = Set.Icc a b := by ext t; simp
+  have hhR_L1 : TINT_DEF_00028_L1Integrable TINT_DEF_00022_lebesgueMeasure1D hR := by
+    refine ⟨hhR_m, ?_, ?_⟩
+    · rw [hhR_pos]
+      have h1 := nnIntegralOn_liftIccNN hab hrn.1 (borelSigmaIcc a b hab).univ_mem
+      rw [hIcc_eq_univ] at h1
+      have h2 : TINT_DEF_00026_nnIntegral TINT_DEF_00022_lebesgueMeasure1D (liftIccNN h) =
+          TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a b) (liftIccNN h) := by
+        unfold TINT_DEF_00026_nnIntegralOn; congr 1; funext x
+        by_cases hx : x ∈ Set.Icc a b <;> simp [liftIccNN, TINT_DEF_00024_nnIndicator, hx]
+      have h3 : TINT_DEF_00026_nnIntegralOn (lebesgueIcc a b hab) Set.univ h =
+          TINT_DEF_00026_nnIntegral (lebesgueIcc a b hab) h := by
+        unfold TINT_DEF_00026_nnIntegralOn; congr 1; funext y; simp [TINT_DEF_00024_nnIndicator]
+      rw [h2, h1, h3]; exact hhint
+    · rw [hhR_neg, nnIntegral_zero_1d]; exact finite_lt_posInf 0 le_rfl
+  have hhR_L1I : TINT_DEF_00028_L1Integrable TINT_DEF_00022_lebesgueMeasure1D
+      (fun x => TINT_CNV_00002_mulMeasure (hR x) (extIndicator (Set.Icc a b) x)) := by
+    have heq : (fun x => TINT_CNV_00002_mulMeasure (hR x) (extIndicator (Set.Icc a b) x)) = hR :=
+      funext fun x => by
+        by_cases hx : x ∈ Set.Icc a b
+        · simp only [extIndicator, TINT_DEF_00024_indicator, if_pos hx, TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial]
+          cases hR x <;> simp [mul_one]
+        · simp only [extIndicator, TINT_DEF_00024_indicator, if_neg hx, TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial]
+          dsimp [hR, liftIccNN]; rw [dif_neg hx]
+          cases hR x <;> simp [TINT_DEF_00015_NNExtReal.toExtReal]
+    rwa [heq]
+  let A : ℝ → ℝ := fun x => TINT_DEF_00028_l1IntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a x) hR
+  have hA_eq_nn : ∀ {w : ℝ},
+      A w = (TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a w) (liftIccNN h)).toReal :=
+    fun {w} => by
+      unfold A TINT_DEF_00028_l1IntegralOn TINT_DEF_00028_l1Integral
+      rw [extPosPart_mul_extInd hR (Set.Icc a w), extNegPart_mul_extInd hR (Set.Icc a w)]
+      simp_rw [congrFun hhR_pos, congrFun hhR_neg]
+      simp only [zero_mul]
+      rw [nnIntegral_zero_1d]
+      rw [show (0 : TINT_DEF_00015_NNExtReal).toReal = 0 from rfl, sub_zero]; rfl
+  have hA_a : A a = 0 := by
+    rw [hA_eq_nn, Set.Icc_self,
+        (TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D (liftIccNN h) (liftIccNN h)).2.2.2 {a}
+          (lebesgue1D_singleton a).1 (lebesgue1D_singleton a).2]; rfl
+  have hA_d : TINT_DEF_00027_AlmostEverywhere TINT_DEF_00022_lebesgueMeasure1D
+      (fun x => x ∈ Set.Icc a b → HasDerivAt A (extToReal (hR x)) x) :=
+    (TINT_THM_00056_lebesgue_ftc hab A).1.2.1 hR hhR_L1I (fun x _ => by rw [hA_a, zero_add])
+  have hA_le_H : ∀ u v : ℝ, a ≤ u → u < v → v ≤ b → A v - A u ≤ H v - H u := fun u v hu huv hv => by
+    have hdiff_eq : ∀ {w : ℝ}, a ≤ w → w ≤ b →
+        ofReal (A w) = νa { y : Set.Icc a b | y.1 ≤ w } := fun {w} haw hwb => by
+      have himg : Subtype.val '' { y : Set.Icc a b | y.1 ≤ w } = Set.Icc a w := by
+        ext t; simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_Icc]
+        exact ⟨fun ⟨⟨_, ha', _⟩, h1, e⟩ => e ▸ ⟨ha', h1⟩, fun ⟨h1, h2⟩ => ⟨⟨t, ⟨h1, le_trans h2 hwb⟩⟩, h2, rfl⟩⟩
+      have hIm : { y : Set.Icc a b | y.1 ≤ w } ∈ (borelSigmaIcc a b hab).sets := by
+        change Subtype.val ⁻¹' Set.Iic w ∈ (borelSigmaIcc a b hab).sets
+        exact borelR_preimage_mem_borelIcc hab (by
+          have ho : IsOpen (Set.Iic w)ᶜ := isClosed_Iic.isOpen_compl
+          simpa [compl_compl] using TINT_DEF_00019_borelSigmaR.compl_mem (fun _ hM => hM ho))
+      have hnn := nnIntegralOn_liftIccNN hab hrn.1 hIm
+      rw [himg, ← hrn.2 _ hIm] at hnn
+      have hfin_a : νa { y : Set.Icc a b | y.1 ≤ w } < posInf :=
+        lt_of_le_of_lt (le_trans (nn_le_add_right_rn _ _) (le_of_eq (hadd _ hIm)))
+          (lt_of_le_of_lt (measure_le_univ_rn μH hIm) (stieltjesMeasure_isFinite hab hH))
+      obtain ⟨r, hr, hreq⟩ := (lt_posInf_iff_exists_finite _).mp hfin_a
+      rw [hA_eq_nn, hnn, hreq]; exact ofReal_of_nonneg hr
+    have hsp : { t : Set.Icc a b | t.1 ≤ v } = { t : Set.Icc a b | t.1 ≤ u } ∪ iocSub a b u v := by
+      ext ⟨t, _⟩; simp only [Set.mem_setOf_eq, Set.mem_union, iocSub]; constructor
+      · intro htv; rcases le_or_gt t u with h1' | h1'; exact Or.inl h1'; exact Or.inr ⟨h1', htv⟩
+      · rintro (h1' | ⟨_, h1'⟩); exact le_trans h1' (le_of_lt huv); exact h1'
+    have hd : Disjoint { t : Set.Icc a b | t.1 ≤ u } (iocSub a b u v) :=
+      Set.disjoint_left.mpr fun _ h1' h2' => not_lt_of_ge h1' h2'.1
+    have hIu_m : { t : Set.Icc a b | t.1 ≤ u } ∈ (borelSigmaIcc a b hab).sets := by
+      change Subtype.val ⁻¹' Set.Iic u ∈ (borelSigmaIcc a b hab).sets
+      exact borelR_preimage_mem_borelIcc hab (by
+        have ho : IsOpen (Set.Iic u)ᶜ := isClosed_Iic.isOpen_compl
+        simpa [compl_compl] using TINT_DEF_00019_borelSigmaR.compl_mem (fun _ hM => hM ho))
+    have hioc_m : iocSub a b u v ∈ (borelSigmaIcc a b hab).sets :=
+      fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)
+    have hun := TINT_PRO_00026_union_disjoint (μ := νa) hIu_m hioc_m hd
+    rw [← hsp] at hun
+    have hle_ioc : νa (iocSub a b u v) ≤ ofReal (H v - H u) := by
+      rw [← stieltjesMeasure_ioc hab hH hu huv hv, ← hadd _ hioc_m]
+      exact nn_le_add_right_rn _ _
+    have hAu := hdiff_eq hu (le_trans (le_of_lt huv) hv)
+    have hAv := hdiff_eq (le_trans hu (le_of_lt huv)) hv
+    have hA_nn : ∀ {w : ℝ}, 0 ≤ A w := fun {w} => by
+      rw [hA_eq_nn]
+      cases TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a w) (liftIccNN h) with
+      | finite _ hr => exact hr
+      | posInf => exact le_rfl
+    have hfin_i : νa (iocSub a b u v) < posInf :=
+      lt_of_le_of_lt hle_ioc (by rw [ofReal_of_nonneg (sub_nonneg.mpr (hH.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)))]; exact finite_lt_posInf _ _)
+    obtain ⟨ri, _, hri⟩ := (lt_posInf_iff_exists_finite _).mp hfin_i
+    rw [← hAv, ← hAu, hri, ofReal_of_nonneg hA_nn, ofReal_of_nonneg hA_nn] at hun
+    rw [hri, ofReal_of_nonneg (sub_nonneg.mpr (hH.1 ⟨hu, le_trans (le_of_lt huv) hv⟩ ⟨le_trans hu (le_of_lt huv), hv⟩ (le_of_lt huv)))] at hle_ioc
+    have hre : A v = A u + ri := congrArg TINT_DEF_00015_NNExtReal.toReal hun
+    have hle_r : ri ≤ H v - H u := hle_ioc
+    linarith
+  have hA_mono : ∀ u v : ℝ, a ≤ u → u < v → v ≤ b → 0 ≤ A v - A u := fun u v _ huv hv => by
+    rw [hA_eq_nn (w := v), hA_eq_nn (w := u)]
+    have hfin_v : TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a v) (liftIccNN h) < posInf :=
+      lt_of_le_of_lt ((TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D (liftIccNN h) (liftIccNN h)).2.1 _ _
+        (Set.Icc_subset_Icc_right hv)) (by
+          have h1 := nnIntegralOn_liftIccNN hab hrn.1 (borelSigmaIcc a b hab).univ_mem
+          rw [hIcc_eq_univ] at h1; rw [h1]
+          have h3 : TINT_DEF_00026_nnIntegralOn (lebesgueIcc a b hab) Set.univ h =
+              TINT_DEF_00026_nnIntegral (lebesgueIcc a b hab) h := by
+            unfold TINT_DEF_00026_nnIntegralOn; congr 1; funext y; simp [TINT_DEF_00024_nnIndicator]
+          rw [h3]; exact hhint)
+    exact sub_nonneg.mpr (toReal_le_toReal hfin_v
+      ((TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D (liftIccNN h) (liftIccNN h)).2.1 _ _
+        (Set.Icc_subset_Icc_right (le_of_lt huv))))
+  -- `h = 0` `λ₁`-c.t.p. en `[a, b]`
+  obtain ⟨ZA, hZAm, hZA0, hZAc⟩ := hA_d
+  obtain ⟨ZH, hZHm, hZH0, hZHc⟩ := hH_sing
+  have hh_fin_ae := (TINT_PRO_00032_zero_and_finite_ae (lebesgueIcc a b hab) hrn.1).2 hhint
+  obtain ⟨ZF, hZFm, hZF0, hZFc⟩ := hh_fin_ae
+  have hZ1 := exists_borel_null_superset hZA0
+  have hZ2 := exists_borel_null_superset hZH0
+  have hZ3 := exists_borel_null_superset (pair_null_1d a b).2
+  obtain ⟨G1, hG1m, hZ1G, hG10⟩ := hZ1
+  obtain ⟨G2, hG2m, hZ2G, hG20⟩ := hZ2
+  obtain ⟨G3, hG3m, hZ3G, hG30⟩ := hZ3
+  let N : Set (Set.Icc a b) := ZF ∪ (Subtype.val ⁻¹' (G1 ∪ G2 ∪ G3))
+  have hNm : N ∈ (borelSigmaIcc a b hab).sets :=
+    (borelSigmaIcc a b hab).union_mem hZFm
+      (borelR_preimage_mem_borelIcc hab
+        (TINT_DEF_00019_borelSigmaR.union_mem (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m) hG3m))
+  have hN0 : lebesgueIcc a b hab N = 0 := by
+    have hU0 : TINT_DEF_00022_lebesgueMeasure1D (G1 ∪ G2 ∪ G3) = 0 := by
+      have h1 := measure_union_le_rn TINT_DEF_00022_lebesgueMeasure1D
+        (borelR_subset_lebesgue1D (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m))
+        (borelR_subset_lebesgue1D hG3m)
+      have h2 := measure_union_le_rn TINT_DEF_00022_lebesgueMeasure1D
+        (borelR_subset_lebesgue1D hG1m) (borelR_subset_lebesgue1D hG2m)
+      rw [hG10, hG20, add_zero] at h2; rw [le_antisymm h2 (zero_le _), hG30, add_zero] at h1
+      exact le_antisymm h1 (zero_le _)
+    have hpre0 : lebesgueIcc a b hab (Subtype.val ⁻¹' (G1 ∪ G2 ∪ G3)) = 0 := by
+      change TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' (Subtype.val ⁻¹' (G1 ∪ G2 ∪ G3))) = 0
+      exact le_antisymm (le_trans (measure_mono_rn TINT_DEF_00022_lebesgueMeasure1D
+        (borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab (borelR_preimage_mem_borelIcc hab
+          (TINT_DEF_00019_borelSigmaR.union_mem (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m) hG3m))))
+        (borelR_subset_lebesgue1D (TINT_DEF_00019_borelSigmaR.union_mem (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m) hG3m))
+        (Set.image_preimage_subset _ _)) (le_of_eq hU0)) (zero_le _)
+    have hle := measure_union_le_rn (lebesgueIcc a b hab) hZFm
+      (borelR_preimage_mem_borelIcc hab (TINT_DEF_00019_borelSigmaR.union_mem (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m) hG3m))
+    rw [hZF0, hpre0, add_zero] at hle; exact le_antisymm hle (zero_le _)
+  have hh_zero_ae : TINT_DEF_00027_AlmostEverywhere (lebesgueIcc a b hab) (fun y => h y = 0) :=
+    ⟨N, hNm, hN0, fun ⟨x, hxI⟩ hxN => by
+      have hxZF : (⟨x, hxI⟩ : Set.Icc a b) ∉ ZF := fun hm => hxN (Or.inl hm)
+      have hxG1 : x ∉ G1 := fun hm => hxN (Or.inr (Or.inl (Or.inl hm)))
+      have hxG2 : x ∉ G2 := fun hm => hxN (Or.inr (Or.inl (Or.inr hm)))
+      have hxG3 : x ∉ G3 := fun hm => hxN (Or.inr (Or.inr hm))
+      have hxO : x ∈ Set.Ioo a b :=
+        ⟨lt_of_le_of_ne hxI.1 (fun e => hxG3 (hZ3G (Or.inl e.symm))),
+         lt_of_le_of_ne hxI.2 (fun e => hxG3 (hZ3G (Or.inr e)))⟩
+      have hdA := (hZAc x (fun hm => hxG1 (hZ1G hm)) hxI).tendsto_slope_zero_right
+      have hdH := (hZHc x (fun hm => hxG2 (hZ2G hm)) hxI).tendsto_slope_zero_right
+      have hge0 : ∀ᶠ t : ℝ in nhdsWithin 0 (Set.Ioi 0), 0 ≤ t⁻¹ • (A (x + t) - A x) :=
+        Filter.eventually_of_mem (Ioo_mem_nhdsGT (sub_pos.mpr hxO.2)) fun t ht => by
+          rw [smul_eq_mul]; exact mul_nonneg (inv_nonneg.mpr (le_of_lt ht.1))
+            (hA_mono x (x + t) hxI.1 (by linarith [ht.1]) (by linarith [ht.2]))
+      have hleH : ∀ᶠ t : ℝ in nhdsWithin 0 (Set.Ioi 0),
+          t⁻¹ • (A (x + t) - A x) ≤ t⁻¹ • (H (x + t) - H x) :=
+        Filter.eventually_of_mem (Ioo_mem_nhdsGT (sub_pos.mpr hxO.2)) fun t ht => by
+          rw [smul_eq_mul, smul_eq_mul]
+          exact mul_le_mul_of_nonneg_left
+            (hA_le_H x (x + t) hxI.1 (by linarith [ht.1]) (by linarith [ht.2]))
+            (inv_nonneg.mpr (le_of_lt ht.1))
+      have h0le := ge_of_tendsto hdA hge0
+      have hle0 := le_of_tendsto_of_tendsto hdA hdH hleH
+      have hval0 : extToReal (hR x) = 0 := le_antisymm hle0 h0le
+      obtain ⟨r, hr, hreq⟩ := (lt_posInf_iff_exists_finite _).mp (hZFc ⟨x, hxI⟩ hxZF)
+      have hr0 : r = 0 := by
+        dsimp [hR, liftIccNN] at hval0; rw [dif_pos hxI, hreq] at hval0; exact hval0
+      change h ⟨x, hxI⟩ = 0; rw [hreq]; exact ext_finite hr0⟩
+  have hνa_zero : ∀ E ∈ (borelSigmaIcc a b hab).sets, νa E = 0 := fun E hE => by
+    rw [hrn.2 E hE]
+    have h0_all : TINT_DEF_00026_nnIntegral (lebesgueIcc a b hab) h = 0 :=
+      (TINT_PRO_00032_zero_and_finite_ae (lebesgueIcc a b hab) hrn.1).1.mpr hh_zero_ae
+    exact le_antisymm (le_trans ((TINT_PRO_00032_mono_homog_null (lebesgueIcc a b hab) _ h).1
+      (fun y => by by_cases hy : y ∈ E <;> simp [TINT_DEF_00024_nnIndicator, hy])) (le_of_eq h0_all)) (zero_le _)
+  obtain ⟨A', B', hA', hB', hd', hU', hνsB, hlamA⟩ := hsing
+  exact ⟨A', B', hA', hB', hd', hU', by rw [← hadd B' hB', hνa_zero B' hB', zero_add, hνsB], hlamA⟩
+
+private lemma signedStieltjes_singular_of_isSingularBV {a b : ℝ} (hab : a < b) {F : ℝ → ℝ}
+    (hf : TINT_DEF_00011_IsBV hab F)
+    (hrc : ∀ x ∈ Set.Ico a b, Tendsto F (nhdsWithin x (Set.Ioi x)) (nhds (F x)))
+    (hF_sing : TINT_DEF_00046_IsSingularBV a b F) :
+    TINT_DEF_00048_MutuallySingularSignedPos (signedStieltjesMeasure hab hf hrc) (lebesgueIcc a b hab) := by
+  have hJ := TINT_PRO_00049_jordan_minimal_decomp hab hf
+  let hT : IsStieltjesGenerator a b (TINT_DEF_00044_varCum a F) :=
+    ⟨hJ.1, varCum_rightContinuous hab hf hrc⟩
+  have h54 := TINT_THM_00054_bv_diff_and_var_deriv hab hf
+  have hT_sing : TINT_DEF_00046_IsSingularBV a b (TINT_DEF_00044_varCum a F) := by
+    obtain ⟨Z1, hZ1m, hZ10, hZ1c⟩ := hF_sing
+    obtain ⟨Z2, hZ2m, hZ20, hZ2c⟩ := h54.2.2.2.2
+    refine ⟨Z1 ∪ Z2, TINT_DEF_00022_lebesgueSigma1D.union_mem hZ1m hZ2m, ?_, fun x hx hxI => ?_⟩
+    · have hle := measure_union_le_rn TINT_DEF_00022_lebesgueMeasure1D hZ1m hZ2m
+      rw [hZ10, hZ20, add_zero] at hle; exact le_antisymm hle (zero_le _)
+    · have hd0 : deriv F x = 0 := (hZ1c x (fun hm => hx (Or.inl hm)) hxI).deriv
+      have hdT := hZ2c x (fun hm => hx (Or.inr hm)) hxI
+      rwa [hd0, abs_zero] at hdT
+  have hms := stieltjes_singular_of_monotone hab hT hT_sing
+  have htv_eq := (signedStieltjesMeasure_spec hab hf hrc).2.2.2
+  obtain ⟨A, B, hA, hB, hd, hU, h1, h2⟩ := hms
+  exact ⟨A, B, hA, hB, hd, hU, by rwa [htv_eq B hB], h2⟩
+
+/-- `TINT-THM-00064` (Partes 2b y 2c — equivalencia general de singularidad en `BV([a, b])`
+e identificación explícita con la descomposición de Lebesgue–Radon–Nikodym):
+para toda `F ∈ BV([a, b])` continua por la derecha en `[a, b)`, con descomposición canónica
+`F(x) = F(a) + F_ac(x) + F_s(x)` (`TINT-THM-00058`):
+- **(2b)** `F` es singular en `BV([a, b])` si y solo si `|ν_F| ⊥ λ₁` sobre `ℬ([a, b])`;
+- **(2c)** `F_ac` y `F_s` son de variación acotada y continuas por la derecha en `[a, b)`,
+  `F_s` es singular, y la descomposición de Lebesgue–Radon–Nikodym `ν_F = ν_a + ν_s`
+  respecto de `λ₁|_{[a, b]}` es única y satisface `ν_a = ν_{F_ac} = ∫ F' dλ₁` (con densidad
+  `dν_a/dλ₁ = F'` `λ₁`-c.t.p.) y `ν_s = ν_{F_s}` (con `|ν_{F_s}| ⊥ λ₁`). -/
+theorem TINT_THM_00064_singular_iff_and_rn_bridge {a b : ℝ} (hab : a < b)
+    (F : ℝ → ℝ) (hf : TINT_DEF_00011_IsBV hab F)
+    (hrc : ∀ x ∈ Set.Ico a b, Tendsto F (nhdsWithin x (Set.Ioi x)) (nhds (F x))) :
+    let Fp : ℝ → ℝ := fun x =>
+      if x ∈ Set.Icc a b \ { x ∈ Set.Icc a b | ¬ ∃ L : ℝ, HasDerivAt F L x } then deriv F x else 0
+    let F_ac : ℝ → ℝ := fun x =>
+      TINT_DEF_00028_l1IntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a x) (ofRealFun Fp)
+    let F_s : ℝ → ℝ := fun x => F x - F a - F_ac x
+    let νF := signedStieltjesMeasure hab hf hrc
+    (TINT_DEF_00046_IsSingularBV a b F ↔
+      TINT_DEF_00048_MutuallySingularSignedPos νF (lebesgueIcc a b hab)) ∧
+    (∃ (hFac_bv : TINT_DEF_00011_IsBV hab F_ac)
+       (hFac_rc : ∀ x ∈ Set.Ico a b, Tendsto F_ac (nhdsWithin x (Set.Ioi x)) (nhds (F_ac x)))
+       (hFs_bv : TINT_DEF_00011_IsBV hab F_s)
+       (hFs_rc : ∀ x ∈ Set.Ico a b, Tendsto F_s (nhdsWithin x (Set.Ioi x)) (nhds (F_s x)))
+       (νa νs : TINT_DEF_00047_SignedMeasure (borelSigmaIcc a b hab))
+       (g : Set.Icc a b → TINT_DEF_00015_ExtReal),
+      F_ac a = 0 ∧ F_s a = 0 ∧ TINT_DEF_00046_IsSingularBV a b F_s ∧
+      TINT_DEF_00047_IsFiniteSigned νa ∧ TINT_DEF_00047_IsFiniteSigned νs ∧
+      TINT_DEF_00049_AbsContSigned νa (lebesgueIcc a b hab) ∧
+      TINT_DEF_00048_MutuallySingularSignedPos νs (lebesgueIcc a b hab) ∧
+      TINT_DEF_00049_IsRNDerivSigned νa (lebesgueIcc a b hab) g ∧
+      TINT_DEF_00028_L1Integrable (lebesgueIcc a b hab) g ∧
+      (∀ E ∈ (borelSigmaIcc a b hab).sets, νa E = signedStieltjesMeasure hab hFac_bv hFac_rc E) ∧
+      (∀ E ∈ (borelSigmaIcc a b hab).sets, νs E = signedStieltjesMeasure hab hFs_bv hFs_rc E) ∧
+      (∀ E ∈ (borelSigmaIcc a b hab).sets,
+        ∃ r1 r2 : ℝ, νa E = .finite r1 ∧ νs E = .finite r2 ∧ νF E = .finite (r1 + r2)) ∧
+      (∀ E ∈ (borelSigmaIcc a b hab).sets,
+        νa E = .finite (TINT_DEF_00028_l1IntegralOn TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' E) (ofRealFun Fp))) ∧
+      TINT_DEF_00027_AlmostEverywhere (lebesgueIcc a b hab) (fun y => g y = .finite (Fp y.1)) ∧
+      (∀ νa' νs' : TINT_DEF_00047_SignedMeasure (borelSigmaIcc a b hab),
+        TINT_DEF_00047_IsFiniteSigned νa' → TINT_DEF_00047_IsFiniteSigned νs' →
+        TINT_DEF_00049_AbsContSigned νa' (lebesgueIcc a b hab) →
+        TINT_DEF_00048_MutuallySingularSignedPos νs' (lebesgueIcc a b hab) →
+        (∀ E ∈ (borelSigmaIcc a b hab).sets,
+          ∃ r1 r2 : ℝ, νa' E = .finite r1 ∧ νs' E = .finite r2 ∧ νF E = .finite (r1 + r2)) →
+        ∀ E ∈ (borelSigmaIcc a b hab).sets, νa' E = νa E ∧ νs' E = νs E)) := by
+  intro Fp F_ac F_s νF
+  have h58 := (TINT_THM_00058_lebesgue_decomposition_bv hab hf).1
+  have hFac_ac : TINT_DEF_00045_IsACOnIcc a b F_ac := h58.1
+  have hFs_bv : TINT_DEF_00011_IsBV hab F_s := h58.2.1
+  have hFs_sing : TINT_DEF_00046_IsSingularBV a b F_s := h58.2.2.1
+  have hFac_a : F_ac a = 0 := h58.2.2.2.1
+  have hFs_a : F_s a = 0 := h58.2.2.2.2.1
+  have hFac_cb := (TINT_PRO_00051_lip_subset_ac_subset_cont_bv hab F_ac).2 hFac_ac
+  have hFac_bv : TINT_DEF_00011_IsBV hab F_ac := hFac_cb.2.2
+  have hFac_rc : ∀ x ∈ Set.Ico a b, Tendsto F_ac (nhdsWithin x (Set.Ioi x)) (nhds (F_ac x)) :=
+    fun x hx => ((hFac_cb.2.1 x ⟨hx.1, le_of_lt hx.2⟩).mono
+      (show Set.Ioo x b ⊆ Set.Icc a b from fun _ ht => ⟨le_trans hx.1 (le_of_lt ht.1), le_of_lt ht.2⟩)).mono_left
+      (le_of_eq (nhdsWithin_Ioo_eq_nhdsGT hx.2).symm)
+  have hFs_rc : ∀ x ∈ Set.Ico a b, Tendsto F_s (nhdsWithin x (Set.Ioi x)) (nhds (F_s x)) :=
+    fun x hx => ((hrc x hx).sub_const (F a)).sub (hFac_rc x hx)
+  -- `ν_int` inducida por `Fp` sobre `ℬ([a, b])` coincide con `ν_{F_ac}`
+  have h54 := TINT_THM_00054_bv_diff_and_var_deriv hab hf
+  let gp : ℝ → TINT_DEF_00015_NNExtReal := fun t => extPosPart (ofRealFun Fp t)
+  let gn : ℝ → TINT_DEF_00015_NNExtReal := fun t => extNegPart (ofRealFun Fp t)
+  have hgp_m : TINT_DEF_00023_NNMeasurable TINT_DEF_00022_lebesgueSigma1D gp :=
+    (TINT_PRO_00030_algebra TINT_DEF_00022_lebesgueSigma1D h54.2.2.1 h54.2.2.1).2.2.2.2.1
+  have hgn_m : TINT_DEF_00023_NNMeasurable TINT_DEF_00022_lebesgueSigma1D gn :=
+    (TINT_PRO_00030_algebra TINT_DEF_00022_lebesgueSigma1D h54.2.2.1 h54.2.2.1).2.2.2.2.2.1
+  have htv_nn : 0 ≤ TINT_DEF_00011_totalVar a b F := by
+    have hJ := TINT_PRO_00049_jordan_minimal_decomp hab hf
+    have h1 := hJ.1 ⟨le_rfl, le_of_lt hab⟩ ⟨le_of_lt hab, le_rfl⟩ (le_of_lt hab)
+    have h2 : TINT_DEF_00044_varCum a F a = 0 := TINT_DEF_00011_totalVar_self a F
+    change 0 ≤ TINT_DEF_00044_varCum a F b; linarith
+  have hgp_fin : TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a b) gp < posInf :=
+    lt_of_le_of_lt ((TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D _ _).1 fun t => by
+      by_cases ht : t ∈ Set.Icc a b
+      · simp only [TINT_DEF_00024_nnIndicator, if_pos ht, mul_one]
+        dsimp [gp, extPosPart, ofRealFun]
+        rw [ofReal_of_nonneg (abs_nonneg (Fp t))]
+        exact max_le (le_abs_self (Fp t)) (abs_nonneg (Fp t))
+      · simp only [TINT_DEF_00024_nnIndicator, if_neg ht, mul_zero]; exact le_rfl)
+      (lt_of_le_of_lt h54.2.2.2.1 (by rw [ofReal_of_nonneg htv_nn]; exact finite_lt_posInf _ _))
+  have hgn_fin : TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a b) gn < posInf :=
+    lt_of_le_of_lt ((TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D _ _).1 fun t => by
+      by_cases ht : t ∈ Set.Icc a b
+      · simp only [TINT_DEF_00024_nnIndicator, if_pos ht, mul_one]
+        dsimp [gn, extNegPart, ofRealFun]
+        rw [ofReal_of_nonneg (abs_nonneg (Fp t))]
+        exact max_le (neg_le_abs (Fp t)) (abs_nonneg (Fp t))
+      · simp only [TINT_DEF_00024_nnIndicator, if_neg ht, mul_zero]; exact le_rfl)
+      (lt_of_le_of_lt h54.2.2.2.1 (by rw [ofReal_of_nonneg htv_nn]; exact finite_lt_posInf _ _))
+  let μp_ind := TINT_COR_00007_inducedMeasure TINT_DEF_00022_lebesgueMeasure1D hgp_m
+  let μn_ind := TINT_COR_00007_inducedMeasure TINT_DEF_00022_lebesgueMeasure1D hgn_m
+  let μp : TINT_DEF_00020_Measure (borelSigmaIcc a b hab) :=
+    { toFun := fun E => μp_ind (Subtype.val '' E)
+      empty := by simp [μp_ind.empty]
+      iUnion_disjoint := fun E hE hd => by
+        rw [Set.image_iUnion]
+        exact μp_ind.iUnion_disjoint (fun n => Subtype.val '' E n)
+          (fun n => borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab (hE n)))
+          (fun i j hij => Set.disjoint_left.mpr fun _ ⟨x, hx, hxe⟩ ⟨y, hy, hye⟩ =>
+            Set.disjoint_left.mp (hd hij) hx (Subtype.ext (hxe.trans hye.symm) ▸ hy)) }
+  let μn : TINT_DEF_00020_Measure (borelSigmaIcc a b hab) :=
+    { toFun := fun E => μn_ind (Subtype.val '' E)
+      empty := by simp [μn_ind.empty]
+      iUnion_disjoint := fun E hE hd => by
+        rw [Set.image_iUnion]
+        exact μn_ind.iUnion_disjoint (fun n => Subtype.val '' E n)
+          (fun n => borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab (hE n)))
+          (fun i j hij => Set.disjoint_left.mpr fun _ ⟨x, hx, hxe⟩ ⟨y, hy, hye⟩ =>
+            Set.disjoint_left.mp (hd hij) hx (Subtype.ext (hxe.trans hye.symm) ▸ hy)) }
+  have hIcc_u : Subtype.val '' (Set.univ : Set (Set.Icc a b)) = Set.Icc a b := by ext t; simp
+  have hμp_fin : TINT_DEF_00020_IsFinite μp := by
+    change TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' Set.univ) gp < posInf
+    rw [hIcc_u]; exact hgp_fin
+  have hμn_fin : TINT_DEF_00020_IsFinite μn := by
+    change TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' Set.univ) gn < posInf
+    rw [hIcc_u]; exact hgn_fin
+  let νint := signedOfPosFin μp μn hμn_fin
+  have hνint_fin : TINT_DEF_00047_IsFiniteSigned νint := fun E _ => by
+    obtain ⟨rp, _, hrp⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μp ‹_›) hμp_fin)
+    exact ⟨rp - (μn E).toReal, by dsimp [νint, signedOfPosFin]; rw [hrp]⟩
+  have hνint_eq_l1 : ∀ E ∈ (borelSigmaIcc a b hab).sets,
+      νint E = .finite (TINT_DEF_00028_l1IntegralOn TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' E) (ofRealFun Fp)) :=
+    fun E hE => by
+      obtain ⟨rp, _, hrp⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μp hE) hμp_fin)
+      dsimp [νint, signedOfPosFin]; rw [hrp]
+      unfold TINT_DEF_00028_l1IntegralOn TINT_DEF_00028_l1Integral
+      rw [extPosPart_mul_extInd (ofRealFun Fp) (Subtype.val '' E),
+          extNegPart_mul_extInd (ofRealFun Fp) (Subtype.val '' E)]
+      have h1 : μp E = TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' E) gp := rfl
+      have h2 : μn E = TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' E) gn := rfl
+      have hpe : (fun x => extPosPart (ofRealFun Fp x)) = gp := rfl
+      have hne : (fun x => extNegPart (ofRealFun Fp x)) = gn := rfl
+      simp_rw [congrFun hpe, congrFun hne]
+      exact congrArg TINT_DEF_00015_ExtReal.finite (by
+        change rp - (μn E).toReal = (μp E).toReal - (μn E).toReal
+        rw [hrp]; rfl)
+  have hνint_a : νint (leftAtom a b hab) = .finite 0 := by
+    rw [hνint_eq_l1 _ (fun _ hM => hM (Or.inl (Or.inr rfl)))]
+    have himg : Subtype.val '' leftAtom a b hab = {a} := by ext t; simp [leftAtom]
+    rw [himg]; congr 1; unfold TINT_DEF_00028_l1IntegralOn TINT_DEF_00028_l1Integral
+    rw [extPosPart_mul_extInd (ofRealFun Fp) {a}, extNegPart_mul_extInd (ofRealFun Fp) {a}]
+    have hpe : (fun x => extPosPart (ofRealFun Fp x)) = gp := rfl
+    have hne : (fun x => extNegPart (ofRealFun Fp x)) = gn := rfl
+    simp_rw [congrFun hpe, congrFun hne]
+    have h0p := (TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D gp gp).2.2.2 {a}
+      (lebesgue1D_singleton a).1 (lebesgue1D_singleton a).2
+    have h0n := (TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D gn gn).2.2.2 {a}
+      (lebesgue1D_singleton a).1 (lebesgue1D_singleton a).2
+    change (TINT_DEF_00026_nnIntegralOn _ {a} gp).toReal - (TINT_DEF_00026_nnIntegralOn _ {a} gn).toReal = 0
+    rw [h0p, h0n]; exact sub_self (0 : TINT_DEF_00015_NNExtReal).toReal
+  have hνint_ioc : ∀ u v : ℝ, a ≤ u → u < v → v ≤ b → νint (iocSub a b u v) = .finite (F_ac v - F_ac u) :=
+    fun u v hu huv hv => by
+      have hsp : Set.Icc a v = Set.Icc a u ∪ Set.Ioc u v := by
+        ext t; simp only [Set.mem_Icc, Set.mem_union, Set.mem_Ioc]; constructor
+        · rintro ⟨h1, h2⟩; rcases le_or_gt t u with h | h; exact Or.inl ⟨h1, h⟩; exact Or.inr ⟨h, h2⟩
+        · rintro (⟨h1, h2⟩ | ⟨h1, h2⟩); exact ⟨h1, le_trans h2 (le_of_lt huv)⟩; exact ⟨le_trans hu (le_of_lt h1), h2⟩
+      have hd : Disjoint (Set.Icc a u) (Set.Ioc u v) :=
+        Set.disjoint_left.mpr fun _ h1 h2 => not_lt_of_ge h1.2 h2.1
+      have hIau_m := (lebesgue1D_Icc_mem_and_vol hu).1
+      have hIoc_m : Set.Ioc u v ∈ TINT_DEF_00022_lebesgueSigma1D.sets := by
+        have heq : Set.Ioc u v = Set.Icc u v \ {u} := by
+          ext t; simp only [Set.mem_Ioc, Set.mem_sdiff, Set.mem_Icc, Set.mem_singleton_iff]
+          exact ⟨fun ⟨h1, h2⟩ => ⟨⟨le_of_lt h1, h2⟩, ne_of_gt h1⟩, fun ⟨⟨h1, h2⟩, hne⟩ => ⟨lt_of_le_of_ne h1 (Ne.symm hne), h2⟩⟩
+        rw [heq]; exact TINT_DEF_00022_lebesgueSigma1D.inter_mem (lebesgue1D_Icc_mem_and_vol (le_of_lt huv)).1
+          (TINT_DEF_00022_lebesgueSigma1D.compl_mem (lebesgue1D_singleton u).1)
+      have haddp := TINT_PRO_00026_union_disjoint (μ := μp_ind) hIau_m hIoc_m hd
+      have haddn := TINT_PRO_00026_union_disjoint (μ := μn_ind) hIau_m hIoc_m hd
+      rw [← hsp] at haddp haddn
+      have himg : Subtype.val '' iocSub a b u v = Set.Ioc u v := by
+        ext t; simp only [Set.mem_image, iocSub, Set.mem_setOf_eq, Set.mem_Ioc]
+        exact ⟨fun ⟨⟨_, _⟩, h, e⟩ => e ▸ h, fun h => ⟨⟨t, ⟨le_trans hu (le_of_lt h.1), le_trans h.2 hv⟩⟩, h, rfl⟩⟩
+      have hfinp : ∀ {S : Set ℝ}, S ⊆ Set.Icc a b → μp_ind S < posInf := fun hS =>
+        lt_of_le_of_lt ((TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D gp gp).2.1 _ _ hS) hgp_fin
+      have hfinn : ∀ {S : Set ℝ}, S ⊆ Set.Icc a b → μn_ind S < posInf := fun hS =>
+        lt_of_le_of_lt ((TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D gn gn).2.1 _ _ hS) hgn_fin
+      obtain ⟨p0, _, hp0⟩ := (lt_posInf_iff_exists_finite _).mp (hfinp (Set.Icc_subset_Icc_right (le_trans (le_of_lt huv) hv)))
+      obtain ⟨p2, _, hp2⟩ := (lt_posInf_iff_exists_finite _).mp (hfinp (show Set.Ioc u v ⊆ Set.Icc a b from fun _ ht => ⟨le_trans hu (le_of_lt ht.1), le_trans ht.2 hv⟩))
+      obtain ⟨n0, _, hn0⟩ := (lt_posInf_iff_exists_finite _).mp (hfinn (Set.Icc_subset_Icc_right (le_trans (le_of_lt huv) hv)))
+      obtain ⟨n2, _, hn2⟩ := (lt_posInf_iff_exists_finite _).mp (hfinn (show Set.Ioc u v ⊆ Set.Icc a b from fun _ ht => ⟨le_trans hu (le_of_lt ht.1), le_trans ht.2 hv⟩))
+      have haddp_r : (μp_ind (Set.Icc a v)).toReal = p0 + p2 := by
+        rw [haddp, hp0, hp2]; rfl
+      have haddn_r : (μn_ind (Set.Icc a v)).toReal = n0 + n2 := by
+        rw [haddn, hn0, hn2]; rfl
+      have hsub_eq : ∀ {w : ℝ}, F_ac w = (μp_ind (Set.Icc a w)).toReal - (μn_ind (Set.Icc a w)).toReal := fun {w} => by
+        unfold F_ac TINT_DEF_00028_l1IntegralOn TINT_DEF_00028_l1Integral
+        rw [extPosPart_mul_extInd (ofRealFun Fp) (Set.Icc a w),
+            extNegPart_mul_extInd (ofRealFun Fp) (Set.Icc a w)]; rfl
+      rw [hνint_eq_l1 _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩)), himg]
+      have hioc_eq : TINT_DEF_00028_l1IntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Ioc u v) (ofRealFun Fp) = p2 - n2 := by
+        unfold TINT_DEF_00028_l1IntegralOn TINT_DEF_00028_l1Integral
+        rw [extPosPart_mul_extInd (ofRealFun Fp) (Set.Ioc u v),
+            extNegPart_mul_extInd (ofRealFun Fp) (Set.Ioc u v)]
+        change (μp_ind (Set.Ioc u v)).toReal - (μn_ind (Set.Ioc u v)).toReal = p2 - n2
+        rw [hp2, hn2]; rfl
+      rw [hioc_eq, hsub_eq (w := v), hsub_eq (w := u), haddp_r, haddn_r, hp0, hn0]
+      exact congrArg TINT_DEF_00015_ExtReal.finite (by
+        change p2 - n2 = p0 + p2 - (n0 + n2) - (p0 - n0); ring)
+  have hνint_eq_Fac := signedStieltjesMeasure_eq_of_ioc hab hFac_bv hFac_rc νint hνint_fin hνint_a hνint_ioc
+  have hνint_ac : TINT_DEF_00049_AbsContSigned νint (lebesgueIcc a b hab) := fun E hE hlam0 => by
+    have h0p := (TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D gp gp).2.2.2
+      (Subtype.val '' E) (borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab hE)) hlam0
+    have h0n := (TINT_PRO_00032_mono_homog_null TINT_DEF_00022_lebesgueMeasure1D gn gn).2.2.2
+      (Subtype.val '' E) (borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab hE)) hlam0
+    dsimp [νint, signedOfPosFin]; change _ = TINT_DEF_00015_ExtReal.finite 0
+    have h1 : μp E = 0 := h0p
+    have h2 : μn E = 0 := h0n
+    rw [h1, h2]; simp [zero_def]
+  have hνFs_sing : TINT_DEF_00048_MutuallySingularSignedPos (signedStieltjesMeasure hab hFs_bv hFs_rc) (lebesgueIcc a b hab) :=
+    signedStieltjes_singular_of_isSingularBV hab hFs_bv hFs_rc hFs_sing
+  obtain ⟨hνFs_fin, hνFs_a, hνFs_ioc, _⟩ := signedStieltjesMeasure_spec hab hFs_bv hFs_rc
+  obtain ⟨hνF_fin, hνF_a, hνF_ioc, _⟩ := signedStieltjesMeasure_spec hab hf hrc
+  have hsum_eq_νF : ∀ E ∈ (borelSigmaIcc a b hab).sets,
+      ∃ r1 r2 : ℝ, νint E = .finite r1 ∧ signedStieltjesMeasure hab hFs_bv hFs_rc E = .finite r2 ∧ νF E = .finite (r1 + r2) := by
+    let hJ_s := TINT_PRO_00049_jordan_minimal_decomp hab hFs_bv
+    let hrcT_s := varCum_rightContinuous hab hFs_bv hFs_rc
+    let hP_s : IsStieltjesGenerator a b (TINT_DEF_00044_posVar a F_s) := ⟨hJ_s.2.1, fun x hx => by
+      have heq : TINT_DEF_00044_posVar a F_s = fun t => (TINT_DEF_00044_varCum a F_s t + (F_s t - F_s a)) / 2 :=
+        funext fun t => by unfold TINT_DEF_00044_posVar; ring
+      rw [heq]; exact ((hrcT_s x hx).add ((hFs_rc x hx).sub_const (F_s a))).div_const 2⟩
+    let hN_s : IsStieltjesGenerator a b (TINT_DEF_00044_negVar a F_s) := ⟨hJ_s.2.2.1, fun x hx => by
+      have heq : TINT_DEF_00044_negVar a F_s = fun t => (TINT_DEF_00044_varCum a F_s t - (F_s t - F_s a)) / 2 :=
+        funext fun t => by unfold TINT_DEF_00044_negVar; ring
+      rw [heq]; exact ((hrcT_s x hx).sub ((hFs_rc x hx).sub_const (F_s a))).div_const 2⟩
+    let νsum := signedOfPosFin (addMeasure μp (stieltjesMeasure hab hP_s))
+      (addMeasure μn (stieltjesMeasure hab hN_s)) (add_lt_posInf hμn_fin (stieltjesMeasure_isFinite hab hN_s))
+    have hsum_val : ∀ E ∈ (borelSigmaIcc a b hab).sets,
+        ∃ r1 r2 : ℝ, νint E = .finite r1 ∧ signedStieltjesMeasure hab hFs_bv hFs_rc E = .finite r2 ∧ νsum E = .finite (r1 + r2) :=
+      fun E hE => by
+        obtain ⟨rp1, _, hrp1⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μp hE) hμp_fin)
+        obtain ⟨rn1, _, hrn1⟩ := (lt_posInf_iff_exists_finite _).mp (lt_of_le_of_lt (measure_le_univ_rn μn hE) hμn_fin)
+        obtain ⟨rp2, _, hrp2⟩ := (lt_posInf_iff_exists_finite _).mp
+          (lt_of_le_of_lt (measure_le_univ_rn (stieltjesMeasure hab hP_s) hE) (stieltjesMeasure_isFinite hab hP_s))
+        obtain ⟨rn2, _, hrn2⟩ := (lt_posInf_iff_exists_finite _).mp
+          (lt_of_le_of_lt (measure_le_univ_rn (stieltjesMeasure hab hN_s) hE) (stieltjesMeasure_isFinite hab hN_s))
+        refine ⟨rp1 - rn1, rp2 - rn2, ?_, ?_, ?_⟩
+        · dsimp [νint, signedOfPosFin]; rw [hrp1, hrn1]; rfl
+        · dsimp [signedStieltjesMeasure, signedOfPosFin]; rw [hrp2, hrn2]; rfl
+        · dsimp [νsum, signedOfPosFin, addMeasure]; rw [hrp1, hrn1, hrp2, hrn2]
+          show TINT_DEF_00015_ExtReal.finite ((rp1 + rp2) - (rn1 + rn2)) = .finite ((rp1 - rn1) + (rp2 - rn2))
+          congr 1; ring
+    have hνsum_fin : TINT_DEF_00047_IsFiniteSigned νsum := fun E hE => by
+      obtain ⟨r1, r2, _, _, hr⟩ := hsum_val E hE; exact ⟨r1 + r2, hr⟩
+    have hνsum_a : νsum (leftAtom a b hab) = .finite 0 := by
+      obtain ⟨r1, r2, h1, h2, h3⟩ := hsum_val _ (fun _ hM => hM (Or.inl (Or.inr rfl)))
+      have : r1 = 0 := congrArg Chapter6.DominatedConvergence.extToReal (h1.symm.trans hνint_a)
+      have : r2 = 0 := congrArg Chapter6.DominatedConvergence.extToReal (h2.symm.trans hνFs_a)
+      rw [h3]; congr 1; linarith
+    have hνsum_ioc : ∀ u v : ℝ, a ≤ u → u < v → v ≤ b → νsum (iocSub a b u v) = .finite (F v - F u) :=
+      fun u v hu huv hv => by
+        obtain ⟨r1, r2, h1, h2, h3⟩ := hsum_val _ (fun _ hM => hM (Or.inr ⟨u, v, hu, huv, hv, rfl⟩))
+        have hr1 : r1 = F_ac v - F_ac u := congrArg Chapter6.DominatedConvergence.extToReal (h1.symm.trans (hνint_ioc u v hu huv hv))
+        have hr2 : r2 = F_s v - F_s u := congrArg Chapter6.DominatedConvergence.extToReal (h2.symm.trans (hνFs_ioc u v hu huv hv))
+        rw [h3]; congr 1; dsimp [F_s] at hr2; linarith
+    have hνsum_eq := signedStieltjesMeasure_eq_of_ioc hab hf hrc νsum hνsum_fin hνsum_a hνsum_ioc
+    intro E hE
+    obtain ⟨r1, r2, h1, h2, h3⟩ := hsum_val E hE
+    exact ⟨r1, r2, h1, h2, (hνsum_eq E hE).symm.trans h3⟩
+  -- Aplicar `TINT_THM_00062` y unicidad
+  obtain ⟨νa, νs, g, _, _, hνa_ac, hνs_sing, hgrn, hdec, hfin_part⟩ :=
+    (TINT_THM_00062_radon_nikodym_signed_and_complex (lebesgueIcc a b hab)
+      ⟨fun _ => Set.univ, fun _ => (borelSigmaIcc a b hab).univ_mem,
+        by ext x; simp, fun _ => lebesgueIcc_isFinite a b hab⟩).1 νF
+      (by
+        refine ⟨fun _ => Set.univ, fun _ => (borelSigmaIcc a b hab).univ_mem,
+          by ext x; simp, fun _ => hνF_fin Set.univ (borelSigmaIcc a b hab).univ_mem⟩)
+  have hg_L1 : TINT_DEF_00028_L1Integrable (lebesgueIcc a b hab) g := (hfin_part hνF_fin).1
+  have hνa_fin : TINT_DEF_00047_IsFiniteSigned νa := fun E hE => by
+    obtain ⟨rp, _, hrp⟩ := (lt_posInf_iff_exists_finite _).mp
+      (lt_of_le_of_lt ((TINT_PRO_00032_mono_homog_null (lebesgueIcc a b hab) (fun y => extPosPart (g y)) (fun y => extPosPart (g y))).2.1 E Set.univ (Set.subset_univ _))
+        (by simpa [TINT_DEF_00026_nnIntegralOn, TINT_DEF_00024_nnIndicator] using hg_L1.2.1))
+    obtain ⟨rn, _, hrn⟩ := (lt_posInf_iff_exists_finite _).mp
+      (lt_of_le_of_lt ((TINT_PRO_00032_mono_homog_null (lebesgueIcc a b hab) (fun y => extNegPart (g y)) (fun y => extNegPart (g y))).2.1 E Set.univ (Set.subset_univ _))
+        (by simpa [TINT_DEF_00026_nnIntegralOn, TINT_DEF_00024_nnIndicator] using hg_L1.2.2))
+    rcases hgrn.2.2 E hE with ⟨hpi, _⟩ | ⟨r1, r2, _, _, h1, h2, hv⟩
+    · rw [hrp] at hpi; cases hpi
+    · exact ⟨r1 - r2, hv⟩
+  have hνs_fin : TINT_DEF_00047_IsFiniteSigned νs := fun E hE => by
+    rcases hdec E hE with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨_, r2, _, hr2, _⟩
+    · obtain ⟨r, hr⟩ := hνF_fin E hE; rw [hr] at h2; cases h2
+    · obtain ⟨r, hr⟩ := hνF_fin E hE; rw [hr] at h2; cases h2
+    · exact ⟨r2, hr2⟩
+  have hdec_fin : ∀ E ∈ (borelSigmaIcc a b hab).sets,
+      ∃ r1 r2 : ℝ, νa E = .finite r1 ∧ νs E = .finite r2 ∧ νF E = .finite (r1 + r2) := fun E hE => by
+    rcases hdec E hE with ⟨_, h2⟩ | ⟨_, h2⟩ | h
+    · obtain ⟨r, hr⟩ := hνF_fin E hE; rw [hr] at h2; cases h2
+    · obtain ⟨r, hr⟩ := hνF_fin E hE; rw [hr] at h2; cases h2
+    · exact h
+  have huniq_rn := rn_decomp_unique_fin (lebesgueIcc a b hab) νF νa νs νint
+    (signedStieltjesMeasure hab hFs_bv hFs_rc)
+    hνa_fin hνs_fin hνint_fin hνFs_fin hνa_ac hνs_sing hνint_ac hνFs_sing hdec_fin hsum_eq_νF
+  have hνa_eq_int : ∀ E ∈ (borelSigmaIcc a b hab).sets, νa E = νint E := fun E hE => (huniq_rn E hE).1
+  have hνs_eq_Fs : ∀ E ∈ (borelSigmaIcc a b hab).sets, νs E = signedStieltjesMeasure hab hFs_bv hFs_rc E :=
+    fun E hE => (huniq_rn E hE).2
+  -- `g = .finite (Fp y.1)` `λ₁|_{[a, b]}`-c.t.p.
+  have hg_ae_Fp : TINT_DEF_00027_AlmostEverywhere (lebesgueIcc a b hab) (fun y => g y = .finite (Fp y.1)) := by
+    let gpos : Set.Icc a b → TINT_DEF_00015_NNExtReal := fun y => extPosPart (g y)
+    let gneg : Set.Icc a b → TINT_DEF_00015_NNExtReal := fun y => extNegPart (g y)
+    have hgpos_m := (TINT_PRO_00030_algebra (borelSigmaIcc a b hab) hgrn.1 hgrn.1).2.2.2.2.1
+    have hgneg_m := (TINT_PRO_00030_algebra (borelSigmaIcc a b hab) hgrn.1 hgrn.1).2.2.2.2.2.1
+    let gR : ℝ → TINT_DEF_00015_ExtReal := fun x => if hx : x ∈ Set.Icc a b then g ⟨x, hx⟩ else .finite 0
+    have hgR_m : TINT_DEF_00023_ExtMeasurable TINT_DEF_00022_lebesgueSigma1D gR := fun r => by
+      have hS : Subtype.val '' { y : Set.Icc a b | TINT_DEF_00015_ExtReal.finite r < g y } ∈
+          TINT_DEF_00022_lebesgueSigma1D.sets :=
+        borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab (hgrn.1 r))
+      by_cases hr : r < 0
+      · have heq : { x : ℝ | TINT_DEF_00015_ExtReal.finite r < gR x } =
+            (Subtype.val '' { y : Set.Icc a b | TINT_DEF_00015_ExtReal.finite r < g y }) ∪ (Set.Icc a b)ᶜ := by
+          ext x; by_cases hx : x ∈ Set.Icc a b
+          · simp only [gR, dif_pos hx, Set.mem_setOf_eq, Set.mem_union, Set.mem_image, Set.mem_compl_iff]
+            exact ⟨fun h => Or.inl ⟨⟨x, hx⟩, h, rfl⟩,
+              fun h => h.elim (fun ⟨⟨_, _⟩, hy, e⟩ => by cases e; exact hy) (fun hc => (hc hx).elim)⟩
+          · simp only [gR, dif_neg hx, Set.mem_setOf_eq, Set.mem_union, Set.mem_compl_iff]
+            exact ⟨fun _ => Or.inr hx, fun _ => hr⟩
+        rw [heq]; exact TINT_DEF_00022_lebesgueSigma1D.union_mem hS
+          (TINT_DEF_00022_lebesgueSigma1D.compl_mem (lebesgue1D_Icc_mem_and_vol (le_of_lt hab)).1)
+      · have heq : { x : ℝ | TINT_DEF_00015_ExtReal.finite r < gR x } =
+            Subtype.val '' { y : Set.Icc a b | TINT_DEF_00015_ExtReal.finite r < g y } := by
+          ext x; by_cases hx : x ∈ Set.Icc a b
+          · simp only [gR, dif_pos hx, Set.mem_setOf_eq, Set.mem_image]
+            exact ⟨fun h => ⟨⟨x, hx⟩, h, rfl⟩, fun ⟨⟨_, _⟩, hy, e⟩ => by cases e; exact hy⟩
+          · simp only [gR, dif_neg hx, Set.mem_setOf_eq, Set.mem_image]
+            exact ⟨fun h => (hr h).elim, fun ⟨⟨_, hy⟩, _, e⟩ => (hx (e ▸ hy)).elim⟩
+        rw [heq]; exact hS
+    have hgR_pos : (fun x => extPosPart (gR x)) = liftIccNN gpos := funext fun x => by
+      by_cases hx : x ∈ Set.Icc a b
+      · dsimp [gR, gpos, liftIccNN]; rw [dif_pos hx, dif_pos hx]
+      · dsimp [gR, gpos, liftIccNN]; rw [dif_neg hx, dif_neg hx]; exact ofReal_zero_rn
+    have hgR_neg : (fun x => extNegPart (gR x)) = liftIccNN gneg := funext fun x => by
+      by_cases hx : x ∈ Set.Icc a b
+      · dsimp [gR, gneg, liftIccNN]; rw [dif_pos hx, dif_pos hx]
+      · dsimp [gR, gneg, liftIccNN]; rw [dif_neg hx, dif_neg hx]; dsimp [extNegPart]; rw [neg_zero]; exact ofReal_zero_rn
+    have hgR_L1I : TINT_DEF_00028_L1Integrable TINT_DEF_00022_lebesgueMeasure1D
+        (fun x => TINT_CNV_00002_mulMeasure (gR x) (extIndicator (Set.Icc a b) x)) := by
+      have heq : (fun x => TINT_CNV_00002_mulMeasure (gR x) (extIndicator (Set.Icc a b) x)) = gR :=
+        funext fun x => by
+          by_cases hx : x ∈ Set.Icc a b
+          · simp only [extIndicator, TINT_DEF_00024_indicator, if_pos hx, TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial]
+            cases gR x <;> simp [mul_one]
+          · simp only [extIndicator, TINT_DEF_00024_indicator, if_neg hx, TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial]
+            dsimp [gR]; rw [dif_neg hx]; simp
+      rw [heq]; refine ⟨hgR_m, ?_, ?_⟩
+      · rw [hgR_pos]
+        have h1 := nnIntegralOn_liftIccNN hab hgpos_m (borelSigmaIcc a b hab).univ_mem
+        rw [hIcc_u] at h1
+        have h2 : TINT_DEF_00026_nnIntegral TINT_DEF_00022_lebesgueMeasure1D (liftIccNN gpos) =
+            TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a b) (liftIccNN gpos) := by
+          unfold TINT_DEF_00026_nnIntegralOn; congr 1; funext x
+          by_cases hx : x ∈ Set.Icc a b <;> simp [liftIccNN, TINT_DEF_00024_nnIndicator, hx]
+        rw [h2, h1]; simpa [TINT_DEF_00026_nnIntegralOn, TINT_DEF_00024_nnIndicator] using hg_L1.2.1
+      · rw [hgR_neg]
+        have h1 := nnIntegralOn_liftIccNN hab hgneg_m (borelSigmaIcc a b hab).univ_mem
+        rw [hIcc_u] at h1
+        have h2 : TINT_DEF_00026_nnIntegral TINT_DEF_00022_lebesgueMeasure1D (liftIccNN gneg) =
+            TINT_DEF_00026_nnIntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a b) (liftIccNN gneg) := by
+          unfold TINT_DEF_00026_nnIntegralOn; congr 1; funext x
+          by_cases hx : x ∈ Set.Icc a b <;> simp [liftIccNN, TINT_DEF_00024_nnIndicator, hx]
+        rw [h2, h1]; simpa [TINT_DEF_00026_nnIntegralOn, TINT_DEF_00024_nnIndicator] using hg_L1.2.2
+    have hFac_eq_gR : ∀ x ∈ Set.Icc a b,
+        F_ac x = F_ac a + TINT_DEF_00028_l1IntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a x) gR := fun x hx => by
+      rw [hFac_a, zero_add]
+      have hIm : { y : Set.Icc a b | y.1 ≤ x } ∈ (borelSigmaIcc a b hab).sets := by
+        change Subtype.val ⁻¹' Set.Iic x ∈ (borelSigmaIcc a b hab).sets
+        exact borelR_preimage_mem_borelIcc hab (by
+          have ho : IsOpen (Set.Iic x)ᶜ := isClosed_Iic.isOpen_compl
+          simpa [compl_compl] using TINT_DEF_00019_borelSigmaR.compl_mem (fun _ hM => hM ho))
+      have himg : Subtype.val '' { y : Set.Icc a b | y.1 ≤ x } = Set.Icc a x := by
+        ext t; simp only [Set.mem_image, Set.mem_setOf_eq, Set.mem_Icc]
+        exact ⟨fun ⟨⟨_, ha', _⟩, h1, e⟩ => e ▸ ⟨ha', h1⟩, fun ⟨h1, h2⟩ => ⟨⟨t, ⟨h1, le_trans h2 hx.2⟩⟩, h2, rfl⟩⟩
+      have hp1 := nnIntegralOn_liftIccNN hab hgpos_m hIm
+      have hn1 := nnIntegralOn_liftIccNN hab hgneg_m hIm
+      rw [himg] at hp1 hn1
+      have hl1_eq : TINT_DEF_00028_l1IntegralOn TINT_DEF_00022_lebesgueMeasure1D (Set.Icc a x) gR =
+          (TINT_DEF_00026_nnIntegralOn (lebesgueIcc a b hab) { y : Set.Icc a b | y.1 ≤ x } gpos).toReal -
+          (TINT_DEF_00026_nnIntegralOn (lebesgueIcc a b hab) { y : Set.Icc a b | y.1 ≤ x } gneg).toReal := by
+        unfold TINT_DEF_00028_l1IntegralOn TINT_DEF_00028_l1Integral
+        rw [extPosPart_mul_extInd gR (Set.Icc a x), extNegPart_mul_extInd gR (Set.Icc a x)]
+        simp_rw [congrFun hgR_pos, congrFun hgR_neg]
+        change (TINT_DEF_00026_nnIntegralOn _ _ _).toReal - (TINT_DEF_00026_nnIntegralOn _ _ _).toReal = _
+        rw [hp1, hn1]
+      rw [hl1_eq]
+      have hν_left := hνa_eq_int { y : Set.Icc a b | y.1 ≤ x } hIm
+      rw [hνint_eq_l1 _ hIm, himg] at hν_left
+      rcases hgrn.2.2 { y : Set.Icc a b | y.1 ≤ x } hIm with ⟨_, hv⟩ | ⟨rp, rn, _, _, h1, h2, hv⟩
+      · rw [hv] at hν_left; cases hν_left
+      · have hre := congrArg Chapter6.DominatedConvergence.extToReal (hv.symm.trans hν_left)
+        rw [h1, h2]; exact hre.symm
+    have hd_gR := (TINT_THM_00056_lebesgue_ftc hab F_ac).1.2.1 gR hgR_L1I hFac_eq_gR
+    have hFp_L1I : TINT_DEF_00028_L1Integrable TINT_DEF_00022_lebesgueMeasure1D
+        (fun x => TINT_CNV_00002_mulMeasure (ofRealFun Fp x) (extIndicator (Set.Icc a b) x)) := by
+      have heq : (fun x => TINT_CNV_00002_mulMeasure (ofRealFun Fp x) (extIndicator (Set.Icc a b) x)) = ofRealFun Fp :=
+        funext fun x => by
+          by_cases hx : x ∈ Set.Icc a b
+          · simp only [extIndicator, TINT_DEF_00024_indicator, if_pos hx, TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial, ofRealFun]
+            simp
+          · have hnot : x ∉ Set.Icc a b \ { x ∈ Set.Icc a b | ¬ ∃ L, HasDerivAt F L x } := fun h => hx h.1
+            simp only [extIndicator, TINT_DEF_00024_indicator, if_neg hx, TINT_CNV_00002_mulMeasure, TINT_DEF_00015_mulPartial, ofRealFun]
+            dsimp [Fp]; rw [if_neg hnot]; simp
+      rw [heq]; refine ⟨h54.2.2.1, ?_, ?_⟩
+      · have : (fun x => extPosPart (ofRealFun Fp x)) = fun x => gp x * TINT_DEF_00024_nnIndicator (Set.Icc a b) x :=
+          funext fun x => by
+            by_cases hx : x ∈ Set.Icc a b
+            · simp only [gp, TINT_DEF_00024_nnIndicator, if_pos hx, mul_one]
+            · have hnot : x ∉ Set.Icc a b \ { x ∈ Set.Icc a b | ¬ ∃ L, HasDerivAt F L x } := fun h => hx h.1
+              simp only [gp, TINT_DEF_00024_nnIndicator, if_neg hx, mul_zero]
+              dsimp [extPosPart, ofRealFun, Fp]; rw [if_neg hnot]; exact ofReal_zero_rn
+        rw [this]; exact hgp_fin
+      · have : (fun x => extNegPart (ofRealFun Fp x)) = fun x => gn x * TINT_DEF_00024_nnIndicator (Set.Icc a b) x :=
+          funext fun x => by
+            by_cases hx : x ∈ Set.Icc a b
+            · simp only [gn, TINT_DEF_00024_nnIndicator, if_pos hx, mul_one]
+            · have hnot : x ∉ Set.Icc a b \ { x ∈ Set.Icc a b | ¬ ∃ L, HasDerivAt F L x } := fun h => hx h.1
+              simp only [gn, TINT_DEF_00024_nnIndicator, if_neg hx, mul_zero]
+              dsimp [extNegPart, ofRealFun, Fp]; rw [if_neg hnot, neg_zero]; exact ofReal_zero_rn
+        rw [this]; exact hgn_fin
+    have hd_Fp := (TINT_THM_00056_lebesgue_ftc hab F_ac).1.2.1 (ofRealFun Fp) hFp_L1I (fun x _ => by rw [hFac_a, zero_add])
+    obtain ⟨Z1, hZ1m, hZ10, hZ1c⟩ := hd_gR
+    obtain ⟨Z2, hZ2m, hZ20, hZ2c⟩ := hd_Fp
+    obtain ⟨Zfp, hZfpm, hZfp0, hZfpc⟩ := (TINT_PRO_00032_zero_and_finite_ae (lebesgueIcc a b hab) hgpos_m).2 hg_L1.2.1
+    obtain ⟨Zfn, hZfnm, hZfn0, hZfnc⟩ := (TINT_PRO_00032_zero_and_finite_ae (lebesgueIcc a b hab) hgneg_m).2 hg_L1.2.2
+    obtain ⟨G1, hG1m, hZ1G, hG10⟩ := exists_borel_null_superset hZ10
+    obtain ⟨G2, hG2m, hZ2G, hG20⟩ := exists_borel_null_superset hZ20
+    let N : Set (Set.Icc a b) := (Zfp ∪ Zfn) ∪ (Subtype.val ⁻¹' (G1 ∪ G2))
+    have hNm : N ∈ (borelSigmaIcc a b hab).sets :=
+      (borelSigmaIcc a b hab).union_mem ((borelSigmaIcc a b hab).union_mem hZfpm hZfnm)
+        (borelR_preimage_mem_borelIcc hab (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m))
+    have hN0 : lebesgueIcc a b hab N = 0 := by
+      have h12 : lebesgueIcc a b hab (Zfp ∪ Zfn) = 0 := by
+        have hle := measure_union_le_rn (lebesgueIcc a b hab) hZfpm hZfnm
+        rw [hZfp0, hZfn0, add_zero] at hle; exact le_antisymm hle (zero_le _)
+      have hG12 : TINT_DEF_00022_lebesgueMeasure1D (G1 ∪ G2) = 0 := by
+        have hle := measure_union_le_rn TINT_DEF_00022_lebesgueMeasure1D
+          (borelR_subset_lebesgue1D hG1m) (borelR_subset_lebesgue1D hG2m)
+        rw [hG10, hG20, add_zero] at hle; exact le_antisymm hle (zero_le _)
+      have hpre0 : lebesgueIcc a b hab (Subtype.val ⁻¹' (G1 ∪ G2)) = 0 := by
+        change TINT_DEF_00022_lebesgueMeasure1D (Subtype.val '' (Subtype.val ⁻¹' (G1 ∪ G2))) = 0
+        exact le_antisymm (le_trans (measure_mono_rn TINT_DEF_00022_lebesgueMeasure1D
+          (borelR_subset_lebesgue1D (borelIcc_image_mem_borelR hab (borelR_preimage_mem_borelIcc hab (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m))))
+          (borelR_subset_lebesgue1D (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m))
+          (Set.image_preimage_subset _ _)) (le_of_eq hG12)) (zero_le _)
+      have hle := measure_union_le_rn (lebesgueIcc a b hab) ((borelSigmaIcc a b hab).union_mem hZfpm hZfnm)
+        (borelR_preimage_mem_borelIcc hab (TINT_DEF_00019_borelSigmaR.union_mem hG1m hG2m))
+      rw [h12, hpre0, add_zero] at hle; exact le_antisymm hle (zero_le _)
+    refine ⟨N, hNm, hN0, fun ⟨x, hxI⟩ hxN => ?_⟩
+    have hfin_p := hZfpc ⟨x, hxI⟩ (fun hm => hxN (Or.inl (Or.inl hm)))
+    have hfin_n := hZfnc ⟨x, hxI⟩ (fun hm => hxN (Or.inl (Or.inr hm)))
+    have hd1 := hZ1c x (fun hm => hxN (Or.inr (Or.inl (hZ1G hm)))) hxI
+    have hd2 := hZ2c x (fun hm => hxN (Or.inr (Or.inr (hZ2G hm)))) hxI
+    have hre : extToReal (gR x) = Fp x := hd1.unique hd2
+    have hre' : extToReal (g ⟨x, hxI⟩) = Fp x := by
+      dsimp [gR] at hre; rwa [dif_pos hxI] at hre
+    cases hgv : g ⟨x, hxI⟩ with
+    | posInf =>
+      have : extPosPart (g ⟨x, hxI⟩) = posInf := by rw [hgv]; rfl
+      exact False.elim (not_lt_of_ge (le_of_eq this.symm) hfin_p)
+    | negInf =>
+      have : extNegPart (g ⟨x, hxI⟩) = posInf := by rw [hgv]; rfl
+      exact False.elim (not_lt_of_ge (le_of_eq this.symm) hfin_n)
+    | finite r =>
+      have hr : r = Fp x := by
+        rw [hgv] at hre'; exact hre'
+      change g ⟨x, hxI⟩ = .finite (Fp x)
+      rw [hgv, hr]
+  -- Ahora Parte (2b) bidireccional
+  have h2b : TINT_DEF_00046_IsSingularBV a b F ↔
+      TINT_DEF_00048_MutuallySingularSignedPos νF (lebesgueIcc a b hab) := by
+    constructor
+    · exact signedStieltjes_singular_of_isSingularBV hab hf hrc
+    · intro hνF_sing
+      let νzero : TINT_DEF_00047_SignedMeasure (borelSigmaIcc a b hab) :=
+        { toFun := fun _ => .finite 0
+          empty := rfl
+          no_negInf := fun _ _ h => by cases h
+          sigma_add := fun _ _ _ =>
+            ⟨fun r hr => ⟨fun _ => 0, fun _ => rfl, by simp,
+              by
+                have hr0 : r = 0 := by cases hr; rfl
+                subst hr0
+                exact hasSum_zero⟩,
+             fun h => by cases h⟩ }
+      have hzero_fin : TINT_DEF_00047_IsFiniteSigned νzero := fun _ _ => ⟨0, rfl⟩
+      have hzero_ac : TINT_DEF_00049_AbsContSigned νzero (lebesgueIcc a b hab) := fun _ _ _ => rfl
+      have htriv_dec : ∀ E ∈ (borelSigmaIcc a b hab).sets,
+          ∃ r1 r2 : ℝ, νzero E = .finite r1 ∧ νF E = .finite r2 ∧ νF E = .finite (r1 + r2) :=
+        fun E hE => by obtain ⟨r, hr⟩ := hνF_fin E hE; exact ⟨0, r, rfl, hr, by rw [zero_add, hr]⟩
+      have huniq0 := rn_decomp_unique_fin (lebesgueIcc a b hab) νF νzero νF νint
+        (signedStieltjesMeasure hab hFs_bv hFs_rc)
+        hzero_fin hνF_fin hνint_fin hνFs_fin hzero_ac hνF_sing hνint_ac hνFs_sing htriv_dec hsum_eq_νF
+      have hFac_zero : ∀ x ∈ Set.Icc a b, F_ac x = 0 := fun x hx => by
+        rcases eq_or_lt_of_le hx.1 with rfl | hax
+        · exact hFac_a
+        · have h0 := (huniq0 (iocSub a b a x) (fun _ hM => hM (Or.inr ⟨a, x, le_rfl, hax, hx.2, rfl⟩))).1
+          rw [hνint_ioc a x le_rfl hax hx.2, hFac_a, sub_zero] at h0
+          exact (congrArg Chapter6.DominatedConvergence.extToReal h0).symm
+      obtain ⟨Zs, hZsm, hZs0, hZsc⟩ := hFs_sing
+      have hpair := pair_null_1d a b
+      refine ⟨Zs ∪ {a, b}, TINT_DEF_00022_lebesgueSigma1D.union_mem hZsm hpair.1, ?_, fun x hx hxI => ?_⟩
+      · have hle := measure_union_le_rn TINT_DEF_00022_lebesgueMeasure1D hZsm hpair.1
+        rw [hZs0, hpair.2, add_zero] at hle; exact le_antisymm hle (zero_le _)
+      · have hxO : x ∈ Set.Ioo a b :=
+          ⟨lt_of_le_of_ne hxI.1 (fun e => hx (Or.inr (Or.inl e.symm))),
+           lt_of_le_of_ne hxI.2 (fun e => hx (Or.inr (Or.inr e)))⟩
+        have hd := (hasDerivAt_const x (F a)).add (hZsc x (fun hm => hx (Or.inl hm)) hxI)
+        rw [add_zero] at hd
+        have hev : F =ᶠ[nhds x] fun t => F a + F_s t :=
+          Filter.eventually_of_mem (isOpen_Ioo.mem_nhds hxO) fun t ht => by
+            have htI : t ∈ Set.Icc a b := ⟨le_of_lt ht.1, le_of_lt ht.2⟩
+            dsimp [F_s]; rw [hFac_zero t htI]; ring
+        exact hd.congr_of_eventuallyEq hev
+  exact ⟨h2b, hFac_bv, hFac_rc, hFs_bv, hFs_rc, νa, νs, g,
+    hFac_a, hFs_a, hFs_sing, hνa_fin, hνs_fin, hνa_ac, hνs_sing, hgrn, hg_L1,
+    fun E hE => (hνa_eq_int E hE).trans (hνint_eq_Fac E hE),
+    hνs_eq_Fs, hdec_fin,
+    fun E hE => (hνa_eq_int E hE).trans (hνint_eq_l1 E hE),
+    hg_ae_Fp,
+    fun νa' νs' h1 h2 h3 h4 h5 E hE =>
+      rn_decomp_unique_fin (lebesgueIcc a b hab) νF νa' νs' νa νs h1 h2 hνa_fin hνs_fin h3 h4 hνa_ac hνs_sing h5 hdec_fin E hE⟩
+
 end TratadoIntegracion.Chapter11.LebesgueStieltjesBridge

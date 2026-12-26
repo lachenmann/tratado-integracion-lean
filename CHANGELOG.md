@@ -1,15 +1,15 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Unreleased] — `TINT-LEAN-0012` (`proof-review v0.2.0` — Capítulo 11 completo, §§11.2–11.6: `16/16` nodos / `46` declaraciones; `246/246` acumulados / `843` declaraciones; sin tag ni release `v0.12.0`)
+## [Unreleased] — `TINT-LEAN-0012` (`proof-review v0.3.0` — Capítulo 11 completo, §§11.2–11.6: `16/16` nodos / `47` declaraciones; `246/246` acumulados / `844` declaraciones; sin tag ni release `v0.12.0`)
 
 ### En revisión (`TINT-LEAN-0012` — Capítulos 1–11: `230` `pass` + `16` `proof-review`)
 - **Fase 1/2 (§§11.2–11.3, `7/16` nodos, `28` declaraciones; commit `92a6c7d89fb1587178c2fc172ef44c75c6b41ef8`, `Lean CI` run `51742303950` PASS):**
   - `TratadoIntegracion/Chapter11/SignedMeasuresHahn.lean` (§11.2, `4` nodos, `12` declaraciones: `2` `none` + `2` `AC_omega`): medidas con signo en `(-∞, +∞]` sin `∞ - ∞` (`TINT-DEF-00047`), aditividad/continuidad/estabilidad (`TINT-PRO-00053`), acotación inferior por `Nat.find` sin `DC` (`TINT-LEM-00015`) y descomposición de Hahn (`TINT-THM-00059`).
   - `TratadoIntegracion/Chapter11/JordanBanachComplex.lean` (§11.3, `3` nodos, `16` declaraciones: `AC_omega` sin `DC`): singularidad mutua y variaciones (`TINT-DEF-00048`), descomposición de Jordan y caracterización de la variación total (`TINT-THM-00060`), espacio de Banach `M(X, ℳ)`, integral con signo y medidas complejas (`TINT-PRO-00054`).
-- **Fase 2/2 (§§11.4–11.6, `+9/16` → `16/16` nodos, `+18` → `46` declaraciones C11; `843` acumuladas):**
+- **Fase 2/2 y refuerzo (§§11.4–11.6, `+9/16` → `16/16` nodos, `+19` → `47` declaraciones C11; `844` acumuladas):**
   - `TratadoIntegracion/Chapter11/RadonNikodym.lean` (§11.4, `6` nodos, `13` declaraciones): continuidad absoluta y derivada RN (`TINT-DEF-00049`), caracterización `ε`–`δ` e intersección trivial (`TINT-PRO-00055`), teorema de Lebesgue–Radon–Nikodym con unicidad, prueba de von Neumann y prueba variacional directa (`TINT-THM-00061`), extensión con signo y compleja (`TINT-THM-00062`), cambio de medida y cálculo RN (`TINT-COR-00022`) y contraejemplo no `σ`-finito (`TINT-CEX-00031`).
   - `TratadoIntegracion/Chapter11/LpDualityComplete.lean` (§11.5, `2` nodos, `3` declaraciones): isometría `(L^p)* ≅ L^q` en `σ`-finitos para `1 ≤ p < ∞` y en espacios arbitrarios para `1 < p < ∞` (`TINT-THM-00063`), y fracaso de `(L¹)* ≅ L^∞` sin `σ`-finitud (`TINT-CEX-00032`).
-  - `TratadoIntegracion/Chapter11/LebesgueStieltjesBridge.lean` (§11.6, `1` nodo, `2` declaraciones): único módulo de `Chapter11/` que importa `Chapter9/`–`Chapter10/` (`DQA-16`); correspondencia de Lebesgue–Stieltjes positiva y con signo, medida de probabilidad de Cantor–Lebesgue singular sin átomos, diferenciación `λ₁`-c.t.p., variaciones exactas de Jordan y equivalencia `F ∈ AC([a, b]) ↔ ν_F ≪ λ₁` (`TINT-THM-00064`).
+  - `TratadoIntegracion/Chapter11/LebesgueStieltjesBridge.lean` (§11.6, `1` nodo, `3` declaraciones): único módulo de `Chapter11/` que importa `Chapter9/`–`Chapter10/` (`DQA-16`); correspondencia de Lebesgue–Stieltjes positiva y con signo, medida de probabilidad de Cantor–Lebesgue singular sin átomos, diferenciación `λ₁`-c.t.p., variaciones exactas de Jordan, equivalencia `F ∈ AC([a, b]) ↔ ν_F ≪ λ₁`, equivalencia general `F` singular en `BV([a, b]) ↔ |ν_F| ⊥ λ₁` (Parte 2b) e identificación explícita `ν_a = ν_{F_ac}`, `ν_s = ν_{F_s}`, `dν_a/dλ₁ = F'` c.t.p. con unicidad (Parte 2c) (`TINT-THM-00064`: `TINT_THM_00064_bv_lebesgue_stieltjes_bridge`, `_jordan_variations_and_ac`, `_singular_iff_and_rn_bridge`).
 
 ## [0.11.0] — 2026-12-25 (`TINT-LEAN-0011`, `closed v1.0.0` — Ecuador completo: Capítulos 1–10 certificados al 100 %, `230/230` nodos / `797` declaraciones en `pass`)
 
