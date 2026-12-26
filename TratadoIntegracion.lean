@@ -57,4 +57,6 @@ import TratadoIntegracion.Chapter12.ImproperLebesgue
 import TratadoIntegracion.Chapter12.CantorSingularDenjoy
 import TratadoIntegracion.Chapter12.PerronIntegral
 import TratadoIntegracion.Chapter12.StraddleGauge
+import TratadoIntegracion.Chapter13.CousinGauge
+import TratadoIntegracion.Chapter13.HKIntegralBasic
 import TratadoIntegracion.Audit

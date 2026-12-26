@@ -57,13 +57,16 @@ import TratadoIntegracion.Chapter12.ImproperLebesgue
 import TratadoIntegracion.Chapter12.CantorSingularDenjoy
 import TratadoIntegracion.Chapter12.PerronIntegral
 import TratadoIntegracion.Chapter12.StraddleGauge
+import TratadoIntegracion.Chapter13.CousinGauge
+import TratadoIntegracion.Chapter13.HKIntegralBasic
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
   Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos),
   Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`),
-  Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`) y
-  Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `proof-review`, 262/262 acumulados)
+  Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`),
+  Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`) y
+  Capítulo 13 Fase 1/2 (`TINT-LEAN-0014`, 9/15 nodos — `proof-review`, 271/277 acumulados)
 
 Ejecutar con:
 
@@ -1086,3 +1089,34 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter12.StraddleGauge.TINT_LEM_00017_straddle_lemma
 #print axioms TratadoIntegracion.Chapter12.StraddleGauge.TINT_PRO_00060_straddleGauge
 #print axioms TratadoIntegracion.Chapter12.StraddleGauge.TINT_PRO_00060_calibrated_riemann_sums
+
+-- Capítulo 13, Sección 13.2: Calibres, particiones δ-finas y lema de Cousin (1895)
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_IsGauge
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_IsDeltaFine
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_TaggedSubpartition
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_IsDeltaFineSub
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_subRiemannSum
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_ofPartition
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_cutAtTag
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_DEF_00053_cutAtTagSub
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_PRO_00061_gauge_min_and_mono
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_PRO_00061_const_vs_variable_mesh
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_PRO_00061_cut_and_multiplicity
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_PRO_00061_anchorGauge
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_PRO_00061_anchor_and_split
+#print axioms TratadoIntegracion.Chapter13.CousinGauge.TINT_THM_00067_cousin_lemma
+
+-- Capítulo 13, Secciones 13.3 y 13.5: Integral HK, Cauchy, aditividad, Henstock–Saks y continuidad
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_DEF_00054_HasHKIntegral
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_DEF_00054_HKIntegrable
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_DEF_00054_hkIntegral
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00062_unique
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00062_linearity
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00062_zero
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00062_mono
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00062_extends_riemann
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_THM_00068_cauchy_criterion
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00063_interval_additivity
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00063_subinterval
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_LEM_00018_henstock_saks
+#print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_THM_00069_indef_continuous_and_ftc1_cont
