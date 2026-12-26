@@ -1,16 +1,16 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
-## [Unreleased] — `TINT-LEAN-0013` (`proof-review v0.2.0` — Capítulo 12 completo, `16/16` nodos / `48` declaraciones; sin tag ni release `v0.13.0`)
+## [0.13.0] - 2026-12-26 (`TINT-LEAN-0013`, `pass` / `closed v1.0.0` — Capítulos 1–12 completos: apertura de la Parte IV certificada al 100 %, `262/262` nodos / `892` declaraciones en `pass`)
 
-### En revisión (`TINT-LEAN-0013` — Capítulo 12, §§12.2–12.6, `16/16` nodos, `48` declaraciones; acumulado `246 pass + 16 proof-review = 262/262` nodos / `892` declaraciones)
+### Añadido y cerrado (`TINT-LEAN-0013` — Certificación completa y cierre del Capítulo 12, §§12.2–12.6, `16/16` nodos, `48` declaraciones)
 - **Fase 1/2 (§12.2 y §§12.3.1–12.3.5, `8/16` nodos, `22` declaraciones; commit `07c1c6840d24120be297f9d85c517384d16f56ea`, `Lean CI` run `51916342422` PASS):**
-  - `TratadoIntegracion/Chapter12/AbsoluteObstruction.lean` (§12.2, `3` nodos, `5` declaraciones): obstrucción estructural absoluta (`TINT-THM-00065`), familia oscilante `F_{α,β}` (`TINT-EXA-00006`) y clasificación completa (`TINT-CEX-00033`).
-  - `TratadoIntegracion/Chapter12/ImproperLebesgue.lean` (§§12.3.1–12.3.5, `5` nodos, `17` declaraciones): integrales impropias de Lebesgue (`TINT-DEF-00050`, `TINT-PRO-00056`), Dirichlet y escalera armónica (`TINT-CEX-00034`), y conjunto cerrado de singularidades no localmente `L¹` `S(f)` (`TINT-DEF-00051`, `TINT-PRO-00057`).
-- **Fase 2/2 (§12.3.6 y §§12.4–12.6, `+8/16` → `16/16` nodos, `+26` → `48` declaraciones C12; `892` acumuladas):**
-  - `TratadoIntegracion/Chapter12/CantorSingularDenjoy.lean` (§12.3.6, §12.4.1, `2` nodos, `9` declaraciones): derivada en todo `[0, 1]` con singularidades no numerables `C ∪ {m_{n,j}} ⊆ S(G')` (`TINT-CEX-00035`) y pasos de Cauchy (C) y Harnack (H) de Denjoy más conjunto singular finito (`TINT-PRO-00058`).
-  - `TratadoIntegracion/Chapter12/PerronIntegral.lean` (§12.4.2, §12.5, `4` nodos, `14` declaraciones): lema de monotonía por derivados de Dini (`TINT-LEM-00016`), integral de Perron de 1914 (`TINT-DEF-00052`), separación/linealidad/aditividad/extensión sobre Riemann (`TINT-PRO-00059`), y TFC exacto para toda derivada más inclusión estricta frente a Lebesgue (`TINT-THM-00066`).
-  - `TratadoIntegracion/Chapter12/StraddleGauge.lean` (§12.6, `2` nodos, `3` declaraciones): lema del tridente (`TINT-LEM-00017`) y calibre calibrado `δ(x)` para sumas de Riemann (`TINT-PRO-00060`, sin `AC` ni `DC`).
-- **Aislamiento y pines:** `0` fugas de `AC` pleno ni `DC` (`AC_LEAKS_C12=0`), `0` violaciones estáticas, `C01_C11_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
+  - `TratadoIntegracion/Chapter12/AbsoluteObstruction.lean` (§12.2, `3` nodos, `5` declaraciones: `1` `none` + `2` `AC_omega`): obstrucción estructural absoluta (`TINT-THM-00065`), familia oscilante `F_{α,β}` (`TINT-EXA-00006`) y clasificación completa (`TINT-CEX-00033`).
+  - `TratadoIntegracion/Chapter12/ImproperLebesgue.lean` (§§12.3.1–12.3.5, `5` nodos, `17` declaraciones: `AC_omega` sin `DC`): integrales impropias de Lebesgue (`TINT-DEF-00050`, `TINT-PRO-00056`), Dirichlet y escalera armónica (`TINT-CEX-00034`), y conjunto cerrado de singularidades no localmente `L¹` `S(f)` (`TINT-DEF-00051`, `TINT-PRO-00057`).
+- **Fase 2/2 (§12.3.6 y §§12.4–12.6, `+8/16` → `16/16` nodos, `+26` → `48` declaraciones C12; `892` acumuladas; commit `5cad0bc6c52c32918b9d53cf64252027e36316bd`, `Lean CI` run `51991049248` PASS):**
+  - `TratadoIntegracion/Chapter12/CantorSingularDenjoy.lean` (§12.3.6, §12.4.1, `2` nodos, `9` declaraciones: `AC_omega` sin `DC`): derivada en todo `[0, 1]` con singularidades no numerables `C ∪ {m_{n,j}} ⊆ S(G')` (`TINT-CEX-00035`) y pasos de Cauchy (C) y Harnack (H) de Denjoy más conjunto singular finito (`TINT-PRO-00058`).
+  - `TratadoIntegracion/Chapter12/PerronIntegral.lean` (§12.4.2, §12.5, `4` nodos, `14` declaraciones: `4` `none`): lema de monotonía por derivados de Dini (`TINT-LEM-00016`), integral de Perron de 1914 (`TINT-DEF-00052`), separación/linealidad/aditividad/extensión sobre Riemann (`TINT-PRO-00059`), y TFC exacto para toda derivada más inclusión estricta `ℛ([0, 1]) ⊂neq 𝒫([0, 1])` vía Volterra `TINT-THM-00021` (`TINT-THM-00066`).
+  - `TratadoIntegracion/Chapter12/StraddleGauge.lean` (§12.6, `2` nodos, `3` declaraciones: `2` `none`): lema del tridente (`TINT-LEM-00017`) y calibre determinista `δ(t)` para sumas de Riemann (`TINT-PRO-00060`).
+- **Cierre oficial `v0.13.0`:** cotejo semántico independiente línea a línea **APROBADO en `PASS`** por A. Peña (`16/16` nodos, `48` declaraciones en `pass`, `0` notas de alcance pendientes, reparto exacto **`7 none + 9 AC_omega + 0 AC + 0 DC`**, `AC_LEAKS_C12=0`, `STATIC_ERRORS=0`); `lake build` (`2272` trabajos, `0` errores, `0` warnings), `TOTAL=892 WITH_AX=875 ZERO_AX=17 SORRY_AX=0 BAD=0`, `LEAN_AND_PIN_DIFF_EXIT=0`; acta técnica cerrada en `docs/checkpoints/TINT-LEAN-0013.md` (`v1.0.0`, `pass`) y release pública `v0.13.0`.
 
 ## [0.12.0] - 2026-12-26 (`TINT-LEAN-0012`, `pass` / `closed v1.0.0` — Capítulos 1–11 completos: Tomo I + Parte III del Tomo II al 100 %, `246/246` nodos / `844` declaraciones en `pass`)
 

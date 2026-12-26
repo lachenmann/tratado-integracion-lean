@@ -1,24 +1,25 @@
-# TINT-LEAN-0013 — Formalización Lean 4 del Capítulo 12 (`16/16` nodos, completo en `proof-review`)
+# TINT-LEAN-0013 — Formalización Lean 4 del Capítulo 12 (`16/16` nodos, `pass` / `closed v1.0.0`)
 
 - **unit-id:** `TINT-LEAN-0013`
 - **source-unit:** `TINT-C12 v1.0.0` (cerrado en bóveda: `16` nodos propios)
-- **status:** `proof-review`
-- **version:** `0.2.0`
+- **status:** `pass`
+- **version:** `1.0.0`
 - **date:** `2026-12-26`
-- **scope:** Capítulo 12 completo — Fase 1/2 (§12.2 y §§12.3.1–12.3.5: `8/16` nodos, `22` declaraciones) + Fase 2/2 (§12.3.6 y §§12.4–12.6: `+8/16` nodos, `+26` declaraciones) → **`16/16` nodos de `TINT-C12`**, `48` declaraciones auditadas (`246` `pass` + `16` `proof-review` = **`262/262` nodos / `892` declaraciones** acumulados en `TINT-C01..C12`)
+- **scope:** Capítulo 12 completo — Fase 1/2 (§12.2 y §§12.3.1–12.3.5: `8/16` nodos, `22` declaraciones) + Fase 2/2 (§12.3.6 y §§12.4–12.6: `+8/16` nodos, `+26` declaraciones) → **`16/16` nodos de `TINT-C12`**, `48` declaraciones auditadas (**`262/262` nodos / `892` declaraciones** en `pass`, paridad 100 % con `TINT-C01..C12`)
 - **toolchain:** `leanprover/lean4:v4.32.1`, Mathlib `v4.32.1` (`autoImplicit = false`, `warningAsError = true`)
-- **base-release:** [`v0.12.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.12.0) (`5366d0bf83a45605e152f337f06b53dd6f0f3480`) — **sin tag ni release `v0.13.0`**
+- **release:** [`v0.13.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.13.0) (sucesora de [`v0.12.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.12.0))
+- **semantic-review:** **`PASS`** — cotejo semántico línea a línea independiente aprobado por A. Peña (`16/16` nodos, `48` declaraciones, `0` notas de alcance pendientes, `7 none + 9 AC_omega + 0 AC + 0 DC`)
 
-## 1. Módulos formalizados (`16/16` nodos, `48` declaraciones auditadas)
+## 1. Módulos certificados (`16/16` nodos, `48` declaraciones auditadas)
 
 | Módulo | Sección | Nodos (`TINT-C12`) | Declaraciones auditadas | `choice-use` |
 | --- | --- | --- | ---: | --- |
 | `TratadoIntegracion/Chapter12/AbsoluteObstruction.lean` | §12.2 | `TINT-THM-00065`, `TINT-EXA-00006`, `TINT-CEX-00033` (`3`) | `5` | `none` (`EXA-00006`); `AC_omega` sin `DC` (`THM-00065`, `CEX-00033`) |
 | `TratadoIntegracion/Chapter12/ImproperLebesgue.lean` | §§12.3.1–12.3.5 | `TINT-DEF-00050`, `TINT-PRO-00056`, `TINT-CEX-00034`, `TINT-DEF-00051`, `TINT-PRO-00057` (`5`) | `17` | `AC_omega` sin `DC` (`0` `AC` pleno) |
 | `TratadoIntegracion/Chapter12/CantorSingularDenjoy.lean` | §12.3.6, §12.4.1 | `TINT-CEX-00035`, `TINT-PRO-00058` (`2`) | `9` | `AC_omega` sin `DC` (`0` `AC` pleno) |
-| `TratadoIntegracion/Chapter12/PerronIntegral.lean` | §12.4.2, §12.5 | `TINT-LEM-00016`, `TINT-DEF-00052`, `TINT-PRO-00059`, `TINT-THM-00066` (`4`) | `14` | `none` (`LEM-00016`, `DEF-00052`, `PRO-00059`, `THM-00066` Parte 1); `AC_omega` (`THM-00066` Parte 2) |
+| `TratadoIntegracion/Chapter12/PerronIntegral.lean` | §12.4.2, §12.5 | `TINT-LEM-00016`, `TINT-DEF-00052`, `TINT-PRO-00059`, `TINT-THM-00066` (`4`) | `14` | `none` (`4/4` nodos; `TINT-THM-00066` certifica `ℛ([0, 1]) ⊂neq 𝒫([0, 1])` vía Volterra `TINT-THM-00021`) |
 | `TratadoIntegracion/Chapter12/StraddleGauge.lean` | §12.6 | `TINT-LEM-00017`, `TINT-PRO-00060` (`2`) | `3` | `none` (sin `AC` pleno ni `DC`) |
-| **Total (`TINT-LEAN-0013`)** | **§12.2–§12.6** | **`16/16` nodos** | **`48` declaraciones** | **`0` `AC` pleno, `0` `DC`** |
+| **Total (`TINT-LEAN-0013`)** | **§12.2–§12.6** | **`16/16` nodos** | **`48` declaraciones** | **`7 none + 9 AC_omega + 0 AC + 0 DC`** |
 
 ### Declaraciones públicas auditadas (`48`)
 
@@ -30,16 +31,14 @@
 
 ## 2. Notas de diseño, fidelidad y aislamiento (`DQA-18`)
 
-1. **Aislamiento fundacional absoluto (`DQA-18`):** `0` imports ni menciones de `Chapter5/RegularityVitali.lean`, `TINT_THM_00027_vitaliSet` ni `TINT_CEX_00019` en todo `Chapter12/` (`AC_LEAKS_C12=0`). El lema local `vitali_caratheodory_upper_lsc` en `AbsoluteObstruction.lean` se construye sin `RegularityVitali`.
+1. **Aislamiento fundacional absoluto (`DQA-18`):** `0` imports ni menciones de `Chapter5/RegularityVitali.lean`, `TINT_THM_00027_vitaliSet` ni `TINT_CEX_00019` en todo `Chapter12/` (`AC_LEAKS_C12=0`). El lema local `vitali_caratheodory_upper_lsc` en `AbsoluteObstruction.lean` se construye sin `RegularityVitali`. Reparto exacto verificado: **`7 none + 9 AC_omega + 0 AC + 0 DC`**.
 2. **Cero atajos (incluso en docstrings y comentarios):** `0` `sorry`, `0` `admit`, `0` `axiom `, `0` `unsafe`, y `0` imports ni menciones literales de módulos o APIs prohibidas (`STATIC_ERRORS=0`).
-3. **Infraestructura propia reutilizada:** trigonometría (`TINT_DEF_00013_sin`, `TINT_DEF_00013_cos`, `TINT_PRO_00021_*` de `Chapter4/Volterra.lean`), potencias/logaritmo reales propios (`TINT_LEM_00011_exp`, `TINT_LEM_00011_ln`, `TINT_LEM_00011_rpow` de `Chapter8/RealPowersLp.lean`), medida e integral de Lebesgue propias (`Chapter5/`–`Chapter6/`), continuidad absoluta e integración por partes (`Chapter10/`), conjunto ternario de Cantor (`Chapter3/LebesgueVitaliCantor.lean`), y los testigos `TINT-THM-00021` (Volterra) y `TINT-CEX-00030` (`Chapter10/LebesgueFTC.lean`).
-4. **Notas transparentes de alcance:**
-   - En `CantorSingularDenjoy.lean`, `TINT_CEX_00035_uncountable_singularities` usa `set_option maxHeartbeats 400000 in` local para evitar el límite acumulado de 200 000 heartbeats en la prueba completa de las 6 propiedades (sin `sorry` ni axiomas extra).
-   - En `PerronIntegral.lean`, la extensión sobre Riemann (`TINT_PRO_00059_extends_riemann`) construye explícitamente mayorantes y minorantes lineales a trozos `pwLinear` desde particiones de Darboux.
-   - En `StraddleGauge.lean`, `TINT_PRO_00060_straddleGauge` define el calibre explícito por supremo de `straddleRadiusSet` sobre `[a, b]` (sin `AC` ni `DC`).
+3. **Infraestructura propia reutilizada:** trigonometría (`TINT_DEF_00013_sin`, `TINT_DEF_00013_cos`, `TINT_PRO_00021_*` de `Chapter4/Volterra.lean`), potencias/logaritmo reales propios (`TINT_LEM_00011_exp`, `TINT_LEM_00011_ln`, `TINT_LEM_00011_rpow` de `Chapter8/RealPowersLp.lean`), medida e integral de Lebesgue propias (`Chapter5/`–`Chapter6/`), continuidad absoluta e integración por partes (`Chapter10/`), conjunto ternario de Cantor (`Chapter3/LebesgueVitaliCantor.lean`), y el testigo `TINT-THM-00021` (`TINT_DEF_00014_volterraDeriv`, `Chapter4/Volterra.lean`) para la inclusión estricta `ℛ([0, 1]) ⊂neq 𝒫([0, 1])` en `TINT-THM-00066`.
+4. **Cotejo semántico independiente:** **`PASS`** (`16/16` nodos, `48` declaraciones, `0` notas de alcance pendientes, aprobado por A. Peña el `2026-12-26`).
 
 ## 3. Verificación local y remota (`CI`)
 
 - **Fase 1/2 (`main`, `Lean CI`):** **`PASS`** — commit `07c1c6840d24120be297f9d85c517384d16f56ea`, run [`51916342422`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51916342422) (`3m11s`, `2026-12-26`).
 - **Fase 2/2 (local):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2272` trabajos, `0` errores, `0` warnings con `warningAsError = true`), `lake env lean TratadoIntegracion/Audit.lean` (`AUDIT_EXIT=0`, `WITH_AX=875`, `ZERO_AX=17`, `TOTAL=892`, `C12_COUNT=48`, `BAD=0`, `SORRY_AX=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C12=0`, `BOM=0`, `CRLF=0`, `C01_C11_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
-- **Fase 2/2 (remoto, `Lean CI`):** **`PASS`** — commit `5cad0bc6c52c32918b9d53cf64252027e36316bd`, run [`51991049248`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51991049248) (`2m41s`, `2026-12-26`; **sin tag ni release `v0.13.0`**).
+- **Fase 2/2 (remoto, `Lean CI`):** **`PASS`** — commit `5cad0bc6c52c32918b9d53cf64252027e36316bd`, run [`51991049248`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51991049248) (`2m41s`, `2026-12-26`).
+- **Cierre oficial y release:** [`v0.13.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.13.0) (`0` cambios en `.lean` ni pines respecto a Fase 2/2; `LEAN_AND_PIN_DIFF_EXIT=0`).
