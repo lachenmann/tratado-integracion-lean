@@ -1,5 +1,16 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [No publicado — `TINT-LEAN-0014`, `proof-review v0.2.0`] (`15/15` nodos C13, `38` declaraciones; `277/277` acumulados / `930` declaraciones)
+
+### Añadido en `proof-review` (`TINT-LEAN-0014` — Capítulo 13 completo, §§13.2–13.6, sin tag ni release `v0.14.0`)
+- **Fase 1/2 (§§13.2, 13.3 y 13.5, `9/15` nodos, `27` declaraciones, `9 none`; commit `28df6b336a2bc826fe7be97236d85d93c41fcac3`, `Lean CI` run `52005827458` PASS):**
+  - `TratadoIntegracion/Chapter13/CousinGauge.lean` (§13.2, `3` nodos, `14` declaraciones, `none`): calibres, particiones `δ`-finas, estabilidad de anclaje y lema de Cousin (`TINT-DEF-00053`, `TINT-PRO-00061`, `TINT-THM-00067`).
+  - `TratadoIntegracion/Chapter13/HKIntegralBasic.lean` (§§13.3 y 13.5, `6` nodos, `13` declaraciones, `none`): integral de Henstock–Kurzweil, propiedades básicas, criterio de Cauchy, aditividad en intervalos, lema de Henstock–Saks y continuidad/TFC I en puntos de continuidad (`TINT-DEF-00054`, `TINT-PRO-00062`, `TINT-THM-00068`, `TINT-PRO-00063`, `TINT-LEM-00018`, `TINT-THM-00069`).
+- **Fase 2/2 (§§13.4 y 13.6, `+6/15` → `15/15` nodos, `+11` → `38` declaraciones C13; `930` acumuladas):**
+  - `TratadoIntegracion/Chapter13/NullSetsAndExamples.lean` (§13.4, `2` nodos, `4` declaraciones: `1 none + 1 AC_omega`): anulación fuera de conjunto numerable e inclusión estricta `ℛ([0, 1]) ⊂neq ℋ𝒦([0, 1])` vía Dirichlet (`TINT-EXA-00007`, `none`), e invariancia en conjuntos de medida de Lebesgue nula (`TINT-PRO-00064`, `AC_omega`).
+  - `TratadoIntegracion/Chapter13/UniversalFTC.lean` (§13.6, `4` nodos, `7` declaraciones: `1 none + 3 AC_omega`): TFC II universal con conjunto excepcional numerable (`TINT-THM-00070`, `none`), rescate de `F'_{α,β}`, `G'` singular en Cantor y `harmonicStaircase` con valor exacto `1 - ln 2` (`TINT-COR-00023`, `AC_omega`), TFC I `λ₁`-c.t.p. y medibilidad de Lebesgue (`TINT-THM-00071`, `AC_omega`), y contraejemplo de no absolutidad y ruptura de `BV`/`AC` (`TINT-CEX-00036`, `AC_omega`).
+- **Verificación local:** `lake build` (`2277` trabajos, `0` errores, `0` warnings), `Audit.lean` (`WITH_AX=913`, `ZERO_AX=17`, `TOTAL=930`, `C13_COUNT=38`, `SORRY_AX=0`, `BAD=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C13=0`, `C13_BOM=0`, `C13_CRLF=0`, `C01_C12_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
+
 ## [0.13.0] - 2026-12-26 (`TINT-LEAN-0013`, `pass` / `closed v1.0.0` — Capítulos 1–12 completos: apertura de la Parte IV certificada al 100 %, `262/262` nodos / `892` declaraciones en `pass`)
 
 ### Añadido y cerrado (`TINT-LEAN-0013` — Certificación completa y cierre del Capítulo 12, §§12.2–12.6, `16/16` nodos, `48` declaraciones)

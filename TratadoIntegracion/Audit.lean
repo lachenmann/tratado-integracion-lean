@@ -59,6 +59,8 @@ import TratadoIntegracion.Chapter12.PerronIntegral
 import TratadoIntegracion.Chapter12.StraddleGauge
 import TratadoIntegracion.Chapter13.CousinGauge
 import TratadoIntegracion.Chapter13.HKIntegralBasic
+import TratadoIntegracion.Chapter13.NullSetsAndExamples
+import TratadoIntegracion.Chapter13.UniversalFTC
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -66,7 +68,7 @@ import TratadoIntegracion.Chapter13.HKIntegralBasic
   Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`),
   Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`),
   Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`) y
-  Capítulo 13 Fase 1/2 (`TINT-LEAN-0014`, 9/15 nodos — `proof-review`, 271/277 acumulados)
+  Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `proof-review`, 277/277 acumulados)
 
 Ejecutar con:
 
@@ -1120,3 +1122,18 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_PRO_00063_subinterval
 #print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_LEM_00018_henstock_saks
 #print axioms TratadoIntegracion.Chapter13.HKIntegralBasic.TINT_THM_00069_indef_continuous_and_ftc1_cont
+
+-- Capítulo 13, Sección 13.4: Conjuntos numerables, Dirichlet e invariancia en conjuntos nulos
+#print axioms TratadoIntegracion.Chapter13.NullSetsAndExamples.TINT_EXA_00007_zero_outside_enumerated
+#print axioms TratadoIntegracion.Chapter13.NullSetsAndExamples.TINT_EXA_00007_dirichlet_hk_and_strict_inclusion
+#print axioms TratadoIntegracion.Chapter13.NullSetsAndExamples.TINT_PRO_00064_zero_outside_null
+#print axioms TratadoIntegracion.Chapter13.NullSetsAndExamples.TINT_PRO_00064_ae_invariance
+
+-- Capítulo 13, Sección 13.6: TFC II universal, rescate de C12, TFC I c.t.p. + medibilidad y no absolutidad
+#print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_THM_00070_hk_ftc2_countable_exceptional
+#print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_THM_00070_hk_ftc2
+#print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_COR_00023_oscFamily_rescue
+#print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_COR_00023_cantorSingular_rescue
+#print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_COR_00023_harmonicStaircase_rescue
+#print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_THM_00071_hk_ftc1_ae_and_measurable
+#print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_CEX_00036_not_absolute_and_breaks_bv_ac

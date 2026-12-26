@@ -59,4 +59,6 @@ import TratadoIntegracion.Chapter12.PerronIntegral
 import TratadoIntegracion.Chapter12.StraddleGauge
 import TratadoIntegracion.Chapter13.CousinGauge
 import TratadoIntegracion.Chapter13.HKIntegralBasic
+import TratadoIntegracion.Chapter13.NullSetsAndExamples
+import TratadoIntegracion.Chapter13.UniversalFTC
 import TratadoIntegracion.Audit

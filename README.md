@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.13.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.13.0) (**Capítulos 1–12 completos — 100 % de paridad formal**: **262/262 nodos**, **892 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` pleno ni `DC` en C08–C12, `DQA-16` verificado en C11; en C12: `7 none + 9 AC_omega + 0 AC + 0 DC`; releases `v0.1.0`–`v0.13.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md), [C11](docs/checkpoints/TINT-LEAN-0012.md), [C12](docs/checkpoints/TINT-LEAN-0013.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; **`262/262` nodos en `pass`**) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0014`](docs/checkpoints/TINT-LEAN-0014.md) (`v0.2.0`, `proof-review`: Capítulo 13 completo **`15/15` nodos**, **`38` declaraciones**; acumulado **`277/277` nodos / `930` declaraciones**: `262` en `pass` + `15` en `proof-review`; `11 none + 4 AC_omega + 0 AC + 0 DC`, `AC_LEAKS_C13=0`, `STATIC_ERRORS=0`) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -350,6 +350,26 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00066` | §12.5.3 | `Chapter12/PerronIntegral.lean` | `TINT_THM_00066_perron_ftc`, `_strict_inclusion` (`ℛ([0, 1]) ⊂neq 𝒫([0, 1])` vía Volterra `TINT-THM-00021`) | `none` |
 | `TINT-LEM-00017` | §12.6.1 | `Chapter12/StraddleGauge.lean` | `TINT_LEM_00017_straddle_lemma` | `none` |
 | `TINT-PRO-00060` | §12.6.2 | `Chapter12/StraddleGauge.lean` | `TINT_PRO_00060_straddleGauge`, `_calibrated_riemann_sums` | `none` |
+
+## Nodos formalizados — Capítulo 13 (`15/15` nodos, `TINT-LEAN-0014`, `proof-review v0.2.0`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00053` | §13.2.1 | `Chapter13/CousinGauge.lean` | `TINT_DEF_00053_IsGauge`, `_IsDeltaFine`, `_TaggedSubpartition`, `_IsDeltaFineSub`, `_subRiemannSum`, `_ofPartition`, `_cutAtTag`, `_cutAtTagSub` | `none` |
+| `TINT-PRO-00061` | §13.2.2 | `Chapter13/CousinGauge.lean` | `TINT_PRO_00061_gauge_min_and_mono`, `_const_vs_variable_mesh`, `_cut_and_multiplicity`, `_anchorGauge`, `_anchor_and_split` | `none` |
+| `TINT-THM-00067` | §13.2.3 | `Chapter13/CousinGauge.lean` | `TINT_THM_00067_cousin_lemma` | `none` |
+| `TINT-DEF-00054` | §13.3.1 | `Chapter13/HKIntegralBasic.lean` | `TINT_DEF_00054_HasHKIntegral`, `_HKIntegrable`, `_hkIntegral` | `none` |
+| `TINT-PRO-00062` | §13.3.2 | `Chapter13/HKIntegralBasic.lean` | `TINT_PRO_00062_unique`, `_linearity`, `_zero`, `_mono`, `_extends_riemann` | `none` |
+| `TINT-THM-00068` | §13.3.3 | `Chapter13/HKIntegralBasic.lean` | `TINT_THM_00068_cauchy_criterion` | `none` |
+| `TINT-PRO-00063` | §13.3.4 | `Chapter13/HKIntegralBasic.lean` | `TINT_PRO_00063_interval_additivity`, `_subinterval` | `none` |
+| `TINT-EXA-00007` | §13.4.1 | `Chapter13/NullSetsAndExamples.lean` | `TINT_EXA_00007_zero_outside_enumerated`, `_dirichlet_hk_and_strict_inclusion` | `none` |
+| `TINT-PRO-00064` | §13.4.2 | `Chapter13/NullSetsAndExamples.lean` | `TINT_PRO_00064_zero_outside_null`, `_ae_invariance` | **`AC_omega`** |
+| `TINT-LEM-00018` | §13.5.1 | `Chapter13/HKIntegralBasic.lean` | `TINT_LEM_00018_henstock_saks` | `none` |
+| `TINT-THM-00069` | §13.5.2 | `Chapter13/HKIntegralBasic.lean` | `TINT_THM_00069_indef_continuous_and_ftc1_cont` | `none` |
+| `TINT-THM-00070` | §13.6.1 | `Chapter13/UniversalFTC.lean` | `TINT_THM_00070_hk_ftc2_countable_exceptional`, `_hk_ftc2` | `none` |
+| `TINT-COR-00023` | §13.6.2 | `Chapter13/UniversalFTC.lean` | `TINT_COR_00023_oscFamily_rescue`, `_cantorSingular_rescue`, `_harmonicStaircase_rescue` | **`AC_omega`** |
+| `TINT-THM-00071` | §13.6.3 | `Chapter13/UniversalFTC.lean` | `TINT_THM_00071_hk_ftc1_ae_and_measurable` | **`AC_omega`** |
+| `TINT-CEX-00036` | §13.6.4 | `Chapter13/UniversalFTC.lean` | `TINT_CEX_00036_not_absolute_and_breaks_bv_ac` | **`AC_omega`** |
 
 ## Reproducibilidad local
 
