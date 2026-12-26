@@ -20,7 +20,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
 | Última release cerrada | [`v0.12.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.12.0) (**Capítulos 1–11 completos — Tomo I + Parte III del Tomo II al 100 %**: **246/246 nodos**, **844 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` pleno ni `DC` en C08–C11, `DQA-16` verificado en C11; releases `v0.1.0`–`v0.12.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md), [C11](docs/checkpoints/TINT-LEAN-0012.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; **`246/246` nodos en `pass`**) |
+| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0013`](docs/checkpoints/TINT-LEAN-0013.md) (`v0.2.0`, `proof-review`: Capítulo 12 completo §12.2–§12.6 — **`16/16` nodos / `48` declaraciones**; acumulado **`246` `pass` + `16` `proof-review` = `262/262` nodos / `892` declaraciones**; sin tag ni release `v0.13.0`) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -329,6 +329,27 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-THM-00063` | §11.5.1 | `Chapter11/LpDualityComplete.lean` | `TINT_THM_00063_lp_dual_isometry_sigmaFinite`, `_lp_dual_isometry_arbitrary` | **`AC_omega`** |
 | `TINT-CEX-00032` | §11.5.2 | `Chapter11/LpDualityComplete.lean` | `TINT_CEX_00032_l1_dual_fails_non_sigma_finite` | **`AC_omega`** |
 | `TINT-THM-00064` | §11.6.1 | `Chapter11/LebesgueStieltjesBridge.lean` | `TINT_THM_00064_bv_lebesgue_stieltjes_bridge`, `_jordan_variations_and_ac`, `_singular_iff_and_rn_bridge` | **`AC_omega`** |
+
+## Nodos en revisión — Capítulo 12 (`16/16` nodos, `TINT-LEAN-0013`, `proof-review v0.2.0`)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones verificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-THM-00065` | §12.2.1 | `Chapter12/AbsoluteObstruction.lean` | `TINT_THM_00065_everywhere_deriv_equiv`, `_absolute_integral_impossibility` | **`AC_omega`** |
+| `TINT-EXA-00006` | §12.2.2 | `Chapter12/AbsoluteObstruction.lean` | `TINT_EXA_00006_oscFamily`, `_oscFamilyDeriv` | `none` |
+| `TINT-CEX-00033` | §12.2.3 | `Chapter12/AbsoluteObstruction.lean` | `TINT_CEX_00033_oscFamily_classification` | **`AC_omega`** |
+| `TINT-DEF-00050` | §12.3.1 | `Chapter12/ImproperLebesgue.lean` | `TINT_DEF_00050_HasImproperLeft`, `_HasImproperRight`, `_HasImproperInf`, `_IsAbsConvLeft`, `_IsCondConvLeft`, `_IsAbsConvInf`, `_IsCondConvInf` | `none` |
+| `TINT-PRO-00056` | §12.3.2 | `Chapter12/ImproperLebesgue.lean` | `TINT_PRO_00056_consistent_L1`, `_consistent_L1_inf`, `_nonneg_iff_L1`, `_linearity`, `_cauchy_criterion` | **`AC_omega`** |
+| `TINT-CEX-00034` | §12.3.3 | `Chapter12/ImproperLebesgue.lean` | `TINT_CEX_00034_dirichlet_cond_conv`, `_harmonic_staircase_cond_conv` | **`AC_omega`** |
+| `TINT-DEF-00051` | §12.3.4 | `Chapter12/ImproperLebesgue.lean` | `TINT_DEF_00051_IsLocallyL1At`, `_nonLocalL1Set` | `none` |
+| `TINT-PRO-00057` | §12.3.5 | `Chapter12/ImproperLebesgue.lean` | `TINT_PRO_00057_nonLocalL1Set_props` | **`AC_omega`** |
+| `TINT-CEX-00035` | §12.3.6 | `Chapter12/CantorSingularDenjoy.lean` | `TINT_CEX_00035_kernel`, `_kernelDeriv`, `_cantorSingularFun`, `_cantorSingularDeriv`, `_uncountable_singularities` | **`AC_omega`** |
+| `TINT-PRO-00058` | §12.4.1 | `Chapter12/CantorSingularDenjoy.lean` | `TINT_PRO_00058_cauchy_step`, `_linearInterp`, `_harnack_step`, `_finite_singular_set` | **`AC_omega`** |
+| `TINT-LEM-00016` | §12.4.2 | `Chapter12/PerronIntegral.lean` | `TINT_LEM_00016_dini_monotone_right`, `_dini_monotone` | `none` |
+| `TINT-DEF-00052` | §12.5.1 | `Chapter12/PerronIntegral.lean` | `TINT_DEF_00052_IsMajorant`, `_IsMinorant`, `_upperPerron`, `_lowerPerron`, `_PerronIntegrable`, `_perronIntegral` | `none` |
+| `TINT-PRO-00059` | §12.5.2 | `Chapter12/PerronIntegral.lean` | `TINT_PRO_00059_separation`, `_linearity_and_mono`, `_interval_additivity`, `_extends_riemann` | `none` |
+| `TINT-THM-00066` | §12.5.3 | `Chapter12/PerronIntegral.lean` | `TINT_THM_00066_perron_ftc`, `_strict_inclusion` | **`AC_omega`** (Parte 1: `none`) |
+| `TINT-LEM-00017` | §12.6.1 | `Chapter12/StraddleGauge.lean` | `TINT_LEM_00017_straddle_lemma` | `none` |
+| `TINT-PRO-00060` | §12.6.2 | `Chapter12/StraddleGauge.lean` | `TINT_PRO_00060_straddleGauge`, `_calibrated_riemann_sums` | `none` |
 
 ## Reproducibilidad local
 

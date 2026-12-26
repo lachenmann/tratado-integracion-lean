@@ -54,13 +54,16 @@ import TratadoIntegracion.Chapter11.LpDualityComplete
 import TratadoIntegracion.Chapter11.LebesgueStieltjesBridge
 import TratadoIntegracion.Chapter12.AbsoluteObstruction
 import TratadoIntegracion.Chapter12.ImproperLebesgue
+import TratadoIntegracion.Chapter12.CantorSingularDenjoy
+import TratadoIntegracion.Chapter12.PerronIntegral
+import TratadoIntegracion.Chapter12.StraddleGauge
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
   Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos),
   Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`),
   Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`) y
-  Capítulo 12 Fase 1/2 (`TINT-LEAN-0013`, 8/16 nodos — `proof-review`, 254/262 acumulados)
+  Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `proof-review`, 262/262 acumulados)
 
 Ejecutar con:
 
@@ -1051,3 +1054,35 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00051_IsLocallyL1At
 #print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_DEF_00051_nonLocalL1Set
 #print axioms TratadoIntegracion.Chapter12.ImproperLebesgue.TINT_PRO_00057_nonLocalL1Set_props
+
+-- Capítulo 12, Secciones 12.3.6 y 12.4.1: Derivada con singularidades en Cantor y pasos de Denjoy
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_CEX_00035_kernel
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_CEX_00035_kernelDeriv
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_CEX_00035_cantorSingularFun
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_CEX_00035_cantorSingularDeriv
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_CEX_00035_uncountable_singularities
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_PRO_00058_cauchy_step
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_PRO_00058_linearInterp
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_PRO_00058_harnack_step
+#print axioms TratadoIntegracion.Chapter12.CantorSingularDenjoy.TINT_PRO_00058_finite_singular_set
+
+-- Capítulo 12, Secciones 12.4.2 y 12.5: Lema de Dini e integral de Perron (1914)
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_LEM_00016_dini_monotone_right
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_LEM_00016_dini_monotone
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_DEF_00052_IsMajorant
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_DEF_00052_IsMinorant
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_DEF_00052_upperPerron
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_DEF_00052_lowerPerron
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_DEF_00052_PerronIntegrable
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_DEF_00052_perronIntegral
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_PRO_00059_separation
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_PRO_00059_linearity_and_mono
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_PRO_00059_interval_additivity
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_PRO_00059_extends_riemann
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_THM_00066_perron_ftc
+#print axioms TratadoIntegracion.Chapter12.PerronIntegral.TINT_THM_00066_strict_inclusion
+
+-- Capítulo 12, Sección 12.6: Lema del tridente y calibre δ(x)
+#print axioms TratadoIntegracion.Chapter12.StraddleGauge.TINT_LEM_00017_straddle_lemma
+#print axioms TratadoIntegracion.Chapter12.StraddleGauge.TINT_PRO_00060_straddleGauge
+#print axioms TratadoIntegracion.Chapter12.StraddleGauge.TINT_PRO_00060_calibrated_riemann_sums

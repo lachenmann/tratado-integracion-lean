@@ -1,5 +1,17 @@
 # Registro de cambios (`tratado-integracion-lean`)
 
+## [Unreleased] — `TINT-LEAN-0013` (`proof-review v0.2.0` — Capítulo 12 completo, `16/16` nodos / `48` declaraciones; sin tag ni release `v0.13.0`)
+
+### En revisión (`TINT-LEAN-0013` — Capítulo 12, §§12.2–12.6, `16/16` nodos, `48` declaraciones; acumulado `246 pass + 16 proof-review = 262/262` nodos / `892` declaraciones)
+- **Fase 1/2 (§12.2 y §§12.3.1–12.3.5, `8/16` nodos, `22` declaraciones; commit `07c1c6840d24120be297f9d85c517384d16f56ea`, `Lean CI` run `51916342422` PASS):**
+  - `TratadoIntegracion/Chapter12/AbsoluteObstruction.lean` (§12.2, `3` nodos, `5` declaraciones): obstrucción estructural absoluta (`TINT-THM-00065`), familia oscilante `F_{α,β}` (`TINT-EXA-00006`) y clasificación completa (`TINT-CEX-00033`).
+  - `TratadoIntegracion/Chapter12/ImproperLebesgue.lean` (§§12.3.1–12.3.5, `5` nodos, `17` declaraciones): integrales impropias de Lebesgue (`TINT-DEF-00050`, `TINT-PRO-00056`), Dirichlet y escalera armónica (`TINT-CEX-00034`), y conjunto cerrado de singularidades no localmente `L¹` `S(f)` (`TINT-DEF-00051`, `TINT-PRO-00057`).
+- **Fase 2/2 (§12.3.6 y §§12.4–12.6, `+8/16` → `16/16` nodos, `+26` → `48` declaraciones C12; `892` acumuladas):**
+  - `TratadoIntegracion/Chapter12/CantorSingularDenjoy.lean` (§12.3.6, §12.4.1, `2` nodos, `9` declaraciones): derivada en todo `[0, 1]` con singularidades no numerables `C ∪ {m_{n,j}} ⊆ S(G')` (`TINT-CEX-00035`) y pasos de Cauchy (C) y Harnack (H) de Denjoy más conjunto singular finito (`TINT-PRO-00058`).
+  - `TratadoIntegracion/Chapter12/PerronIntegral.lean` (§12.4.2, §12.5, `4` nodos, `14` declaraciones): lema de monotonía por derivados de Dini (`TINT-LEM-00016`), integral de Perron de 1914 (`TINT-DEF-00052`), separación/linealidad/aditividad/extensión sobre Riemann (`TINT-PRO-00059`), y TFC exacto para toda derivada más inclusión estricta frente a Lebesgue (`TINT-THM-00066`).
+  - `TratadoIntegracion/Chapter12/StraddleGauge.lean` (§12.6, `2` nodos, `3` declaraciones): lema del tridente (`TINT-LEM-00017`) y calibre calibrado `δ(x)` para sumas de Riemann (`TINT-PRO-00060`, sin `AC` ni `DC`).
+- **Aislamiento y pines:** `0` fugas de `AC` pleno ni `DC` (`AC_LEAKS_C12=0`), `0` violaciones estáticas, `C01_C11_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
+
 ## [0.12.0] - 2026-12-26 (`TINT-LEAN-0012`, `pass` / `closed v1.0.0` — Capítulos 1–11 completos: Tomo I + Parte III del Tomo II al 100 %, `246/246` nodos / `844` declaraciones en `pass`)
 
 ### Añadido y cerrado (`TINT-LEAN-0012` — Certificación completa y cierre del Capítulo 11, §§11.2–11.6, `16/16` nodos, `47` declaraciones)

@@ -54,4 +54,7 @@ import TratadoIntegracion.Chapter11.LpDualityComplete
 import TratadoIntegracion.Chapter11.LebesgueStieltjesBridge
 import TratadoIntegracion.Chapter12.AbsoluteObstruction
 import TratadoIntegracion.Chapter12.ImproperLebesgue
+import TratadoIntegracion.Chapter12.CantorSingularDenjoy
+import TratadoIntegracion.Chapter12.PerronIntegral
+import TratadoIntegracion.Chapter12.StraddleGauge
 import TratadoIntegracion.Audit
