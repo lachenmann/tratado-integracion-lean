@@ -1,13 +1,14 @@
-# TINT-LEAN-0014 — Formalización Lean 4 del Capítulo 13 (`15/15` nodos, `proof-review`)
+# TINT-LEAN-0014 — Formalización Lean 4 del Capítulo 13 (`15/15` nodos, `pass` / `closed v1.0.0` / `v0.14.0`)
 
 - **unit-id:** `TINT-LEAN-0014`
 - **source-unit:** `TINT-C13 v1.0.0` (cerrado en bóveda: `15` nodos propios)
-- **status:** `proof-review`
-- **version:** `0.2.0`
+- **status:** `pass`
+- **version:** `1.0.0`
 - **date:** `2026-12-26`
-- **scope:** Capítulo 13 completo — **Fase 1/2 + Fase 2/2** (§§13.2–13.6: **`15/15` nodos**, `38` declaraciones auditadas — reparto exacto `11 none + 4 AC_omega + 0 AC + 0 DC`; **`277/277` nodos acumulados / `930` declaraciones** en el repositorio: `262` en `pass` + `15` en `proof-review`)
+- **scope:** Capítulo 13 completo — **Fase 1/2 + Fase 2/2** (§§13.2–13.6: **`15/15` nodos**, `38` declaraciones auditadas — reparto exacto `11 none + 4 AC_omega + 0 AC + 0 DC`; **`277/277` nodos acumulados / `930` declaraciones** en el repositorio: **`277` en `pass`, `0` en `proof-review`**)
 - **toolchain:** `leanprover/lean4:v4.32.1`, Mathlib `v4.32.1` (`autoImplicit = false`, `warningAsError = true`)
-- **base-release:** [`v0.13.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.13.0) (sin tag ni release `v0.14.0` hasta el cotejo semántico independiente y autorización expresa de A. Peña)
+- **release:** [`v0.14.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.14.0) (base previa: [`v0.13.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.13.0))
+- **independent-semantic-review:** **`PASS`** — cotejo semántico línea a línea aprobado por A. Peña (`15/15` nodos, `38` declaraciones en `Chapter13/`, `0` notas de alcance pendientes, `11 none + 4 AC_omega + 0 AC + 0 DC`, `DQA-17` y `DQA-18` verificados, `AC_LEAKS_C13=0`, `STATIC_ERRORS=0`).
 
 ## 1. Módulos del Capítulo 13 (`15/15` nodos, `38` declaraciones auditadas)
 
@@ -49,4 +50,5 @@
 - **Fase 1/2 (local):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2275` trabajos), `Audit.lean` (`TOTAL=919`, `C13_COUNT=27`, `SORRY_AX=0`, `BAD=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C13=0`, `C01_C12_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
 - **Fase 1/2 (remoto, `Lean CI`):** **`PASS`** — commit `28df6b336a2bc826fe7be97236d85d93c41fcac3`, run [`52005827458`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/52005827458) (`2m08s`, `2026-12-26`).
 - **Fase 2/2 (local):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2277` trabajos, `0` errores, `0` warnings con `warningAsError = true`), `lake env lean TratadoIntegracion/Audit.lean` (`AUDIT_EXIT=0`, `WITH_AX=913`, `ZERO_AX=17`, `TOTAL=930`, `C13_COUNT=38`, `C13_P2_COUNT=11`, `SORRY_AX=0`, `BAD=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C13=0`, `C13_BOM=0`, `C13_CRLF=0`, `C01_C12_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
-- **Fase 2/2 (remoto, `Lean CI`):** *pendiente de push y comprobación en Actions.*
+- **Fase 2/2 (remoto, `Lean CI`):** **`PASS`** — commit `0bfa232c738f9de84b66371624075a9e4d55c0a6`, run [`52013331433`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/52013331433) (`2m54s`, `2026-12-26`).
+- **Cierre oficial (`v0.14.0`):** **`PASS` / `closed v1.0.0`** — cotejo semántico independiente línea a línea aprobado por A. Peña (`15/15` nodos, `38` declaraciones en `pass`, `0` notas de alcance pendientes, `11 none + 4 AC_omega + 0 AC + 0 DC`, `DQA-17` y `DQA-18` verificados); release [`v0.14.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.14.0) publicada sobre `main` sin modificar ningún archivo `.lean` ni los pines (`LEAN_AND_PIN_DIFF_EXIT=0`).

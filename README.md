@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–12:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno**, y los Capítulos 9–12 son **100 % libres de `AC` pleno y de `DC`** (`0` referencias a Vitali ni Hahn–Banach). En el Capítulo 11, además, los cuatro módulos abstractos de §§11.2–11.5 no importan `Chapter9/` ni `Chapter10/` (`DQA-16`).
+- **Prohibición estricta en Capítulos 1–13:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno**, y los Capítulos 9–13 son **100 % libres de `AC` pleno y de `DC`** (`0` referencias a Vitali ni Hahn–Banach). En el Capítulo 11, además, los cuatro módulos abstractos de §§11.2–11.5 no importan `Chapter9/` ni `Chapter10/` (`DQA-16`). En el Capítulo 13, `CousinGauge.lean` y `HKIntegralBasic.lean` importan exclusivamente `Chapter2/` y Mathlib elemental (`DQA-17`, `DQA-18`).
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.13.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.13.0) (**Capítulos 1–12 completos — 100 % de paridad formal**: **262/262 nodos**, **892 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` pleno ni `DC` en C08–C12, `DQA-16` verificado en C11; en C12: `7 none + 9 AC_omega + 0 AC + 0 DC`; releases `v0.1.0`–`v0.13.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md), [C11](docs/checkpoints/TINT-LEAN-0012.md), [C12](docs/checkpoints/TINT-LEAN-0013.md)) |
-| Checkpoints activos (`proof-review`) | [`TINT-LEAN-0014`](docs/checkpoints/TINT-LEAN-0014.md) (`v0.2.0`, `proof-review`: Capítulo 13 completo **`15/15` nodos**, **`38` declaraciones**; acumulado **`277/277` nodos / `930` declaraciones**: `262` en `pass` + `15` en `proof-review`; `11 none + 4 AC_omega + 0 AC + 0 DC`, `AC_LEAKS_C13=0`, `STATIC_ERRORS=0`) |
+| Última release cerrada | [`v0.14.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.14.0) (**Capítulos 1–13 completos — 100 % de paridad formal**: **277/277 nodos**, **930 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` pleno ni `DC` en C08–C13, `DQA-16` verificado en C11, `DQA-17` y `DQA-18` verificados en C13; en C13: `11 none + 4 AC_omega + 0 AC + 0 DC`; releases `v0.1.0`–`v0.14.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md), [C11](docs/checkpoints/TINT-LEAN-0012.md), [C12](docs/checkpoints/TINT-LEAN-0013.md), [C13](docs/checkpoints/TINT-LEAN-0014.md)) |
+| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; **`277/277` nodos en `pass`**) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -351,7 +351,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-LEM-00017` | §12.6.1 | `Chapter12/StraddleGauge.lean` | `TINT_LEM_00017_straddle_lemma` | `none` |
 | `TINT-PRO-00060` | §12.6.2 | `Chapter12/StraddleGauge.lean` | `TINT_PRO_00060_straddleGauge`, `_calibrated_riemann_sums` | `none` |
 
-## Nodos formalizados — Capítulo 13 (`15/15` nodos, `TINT-LEAN-0014`, `proof-review v0.2.0`)
+## Nodos certificados — Capítulo 13 (`15/15` nodos, `TINT-LEAN-0014`, `closed v1.0.0` / `v0.14.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
 |---|---|---|---|---|
