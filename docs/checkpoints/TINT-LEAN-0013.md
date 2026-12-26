@@ -41,5 +41,5 @@
 ## 3. Verificación local y remota (`CI`)
 
 - **Fase 1/2 (`main`, `Lean CI`):** **`PASS`** — commit `07c1c6840d24120be297f9d85c517384d16f56ea`, run [`51916342422`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51916342422) (`3m11s`, `2026-12-26`).
-- **Fase 2/2 (local):** pendiente de ejecución tras el cableado en `TratadoIntegracion.lean` y `Audit.lean`.
-- **Fase 2/2 (remoto, `Lean CI`):** pendiente de push a `main` (**sin tag ni release `v0.13.0`**).
+- **Fase 2/2 (local):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2272` trabajos, `0` errores, `0` warnings con `warningAsError = true`), `lake env lean TratadoIntegracion/Audit.lean` (`AUDIT_EXIT=0`, `WITH_AX=875`, `ZERO_AX=17`, `TOTAL=892`, `C12_COUNT=48`, `BAD=0`, `SORRY_AX=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C12=0`, `BOM=0`, `CRLF=0`, `C01_C11_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
+- **Fase 2/2 (remoto, `Lean CI`):** **`PASS`** — commit `5cad0bc6c52c32918b9d53cf64252027e36316bd`, run [`51991049248`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51991049248) (`2m41s`, `2026-12-26`; **sin tag ni release `v0.13.0`**).
