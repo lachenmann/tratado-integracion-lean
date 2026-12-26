@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.11.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.11.0) (**Ecuador completo del tratado — Capítulos 1–10 certificados al 100 %, paridad 100 %**: **230/230 nodos**, **797 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` en C08–C10; releases `v0.1.0`–`v0.11.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md)) |
-| Checkpoints activos (`proof-review`) | **`TINT-LEAN-0012` (`v0.3.0`, `proof-review`)**: Capítulo 11 §§11.2–11.6 completo (`16/16` nodos, `47` declaraciones; `230` `pass` + `16` `proof-review` = **`246/246` nodos / `844` declaraciones**; `TINT-THM-00064` completo en Partes 1, 2a, 2b y 2c; acta [C11](docs/checkpoints/TINT-LEAN-0012.md); sin tag ni release `v0.12.0`) |
+| Última release cerrada | [`v0.12.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.12.0) (**Capítulos 1–11 completos — Tomo I + Parte III del Tomo II al 100 %**: **246/246 nodos**, **844 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` violaciones estáticas, `0` fugas de `AC` pleno ni `DC` en C08–C11, `DQA-16` verificado en C11; releases `v0.1.0`–`v0.12.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md), [C11](docs/checkpoints/TINT-LEAN-0012.md)) |
+| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; **`246/246` nodos en `pass`**) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -309,7 +309,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-DEF-00046` | §10.6.1 | `Chapter10/LebesgueDecompositionBV.lean` | `TINT_DEF_00046_IsSingularBV`, `_bvLeftLim`, `_bvRightLim`, `_jumpPart`, `_IsPureJumpBV` | `none` |
 | `TINT-THM-00058` | §10.6.2 | `Chapter10/LebesgueDecompositionBV.lean` | `TINT_THM_00058_lebesgue_decomposition_bv` | **`AC_omega`** |
 
-## Nodos en revisión — Capítulo 11 (`16/16` nodos, `TINT-LEAN-0012`, `proof-review v0.2.0`)
+## Nodos certificados — Capítulo 11 (`16/16` nodos, `TINT-LEAN-0012`, `pass` / `closed v1.0.0` / `v0.12.0`)
 
 | `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones | `set-theoretic-choice` |
 |---|---|---|---|---|

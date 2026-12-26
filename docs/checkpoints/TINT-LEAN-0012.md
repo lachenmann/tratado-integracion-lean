@@ -2,12 +2,12 @@
 
 - **unit-id:** `TINT-LEAN-0012`
 - **source-unit:** `TINT-C11 v1.0.0` (cerrado en bóveda: `16` nodos propios)
-- **status:** `proof-review`
-- **version:** `0.3.0`
+- **status:** `pass`
+- **version:** `1.0.0`
 - **date:** `2026-12-26`
-- **scope:** Fases 1–2 completas — §§11.2–11.6 (`16/16` nodos de `TINT-C11`; `246/246` acumulados en `TINT-C01..C11`)
+- **scope:** Fases 1–2 + refuerzo completas — §§11.2–11.6 (`16/16` nodos de `TINT-C11`; `246/246` acumulados en `TINT-C01..C11`)
 - **toolchain:** `leanprover/lean4:v4.32.1`, Mathlib `v4.32.1` (`autoImplicit = false`, `warningAsError = true`)
-- **base-release:** `v0.11.0` (`5cdf19f15fa0e828976c093ab49bed68614ccce7`; sin tag ni release `v0.12.0` hasta cotejo semántico independiente y autorización autoral)
+- **release:** [`v0.12.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.12.0) (base previa: `v0.11.0`, `5cdf19f15fa0e828976c093ab49bed68614ccce7`)
 
 ## 1. Módulos formalizados (`16/16` nodos, `47` declaraciones auditadas)
 
@@ -40,3 +40,10 @@
 - **Fase 2/2 (`main`, `Lean CI`):** **`PASS`** — commit `9acadb3f3c65085324582a0e8f9024744179664b`, run [`51817529614`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51817529614) (`3m22s`, `2026-12-25`; `Build Lean 4 project with Mathlib cache` y `Kernel axiom audit and static integrity scan` en `success`).
 - **Refuerzo Partes 2b y 2c (`v0.3.0`, local):** **`PASS`** — `lake build` (`2267` trabajos, `0` errores, `0` warnings, `LAKE_BUILD_EXIT=0`), `Audit.lean` (`AUDIT_EXIT=0`, `TOTAL=844` (`WITH_AX=827`, `ZERO_AX=17`, `47` de C11: `28` Fase 1 + `19` Fase 2/refuerzo), `SORRY_AX=0`, `AUDIT_BAD=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C11=0`, `C11_ABSTRACT_C09_C10_LEAKS=0`, `C01_C10_DIFF_EXIT=0`, `C11_ABSTRACT_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
 - **Refuerzo Partes 2b y 2c (`main`, `Lean CI`):** **`PASS`** — commit `5f6d22f84cfa67798a0ecee53e6aeeb8a15195a3`, run [`51888677140`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51888677140) (`2m40s`, `2026-12-26`; `Build Lean 4 project with Mathlib cache` y `Kernel axiom audit and static integrity scan` en `success`).
+
+## 4. Dictamen de cotejo semántico independiente y cierre oficial (`v1.0.0` / `v0.12.0`)
+
+- **Dictamen:** **PASS** — aprobado por **A. Peña** tras el cotejo semántico independiente línea a línea de los 5 módulos de `Chapter11/`.
+- **Cobertura cerrada:** **`16/16` nodos** (`47` declaraciones auditadas) en estado **`pass`**, con **`0` notas de alcance abiertas** (incluidas las Partes 1, 2a, 2b y 2c completas de `TINT-THM-00064`).
+- **Invariantes fundacionales verificados:** `100 %` libre de `AC` pleno y de `DC` (`AC_LEAKS_C11=0`), anti-circularidad estricta `DQA-16` verificada (`C11_ABSTRACT_C09_C10_LEAKS=0`), `0` violaciones estáticas (`STATIC_ERRORS=0`), `0` cambios en `.lean` ni pines respecto al commit verificado en CI run [`51888677140`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51888677140).
+- **Release asociada:** [`v0.12.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.12.0) — **Capítulos 1–11 completos (`246/246` nodos / `844` declaraciones en `pass`, Tomo I + Parte III del Tomo II al 100 %)**.
