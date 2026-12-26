@@ -32,4 +32,4 @@
 ## 3. Verificación local y remota (`CI`)
 
 - **Local (Fase 1/2):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2269` trabajos, `0` errores, `0` warnings con `warningAsError = true`), `lake env lean TratadoIntegracion/Audit.lean` (`AUDIT_EXIT=0`, `WITH_AX=849`, `ZERO_AX=17`, `TOTAL=866`, `C12_COUNT=22`, `BAD=0`, `SORRY_AX=0`), `STATIC_ERRORS=0`, `AC_LEAKS_C12=0`, `BOM=0`, `CRLF=0`, `C01_C11_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
-- **Remoto (`main`, `Lean CI`):** pendiente de verificación tras `git push origin main`.
+- **Remoto (`main`, `Lean CI`):** **`PASS`** — commit `07c1c6840d24120be297f9d85c517384d16f56ea`, run [`51916342422`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/51916342422) (`3m11s`, `2026-12-26`; `Build Lean 4 project with Mathlib cache` y `Kernel axiom audit and static integrity scan` en `success`).
