@@ -63,6 +63,8 @@ import TratadoIntegracion.Chapter13.NullSetsAndExamples
 import TratadoIntegracion.Chapter13.UniversalFTC
 import TratadoIntegracion.Chapter14.AbsoluteHKLattice
 import TratadoIntegracion.Chapter14.HKConvergenceLebesgue
+import TratadoIntegracion.Chapter14.HakeImproper
+import TratadoIntegracion.Chapter14.GrandUnification
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -71,7 +73,7 @@ import TratadoIntegracion.Chapter14.HKConvergenceLebesgue
   Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`),
   Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`),
   Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`) y
-  Capítulo 14 Fase 1/2 (`TINT-LEAN-0015`, 7/14 nodos — `proof-review`, 284/291 acumulados)
+  Capítulo 14 completo Fase 2/2 (`TINT-LEAN-0015`, 14/14 nodos — `proof-review`, 291/291 acumulados)
 
 Ejecutar con:
 
@@ -1157,3 +1159,27 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00075_lebesgue_subset_hk
 #print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00075_strict_chain
 #print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00076_abs_hk_equiv_L1_bv_ac
+
+-- Capítulo 14 (Fase 2/2), Sección 14.5: Teorema de Hake y absorción de integrales impropias de Lebesgue (choice-use: AC_omega)
+#print axioms TratadoIntegracion.Chapter14.HakeImproper.TINT_THM_00077_hake_right
+#print axioms TratadoIntegracion.Chapter14.HakeImproper.TINT_THM_00077_hake_left
+#print axioms TratadoIntegracion.Chapter14.HakeImproper.TINT_COR_00025_improper_lebesgue_right
+#print axioms TratadoIntegracion.Chapter14.HakeImproper.TINT_COR_00025_improper_lebesgue_left
+#print axioms TratadoIntegracion.Chapter14.HakeImproper.TINT_COR_00025_improper_lebesgue_interior
+
+-- Capítulo 14 (Fase 2/2), Sección 14.6: Clases VB_*/AC_*/ACG_*, propiedad (N) y gran unificación HK = P = D_* (2 none + 3 AC_omega)
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_DEF_00055_osc
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_DEF_00055_VBStar
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_DEF_00055_ACStar
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_DEF_00055_ACStar1
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_DEF_00055_ACGStar
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_DEF_00055_DenjoyStarIntegrable
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_DEF_00055_denjoyStarIntegral
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_LEM_00019_acStar_closure
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_LEM_00019_acStar_iff_acStar1_closed
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_LEM_00020_banach_zarecki_restricted
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_LEM_00020_hk_primitive_lusin_N
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_THM_00078_perron_subset_hk
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_THM_00078_hk_subset_denjoyStar
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_THM_00079_denjoyStar_subset_perron
+#print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_THM_00079_grand_unification
