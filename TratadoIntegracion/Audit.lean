@@ -61,14 +61,17 @@ import TratadoIntegracion.Chapter13.CousinGauge
 import TratadoIntegracion.Chapter13.HKIntegralBasic
 import TratadoIntegracion.Chapter13.NullSetsAndExamples
 import TratadoIntegracion.Chapter13.UniversalFTC
+import TratadoIntegracion.Chapter14.AbsoluteHKLattice
+import TratadoIntegracion.Chapter14.HKConvergenceLebesgue
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
   Capítulo 9 completo (`TINT-LEAN-0010`, 26/26 nodos),
   Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`),
   Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`),
-  Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`) y
-  Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `proof-review`, 277/277 acumulados)
+  Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`),
+  Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`) y
+  Capítulo 14 Fase 1/2 (`TINT-LEAN-0015`, 7/14 nodos — `proof-review`, 284/291 acumulados)
 
 Ejecutar con:
 
@@ -1137,3 +1140,20 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_COR_00023_harmonicStaircase_rescue
 #print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_THM_00071_hk_ftc1_ae_and_measurable
 #print axioms TratadoIntegracion.Chapter13.UniversalFTC.TINT_CEX_00036_not_absolute_and_breaks_bv_ac
+
+-- Capítulo 14 (Fase 1/2), Sección 14.2: Integrabilidad absoluta, variación acotada y retículo HK_abs (choice-use: none)
+#print axioms TratadoIntegracion.Chapter14.AbsoluteHKLattice.TINT_THM_00072_abs_hk_iff_bv
+#print axioms TratadoIntegracion.Chapter14.AbsoluteHKLattice.TINT_PRO_00065_HKAbs
+#print axioms TratadoIntegracion.Chapter14.AbsoluteHKLattice.TINT_PRO_00065_comparison
+#print axioms TratadoIntegracion.Chapter14.AbsoluteHKLattice.TINT_PRO_00065_lattice_max_min
+#print axioms TratadoIntegracion.Chapter14.AbsoluteHKLattice.TINT_PRO_00065_hkAbs_vector_lattice_seminorm
+
+-- Capítulo 14 (Fase 1/2), Secciones 14.3–14.4: Convergencia en HK, inclusión estricta y caracterización cuádruple (choice-use: AC_omega)
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00073_hk_monotone_convergence_inc
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00073_hk_monotone_convergence_dec
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_COR_00024_hk_fatou_inf
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_COR_00024_hk_fatou_sup
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00074_hk_dominated_convergence
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00075_lebesgue_subset_hk
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00075_strict_chain
+#print axioms TratadoIntegracion.Chapter14.HKConvergenceLebesgue.TINT_THM_00076_abs_hk_equiv_L1_bv_ac
