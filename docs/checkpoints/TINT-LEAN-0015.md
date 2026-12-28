@@ -38,4 +38,4 @@
 ## 3. Verificación local y remota (`CI`)
 
 - **Fase 1/2 (local):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2279` trabajos, `0` errores, `0` warnings con `warningAsError = true`), `lake env lean TratadoIntegracion/Audit.lean` (`AUDIT_EXIT=0`, `WITH_AX=926`, `ZERO_AX=17`, `TOTAL=943`, `C14_COUNT=13`, `SORRY_AX=0`, `BAD=0`), `STATIC_ERRORS=0` (en `Chapter14/` y en código real de todo el repo), `AC_LEAKS_C14=0`, `BOM_BAD=0`, `CRLF_BAD=0` en `Chapter14/`, `C01_C13_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`.
-- **Fase 1/2 (remoto, `Lean CI`):** *(pendiente de registro tras `git push origin main`)*
+- **Fase 1/2 (remoto, `Lean CI`):** **`PASS`** — commit `28b8af89b8de1de466ea0d77ece52bfc986e7b56`, run [`52205968406`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/52205968406) (`2m41s`, `2026-12-28`).
