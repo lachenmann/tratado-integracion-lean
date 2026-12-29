@@ -68,6 +68,8 @@ import TratadoIntegracion.Chapter14.GrandUnification
 import TratadoIntegracion.Chapter15.DaniellElementary
 import TratadoIntegracion.Chapter15.DaniellExtension
 import TratadoIntegracion.Chapter15.DaniellStoneRepresentation
+import TratadoIntegracion.Chapter16.LCHTopologyUrysohn
+import TratadoIntegracion.Chapter16.RadonMeasures
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -76,8 +78,9 @@ import TratadoIntegracion.Chapter15.DaniellStoneRepresentation
   Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`),
   Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`),
   Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`),
-  Capítulo 14 completo (`TINT-LEAN-0015`, 14/14 nodos — `closed`, Tomos I–II 291/291) y
-  Capítulo 15 completo Fase 2/2 (`TINT-LEAN-0016`, 19/19 nodos — `proof-review`, 310/310 acumulados)
+  Capítulo 14 completo (`TINT-LEAN-0015`, 14/14 nodos — `closed`, Tomos I–II 291/291),
+  Capítulo 15 completo (`TINT-LEAN-0016`, 19/19 nodos — `closed`, `v0.16.0`, 310/310) y
+  Capítulo 16 Fase 1/2 (`TINT-LEAN-0017`, 8/17 nodos — `proof-review`, 318/327 acumulados)
 
 Ejecutar con:
 
@@ -1245,3 +1248,41 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00084_lebesgue_from_ccRn
 #print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_PRO_00069_daniellOuterMeasure
 #print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_PRO_00069_outer_variational_caratheodory
+
+-- Capítulo 16 (Fase 1/2), Sección 16.2: Topología LCH autocontenida, separación continua y particiones de la unidad (2 none + 2 DC)
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_TopSpace
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsClosed
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_closure
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_interior
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsContinuousReal
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsCompact
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsHausdorff
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsPrecompact
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsLCH
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsSigmaCompact
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsSecondCountable
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_supp
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_IsCc
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_CompactPrec
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_DEF_00060_PrecOpen
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_PRO_00070_compact_closed_and_extrema
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_PRO_00070_separate_compacts
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_PRO_00070_precompact_between
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_LEM_00023_lch_urysohn
+#print axioms TratadoIntegracion.Chapter16.LCHTopologyUrysohn.TINT_PRO_00071_partition_of_unity
+
+-- Capítulo 16 (Fase 1/2), Sección 16.3: Medidas de Radon, Dini, puente Daniell–Stone, automaticidad segundo-numerable y contraejemplo ℝ × ℝ_disc (2 none + 2 AC_omega)
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_DEF_00061_borelSigmaTop
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_DEF_00061_IsOuterRegular
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_DEF_00061_IsInnerRegular
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_DEF_00061_IsRadonMeasure
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_DEF_00061_IsSignedRadon
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_PRO_00072_radon_inner_regular_finite_and_sigmaFinite
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_PRO_00072_topological_dini
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_PRO_00072_cc_daniell_stone_bridge
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_THM_00085_secondCountable_exhaustion
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_THM_00085_secondCountable_auto_radon
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_CEX_00039_prodDiscTop
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_CEX_00039_fiberMeasureVal
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_CEX_00039_fiberMeasure
+#print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_CEX_00039_inner_regularity_fails_non_sigmaCompact

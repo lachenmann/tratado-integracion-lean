@@ -68,4 +68,6 @@ import TratadoIntegracion.Chapter14.GrandUnification
 import TratadoIntegracion.Chapter15.DaniellElementary
 import TratadoIntegracion.Chapter15.DaniellExtension
 import TratadoIntegracion.Chapter15.DaniellStoneRepresentation
+import TratadoIntegracion.Chapter16.LCHTopologyUrysohn
+import TratadoIntegracion.Chapter16.RadonMeasures
 import TratadoIntegracion.Audit
