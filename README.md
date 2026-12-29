@@ -10,7 +10,7 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 
 - **Nivel:** `lean-structural` sobre el cuerpo ordenado completo arquimediano `ℝ` de Mathlib (que corresponde al suelo heredado de las unidades cerradas de `TA` Capítulos 0–20 conforme a `TINT-0001` §§1–3).
 - **Construcción propia:** todas las definiciones y teoremas propios de `TINT` (funcional de área admisible, principio de exhaución, particiones, sumas de Cauchy–Riemann y Darboux, oscilación, contenido nulo, medida nula elemental, Peano–Jordan, Riemann–Stieltjes y variación acotada) se construyen y demuestran desde cero.
-- **Prohibición estricta en Capítulos 1–14:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno**, y los Capítulos 9–14 son **100 % libres de `AC` pleno y de `DC`** (`0` referencias a Vitali ni Hahn–Banach). En el Capítulo 11, además, los cuatro módulos abstractos de §§11.2–11.5 no importan `Chapter9/` ni `Chapter10/` (`DQA-16`). En el Capítulo 13, `CousinGauge.lean` y `HKIntegralBasic.lean` importan exclusivamente `Chapter2/` y Mathlib elemental (`DQA-17`, `DQA-18`). En el Capítulo 14, `AbsoluteHKLattice.lean` es `100 % choice-use: none` con `0` imports de medida de Lebesgue (`DQA-18`).
+- **Prohibición estricta en Capítulos 1–15:** no se importan `Mathlib.MeasureTheory`, `intervalIntegral`, `MeasureTheory.Integral`, `Mathlib.Data.ENNReal`, `EReal`, `Real.sin`, `Real.cos`, `Real.pi`, `Real.exp`, `Real.log`, `Real.rpow`, `Matrix.det` ni equivalentes de teoría de la medida o integración de Mathlib. El Capítulo 8 es **100 % libre de `AC` pleno**, y los Capítulos 9–15 son **100 % libres de `AC` pleno y de `DC`** (`0` referencias a Vitali ni Hahn–Banach). En el Capítulo 11, además, los cuatro módulos abstractos de §§11.2–11.5 no importan `Chapter9/` ni `Chapter10/` (`DQA-16`). En el Capítulo 13, `CousinGauge.lean` y `HKIntegralBasic.lean` importan exclusivamente `Chapter2/` y Mathlib elemental (`DQA-17`, `DQA-18`). En el Capítulo 14, `AbsoluteHKLattice.lean` es `100 % choice-use: none` con `0` imports de medida de Lebesgue (`DQA-18`). En el Capítulo 15, los tres módulos de `Chapter15/` tienen `0` imports directos y `0` imports transitivos de `Chapter5/RegularityVitali.lean` y de `Chapter7/ProductMeasure.lean` (`DQA-18`, `AC_LEAKS_C15=0`).
 - **Integridad:** cero `sorry`, cero `admit`, cero `axiom` local, cero `unsafe`, `autoImplicit = false` y `warningAsError = true`.
 
 ## Versionado fijado
@@ -19,8 +19,8 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 |---|---|
 | Lean 4 | `leanprover/lean4:v4.32.1` |
 | Mathlib | `v4.32.1` (`520045ab14e26149ee970e2e617ca04b09bde5d6`) |
-| Última release cerrada | [`v0.15.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.15.0) (**Tomos I y II completos — Capítulos 1–14 al 100 % de paridad formal**: **291/291 nodos**, **963 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` atajos externos, `0` violaciones estáticas, `0` fugas de `AC` pleno ni `DC` en C08–C14, `DQA-16` verificado en C11, `DQA-17` y `DQA-18` verificados en C13–C14; en C14: `4 none + 10 AC_omega + 0 AC + 0 DC`; releases `v0.1.0`–`v0.15.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md), [C11](docs/checkpoints/TINT-LEAN-0012.md), [C12](docs/checkpoints/TINT-LEAN-0013.md), [C13](docs/checkpoints/TINT-LEAN-0014.md), [C14](docs/checkpoints/TINT-LEAN-0015.md)) |
-| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; **`291/291` nodos en `pass`**) |
+| Última release cerrada | [`v0.16.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.16.0) (**Capítulos 1–15 completos al 100 % — Tomos I y II completos + apertura formal del Tomo III: *La integral de Daniell y el teorema de representación de Daniell–Stone***: **310/310 nodos**, **1 015 declaraciones** en `pass`, `0` en `proof-review`, `0 sorry`, `0` atajos externos, `0` violaciones estáticas, `0` fugas de `AC` pleno ni `DC` en C08–C15, `DQA-16` verificado en C11, `DQA-17` y `DQA-18` verificados en C13–C15; en C15: `9 none + 10 AC_omega + 0 AC + 0 DC`, `0` imports directos ni transitivos de `RegularityVitali`/`ProductMeasure`; releases `v0.1.0`–`v0.16.0`; actas [C01](docs/checkpoints/TINT-LEAN-0002.md), [C02](docs/checkpoints/TINT-LEAN-0003.md), [C03](docs/checkpoints/TINT-LEAN-0004.md), [C04](docs/checkpoints/TINT-LEAN-0005.md), [C05](docs/checkpoints/TINT-LEAN-0006.md), [C06](docs/checkpoints/TINT-LEAN-0007.md), [C07](docs/checkpoints/TINT-LEAN-0008.md), [C08](docs/checkpoints/TINT-LEAN-0009.md), [C09](docs/checkpoints/TINT-LEAN-0010.md), [C10](docs/checkpoints/TINT-LEAN-0011.md), [C11](docs/checkpoints/TINT-LEAN-0012.md), [C12](docs/checkpoints/TINT-LEAN-0013.md), [C13](docs/checkpoints/TINT-LEAN-0014.md), [C14](docs/checkpoints/TINT-LEAN-0015.md), [C15](docs/checkpoints/TINT-LEAN-0016.md)) |
+| Checkpoints activos (`proof-review`) | Ninguno (`0` nodos en `proof-review`; **`310/310` nodos en `pass`**) |
 
 ## Nodos certificados — Capítulo 1 (`23/23` nodos)
 
@@ -389,6 +389,30 @@ El texto matemático en Markdown de la bóveda canónica (`Tratado de integraci�
 | `TINT-LEM-00020` | §14.6.3 | `Chapter14/GrandUnification.lean` | `TINT_LEM_00020_banach_zarecki_restricted`, `_hk_primitive_lusin_N` | **`AC_omega`** |
 | `TINT-THM-00078` | §14.6.4 | `Chapter14/GrandUnification.lean` | `TINT_THM_00078_perron_subset_hk`, `_hk_subset_denjoyStar` | **`AC_omega`** |
 | `TINT-THM-00079` | §14.6.5 | `Chapter14/GrandUnification.lean` | `TINT_THM_00079_denjoyStar_subset_perron`, `_grand_unification` | **`AC_omega`** |
+
+## Nodos certificados — Capítulo 15 (`19/19` nodos, `TINT-LEAN-0016`, `closed v1.0.0` / `v0.16.0` — apertura formal del Tomo III)
+
+| `result-id` | Localizador `TINT` | Módulo Lean | Declaraciones certificadas | `set-theoretic-choice` |
+|---|---|---|---|---|
+| `TINT-DEF-00056` | §15.2.1 | `Chapter15/DaniellElementary.lean` | `TINT_DEF_00056_ElementaryLattice`, `_DaniellSystem` | `none` |
+| `TINT-PRO-00066` | §15.2.2 | `Chapter15/DaniellElementary.lean` | `TINT_PRO_00066_lattice_equiv`, `_mono_triangle_modular`, `_d3_equivalences` | `none` |
+| `TINT-EXA-00008` | §15.2.3 | `Chapter15/DaniellElementary.lean` | `TINT_EXA_00008_ccRn_riemann`, `_stepHalfOpen`, `_dirac_and_weighted`, `_lebesgue_model` | `none` |
+| `TINT-CEX-00037` | §15.2.4 | `Chapter15/DaniellElementary.lean` | `TINT_CEX_00037_d3_essential` | `none` |
+| `TINT-DEF-00057` | §15.3.1 | `Chapter15/DaniellExtension.lean` | `TINT_DEF_00057_UpCone`, `_DownCone`, `_upIntegral`, `_downIntegral` | `none` |
+| `TINT-PRO-00067` | §15.3.2 | `Chapter15/DaniellExtension.lean` | `TINT_PRO_00067_upCone_props`, `_downCone_props` | `none` |
+| `TINT-LEM-00021` | §15.3.3 | `Chapter15/DaniellExtension.lean` | `TINT_LEM_00021_upCone_monotone_closed` | **`AC_omega`** |
+| `TINT-DEF-00058` | §15.3.4 | `Chapter15/DaniellExtension.lean` | `TINT_DEF_00058_upperIntegral`, `_lowerIntegral`, `_DaniellL1`, `_daniellIntegral`, `_IsDaniellNull`, `_DaniellAE` | `none` |
+| `TINT-PRO-00068` | §15.3.5 | `Chapter15/DaniellExtension.lean` | `TINT_PRO_00068_upper_lower_and_null_props` | **`AC_omega`** |
+| `TINT-THM-00080` | §15.4.1 | `Chapter15/DaniellExtension.lean` | `TINT_THM_00080_sandwich_lattice_density` | **`AC_omega`** |
+| `TINT-THM-00081` | §15.4.2 | `Chapter15/DaniellExtension.lean` | `TINT_THM_00081_daniell_mct` | **`AC_omega`** |
+| `TINT-COR-00026` | §15.4.3 | `Chapter15/DaniellExtension.lean` | `TINT_COR_00026_DaniellL1Quot`, `_daniell_fatou`, `_daniell_dct`, `_daniell_riesz_fischer` | **`AC_omega`** |
+| `TINT-DEF-00059` | §15.5.1 | `Chapter15/DaniellStoneRepresentation.lean` | `TINT_DEF_00059_SatisfiesStone`, `_extMid`, `_IsDaniellMeasurable`, `_daniellMeasurableSets`, `_IsDaniellIntegrableSet`, `_daniellMeasure` | `none` |
+| `TINT-LEM-00022` | §15.5.2 | `Chapter15/DaniellStoneRepresentation.lean` | `TINT_LEM_00022_stone_hereditary`, `_superlevel_integrable`, `_measurable_stability` | **`AC_omega`** |
+| `TINT-THM-00082` | §15.5.3 | `Chapter15/DaniellStoneRepresentation.lean` | `TINT_THM_00082_daniellSigma`, `_daniellMeasureObj`, `_daniell_stone_measure`, `_measurable_equiv`, `_l1_representation` | **`AC_omega`** |
+| `TINT-THM-00083` | §15.5.4 | `Chapter15/DaniellStoneRepresentation.lean` | `TINT_THM_00083_sigmaGenerated`, `_sigma_generated_subset`, `_restrictedMeasure`, `_uniqueness_sigma_finite` | **`AC_omega`** |
+| `TINT-CEX-00038` | §15.5.5 | `Chapter15/DaniellStoneRepresentation.lean` | `TINT_CEX_00038_stone_essential` | `none` |
+| `TINT-THM-00084` | §15.6.1 | `Chapter15/DaniellStoneRepresentation.lean` | `TINT_THM_00084_lebesgue_from_ccRn` | **`AC_omega`** |
+| `TINT-PRO-00069` | §15.6.2 | `Chapter15/DaniellStoneRepresentation.lean` | `TINT_PRO_00069_daniellOuterMeasure`, `_outer_variational_caratheodory` | **`AC_omega`** |
 
 ## Reproducibilidad local
 

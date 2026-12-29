@@ -1,13 +1,15 @@
-# TINT-LEAN-0016 — Formalización Lean 4 del Capítulo 15 (Fase 2/2 completa: `19/19` nodos, `proof-review v0.2.0`)
+# TINT-LEAN-0016 — Formalización Lean 4 del Capítulo 15 (`19/19` nodos, `closed v1.0.0` / `pass` / `v0.16.0`)
 
 - **unit-id:** `TINT-LEAN-0016`
-- **source-unit:** `TINT-C15 v1.0.0` (cerrado en bóveda — `15 de 20 — 75,0 %`; `19` nodos propios)
-- **status:** `proof-review` (`19/19` nodos de C15 completos en `proof-review`; pendiente revisión semántica y autorización autoral para cierre `v1.0.0` / release `v0.16.0`)
-- **version:** `0.2.0`
-- **date:** `2026-12-28`
-- **scope:** Capítulo 15 completo — **Fases 1/2 y 2/2** (§§15.2–15.6: **`19/19` nodos**, **`52` declaraciones auditadas** — reparto exacto **`9 none + 10 AC_omega + 0 AC + 0 DC`**; acumulado Capítulos 1–15: **`310/310` nodos / `1015` declaraciones**: `291` en `pass` + `19` en `proof-review`)
+- **source-unit:** `TINT-C15 v1.0.0` (cerrado en bóveda — `15 de 20 — 75,0 %`; `19` nodos propios; apertura cerrada del Tomo III y de la Parte V)
+- **status:** `closed` (`19/19` nodos en `pass`)
+- **verdict:** `PASS`
+- **version:** `1.0.0`
+- **date:** `2026-12-29`
+- **scope:** Capítulo 15 completo — **Fases 1/2 y 2/2** (§§15.2–15.6: **`19/19` nodos**, **`52` declaraciones auditadas** — reparto exacto **`9 none + 10 AC_omega + 0 AC + 0 DC`**; **Capítulos 1–15 completos al 100 % — Tomos I y II completos + apertura formal del Tomo III: `310/310` nodos / `1015` declaraciones en `pass`, `0` en `proof-review`**)
 - **toolchain:** `leanprover/lean4:v4.32.1`, Mathlib `v4.32.1` (`autoImplicit = false`, `warningAsError = true`)
-- **base-release:** [`v0.15.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.15.0) (sin tag ni release `v0.16.0` todavía; pendiente revisión autoral)
+- **release:** [`v0.16.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.16.0) (base previa: [`v0.15.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.15.0))
+- **independent-semantic-review:** **`PASS`** — cotejo semántico y fundacional independiente línea a línea de los 3 módulos de `TratadoIntegracion/Chapter15/` (`DaniellElementary.lean`, `DaniellExtension.lean`, `DaniellStoneRepresentation.lean` — `19/19` nodos, `52` declaraciones) **APROBADO EN `PASS` SIN CORRECCIONES BLOQUEANTES** y cierre oficial autorizado por A. Peña (`9 none + 10 AC_omega + 0 AC + 0 DC`, aislamiento `DQA-18` verificado, `AC_LEAKS_C15=0`, cero imports directos ni transitivos de `RegularityVitali` ni `ProductMeasure`, `STATIC_ERRORS=0`, `C15_RAW_ERRORS=0`).
 
 ## 1. Módulos de `Chapter15/` (`19/19` nodos, `52` declaraciones auditadas)
 
@@ -16,7 +18,7 @@
 | `TratadoIntegracion/Chapter15/DaniellElementary.lean` | §15.2 | `TINT-DEF-00056`, `TINT-PRO-00066`, `TINT-EXA-00008`, `TINT-CEX-00037` (`4`) | `10` | `none` (`4/4` nodos; `0` `AC` pleno, `0` `DC`) | `b4c9583ed3070ca9a3c1dd2b79a8b140023009bcf8c97aeddf1611eb962d3abf` |
 | `TratadoIntegracion/Chapter15/DaniellExtension.lean` | §§15.3–15.4 | `TINT-DEF-00057`, `TINT-PRO-00067`, `TINT-LEM-00021`, `TINT-DEF-00058`, `TINT-PRO-00068`, `TINT-THM-00080`, `TINT-THM-00081`, `TINT-COR-00026` (`8`) | `20` | `3 none + 5 AC_omega` (`0` `AC` pleno, `0` `DC`) | `d67a1c16d02cf565e5f0d6486aa657899a33a158faecf3cc9501f597a8504eb4` |
 | `TratadoIntegracion/Chapter15/DaniellStoneRepresentation.lean` | §§15.5–15.6 | `TINT-DEF-00059`, `TINT-LEM-00022`, `TINT-THM-00082`, `TINT-THM-00083`, `TINT-CEX-00038`, `TINT-THM-00084`, `TINT-PRO-00069` (`7`) | `22` | `2 none + 5 AC_omega` (`0` `AC` pleno, `0` `DC`) | `ab0c6dc5ee77a01dc4f5db235807faa6bb21ae9137dad22987332ccb405cf8a4` |
-| **Total Capítulo 15 (`TINT-LEAN-0016 v0.2.0`)** | **§§15.2–15.6** | **`19/19` nodos (`proof-review`)** | **`52` declaraciones** | **`9 none + 10 AC_omega + 0 AC + 0 DC`** | — |
+| **Total Capítulo 15 (`TINT-LEAN-0016 v1.0.0`)** | **§§15.2–15.6** | **`19/19` nodos (`pass`)** | **`52` declaraciones** | **`9 none + 10 AC_omega + 0 AC + 0 DC`** | — |
 
 ### Declaraciones públicas auditadas (`52`)
 
@@ -46,7 +48,7 @@
 ## 2. Notas de diseño, fidelidad y aislamiento (`DQA-18`)
 
 1. **Aislamiento fundacional absoluto (`DQA-18`):**
-   - Cero imports directos y cero imports transitivos de `Chapter5/RegularityVitali.lean` en los tres módulos de `Chapter15/` (`AC_LEAKS_C15=0`).
+   - Cero imports directos y cero imports transitivos de `Chapter5/RegularityVitali.lean` y de `Chapter7/ProductMeasure.lean` en los tres módulos de `Chapter15/` (`AC_LEAKS_C15=0`).
    - En `TINT_EXA_00008_ccRn_riemann` se define `suppN` y `CcRn` de modo definicionalmente idéntico a `TINT_DEF_00036_supportN` y `TINT_DEF_00036_IsCcRn`, evitando importar la cadena del Cap. 7/8 que arrastra transitivamente el Cap. 5; la continuidad uniforme y el lema de Dini en cajas compactas de `ℝⁿ` se demuestran directamente mediante Heine–Borel (`TINT_THM_00023_heine_borel_box`, `none`) y el criterio de Darboux (`TINT_PRO_00016_darboux_criterion`, `none`).
    - En `TINT_EXA_00008_stepHalfOpen` se formaliza la demostración fiel a `TINT-C15 v1.0.0` con normalización disjunta de funciones escalonadas semiabiertas y el envolvente semiabierto `G_k` junto con la intersección decreciente de compactos `C_m = ⋂_{k ≤ m} F_k`.
    - En `TINT_THM_00080_sandwich_lattice_density` se respeta el orden exacto de `TINT-C15 v1.0.0`: primero sándwich funcional, invariancia `I`-c.t.p., estabilidad bajo `α f`, `f⁺`, `f⁻`, `|f|`, a continuación finitud `I`-c.t.p. vía `TINT-PRO-00068`(4)(c), y solo después la linealidad de `f +_I g`, el cierre reticular (`max`, `min`) y la densidad de `ℰ` en `ℒ¹(I)`.
@@ -64,3 +66,4 @@
 - **Fase 1/2 (remoto, `Lean CI`):** **`PASS`** — commit `5a1a776c76ec2a7780f1d13062dda67e169c4cdf`, run [`52448887706`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/52448887706) (`2m28s`, `2026-12-28`).
 - **Fase 2/2 (local):** **`PASS`** — `lake build` (`BUILD_EXIT=0`, `2285` trabajos, `0` errores, `0` warnings con `warningAsError = true`), `lake env lean TratadoIntegracion/Audit.lean` (`AUDIT_EXIT=0`, `TOTAL=1015`, `WITH_AX=998`, `ZERO_AX=17`, `C15_COUNT=52`, `SORRY_AX=0`, `BAD=0`), `STATIC_ERRORS=0`, `C15_RAW_ERRORS=0`, `AC_LEAKS_C15=0`, `BOM_BAD=0`, `CRLF_BAD=0`, `C01_C14_AND_PHASE1_DIFF_EXIT=0`, `PIN_DIFF_EXIT=0`, `V016_TAGS_COUNT=0`.
 - **Fase 2/2 (remoto, `Lean CI`):** **`PASS`** — commit `6e58e7a86f63e27ad596d7f3e78b2be958f5c136`, run [`52468801531`](https://github.com/lachenmann/tratado-integracion-lean/actions/runs/52468801531) (`2m02s`, `2026-12-28`).
+- **Cierre oficial (`v0.16.0`):** **`PASS` / `closed v1.0.0`** (`2026-12-29`) — cotejo semántico y fundacional independiente línea a línea aprobado en `PASS` sin correcciones bloqueantes por A. Peña (`19/19` nodos, `52` declaraciones en `pass`, `9 none + 10 AC_omega + 0 AC + 0 DC`, aislamiento `DQA-18` verificado, cero imports directos ni transitivos de `RegularityVitali` ni `ProductMeasure`; **Capítulos 1–15 completos al 100 %: `310/310` nodos / `1015` declaraciones en `pass`**); release [`v0.16.0`](https://github.com/lachenmann/tratado-integracion-lean/releases/tag/v0.16.0) publicada sobre `main` sin modificar ningún archivo `.lean` ni los pines respecto de `6e58e7a86f63e27ad596d7f3e78b2be958f5c136` (`LEAN_CODE_DIFF_EXIT=0`).
