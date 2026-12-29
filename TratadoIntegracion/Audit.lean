@@ -65,6 +65,8 @@ import TratadoIntegracion.Chapter14.AbsoluteHKLattice
 import TratadoIntegracion.Chapter14.HKConvergenceLebesgue
 import TratadoIntegracion.Chapter14.HakeImproper
 import TratadoIntegracion.Chapter14.GrandUnification
+import TratadoIntegracion.Chapter15.DaniellElementary
+import TratadoIntegracion.Chapter15.DaniellExtension
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -72,8 +74,9 @@ import TratadoIntegracion.Chapter14.GrandUnification
   Capítulo 10 completo (`TINT-LEAN-0011`, 20/20 nodos — `closed`),
   Capítulo 11 completo (`TINT-LEAN-0012`, 16/16 nodos — `closed`),
   Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`),
-  Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`) y
-  Capítulo 14 completo Fase 2/2 (`TINT-LEAN-0015`, 14/14 nodos — `proof-review`, 291/291 acumulados)
+  Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`),
+  Capítulo 14 completo (`TINT-LEAN-0015`, 14/14 nodos — `closed`, Tomos I–II 291/291) y
+  Capítulo 15 Fase 1/2 (`TINT-LEAN-0016`, 12/19 nodos — `proof-review`, 303/310 acumulados)
 
 Ejecutar con:
 
@@ -1183,3 +1186,37 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_THM_00078_hk_subset_denjoyStar
 #print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_THM_00079_denjoyStar_subset_perron
 #print axioms TratadoIntegracion.Chapter14.GrandUnification.TINT_THM_00079_grand_unification
+
+-- Capítulo 15 (Fase 1/2), Sección 15.2: Retículos vectoriales elementales e integral elemental de Daniell (choice-use: none)
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_DEF_00056_ElementaryLattice
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_DEF_00056_DaniellSystem
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_PRO_00066_lattice_equiv
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_PRO_00066_mono_triangle_modular
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_PRO_00066_d3_equivalences
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_EXA_00008_ccRn_riemann
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_EXA_00008_stepHalfOpen
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_EXA_00008_dirac_and_weighted
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_EXA_00008_lebesgue_model
+#print axioms TratadoIntegracion.Chapter15.DaniellElementary.TINT_CEX_00037_d3_essential
+
+-- Capítulo 15 (Fase 1/2), Secciones 15.3–15.4: Cono E_↑, espacio L¹(I), sándwich, MCT/Fatou/DCT y Riesz–Fischer (3 none + 5 AC_omega)
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00057_UpCone
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00057_DownCone
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00057_upIntegral
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00057_downIntegral
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_PRO_00067_upCone_props
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_PRO_00067_downCone_props
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_LEM_00021_upCone_monotone_closed
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00058_upperIntegral
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00058_lowerIntegral
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00058_DaniellL1
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00058_daniellIntegral
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00058_IsDaniellNull
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_DEF_00058_DaniellAE
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_PRO_00068_upper_lower_and_null_props
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_THM_00080_sandwich_lattice_density
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_THM_00081_daniell_mct
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_COR_00026_DaniellL1Quot
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_COR_00026_daniell_fatou
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_COR_00026_daniell_dct
+#print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_COR_00026_daniell_riesz_fischer

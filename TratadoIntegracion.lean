@@ -65,4 +65,6 @@ import TratadoIntegracion.Chapter14.AbsoluteHKLattice
 import TratadoIntegracion.Chapter14.HKConvergenceLebesgue
 import TratadoIntegracion.Chapter14.HakeImproper
 import TratadoIntegracion.Chapter14.GrandUnification
+import TratadoIntegracion.Chapter15.DaniellElementary
+import TratadoIntegracion.Chapter15.DaniellExtension
 import TratadoIntegracion.Audit
