@@ -67,4 +67,5 @@ import TratadoIntegracion.Chapter14.HakeImproper
 import TratadoIntegracion.Chapter14.GrandUnification
 import TratadoIntegracion.Chapter15.DaniellElementary
 import TratadoIntegracion.Chapter15.DaniellExtension
+import TratadoIntegracion.Chapter15.DaniellStoneRepresentation
 import TratadoIntegracion.Audit

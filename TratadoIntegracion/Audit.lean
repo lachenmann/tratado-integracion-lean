@@ -67,6 +67,7 @@ import TratadoIntegracion.Chapter14.HakeImproper
 import TratadoIntegracion.Chapter14.GrandUnification
 import TratadoIntegracion.Chapter15.DaniellElementary
 import TratadoIntegracion.Chapter15.DaniellExtension
+import TratadoIntegracion.Chapter15.DaniellStoneRepresentation
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -76,7 +77,7 @@ import TratadoIntegracion.Chapter15.DaniellExtension
   Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`),
   Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`),
   Capítulo 14 completo (`TINT-LEAN-0015`, 14/14 nodos — `closed`, Tomos I–II 291/291) y
-  Capítulo 15 Fase 1/2 (`TINT-LEAN-0016`, 12/19 nodos — `proof-review`, 303/310 acumulados)
+  Capítulo 15 completo Fase 2/2 (`TINT-LEAN-0016`, 19/19 nodos — `proof-review`, 310/310 acumulados)
 
 Ejecutar con:
 
@@ -1220,3 +1221,27 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_COR_00026_daniell_fatou
 #print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_COR_00026_daniell_dct
 #print axioms TratadoIntegracion.Chapter15.DaniellExtension.TINT_COR_00026_daniell_riesz_fischer
+
+-- Capítulo 15 (Fase 2/2), Secciones 15.5–15.6: Condición de Stone, representación de Daniell–Stone, unicidad, reconstrucción de Lebesgue en ℝⁿ y Carathéodory exterior (2 none + 5 AC_omega)
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_DEF_00059_SatisfiesStone
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_DEF_00059_extMid
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_DEF_00059_IsDaniellMeasurable
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_DEF_00059_daniellMeasurableSets
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_DEF_00059_IsDaniellIntegrableSet
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_DEF_00059_daniellMeasure
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_LEM_00022_stone_hereditary
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_LEM_00022_superlevel_integrable
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_LEM_00022_measurable_stability
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00082_daniellSigma
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00082_daniellMeasureObj
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00082_daniell_stone_measure
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00082_measurable_equiv
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00082_l1_representation
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00083_sigmaGenerated
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00083_sigma_generated_subset
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00083_restrictedMeasure
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00083_uniqueness_sigma_finite
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_CEX_00038_stone_essential
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_THM_00084_lebesgue_from_ccRn
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_PRO_00069_daniellOuterMeasure
+#print axioms TratadoIntegracion.Chapter15.DaniellStoneRepresentation.TINT_PRO_00069_outer_variational_caratheodory
