@@ -74,6 +74,8 @@ import TratadoIntegracion.Chapter16.RieszMarkovKakutani
 import TratadoIntegracion.Chapter16.C0DualityRiesz1909
 import TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef
 import TratadoIntegracion.Chapter17.HaarExistence
+import TratadoIntegracion.Chapter17.HaarUniquenessModular
+import TratadoIntegracion.Chapter17.HaarExamplesConvolution
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -85,7 +87,7 @@ import TratadoIntegracion.Chapter17.HaarExistence
   Capítulo 14 completo (`TINT-LEAN-0015`, 14/14 nodos — `closed`, Tomos I–II 291/291),
   Capítulo 15 completo (`TINT-LEAN-0016`, 19/19 nodos — `closed`, `v0.16.0`, 310/310),
   Capítulo 16 completo (`TINT-LEAN-0017`, 17/17 nodos — `closed`, `v0.17.0`, 327/327) y
-  Capítulo 17 Fase 1/2 (`TINT-LEAN-0018`, 10/18 nodos — `proof-review`, 337/345 acumulados)
+  Capítulo 17 completo Fase 1+2 (`TINT-LEAN-0018`, 18/18 nodos — `proof-review`, 345/345 acumulados)
 
 Ejecutar con:
 
@@ -1368,3 +1370,38 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_IsMaxProperFilter
 #print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_tychonoff_Icc_pi
 #print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_THM_00091_haar_existence_general
+
+-- Capítulo 17 (Fase 2/2), Secciones 17.5–17.6.2: Fubini continuo para Radon, unicidad esencial de Haar, caracterización de λ_n, función modular Δ_G y unimodularidad (5 DC, sin BPI)
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_LEM_00027_continuous_fubini_radon
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_THM_00092_haar_uniqueness
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_COR_00028_euclidTop
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_COR_00028_lebesgueBorelMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_COR_00028_euclidAddTopGroup
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_COR_00028_lebesgue_haar_char
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_THM_00093_modularFunc
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_THM_00093_reflectedMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_THM_00093_modular_props_and_inversion
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_PRO_00078_IsUnimodular
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_PRO_00078_discreteTop
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_PRO_00078_discreteTopGroup
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_PRO_00078_countingMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarUniquenessModular.TINT_PRO_00078_unimodular_criteria
+
+-- Capítulo 17 (Fase 2/2), Secciones 17.6.3–17.7: Modelos unimodulares canónicos, grupo afín Aff⁺(ℝ) no unimodular y convolución en C_c(G) (1 AC_omega + 2 DC, sin BPI)
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_PosReal
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_posRealTopGroup
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_posRealHaarMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_NZReal
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_nzRealTopGroup
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_nzRealHaarMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_Circle
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_circleTopGroup
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_circleHaarMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_EXA_00009_canonical_unimodular_haar
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_CEX_00040_AffPos
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_CEX_00040_affPosTopGroup
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_CEX_00040_affLeftMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_CEX_00040_affRightMeasure
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_CEX_00040_affPos_non_unimodular
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_PRO_00079_conv
+#print axioms TratadoIntegracion.Chapter17.HaarExamplesConvolution.TINT_PRO_00079_convolution_props
