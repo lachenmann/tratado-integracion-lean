@@ -70,6 +70,8 @@ import TratadoIntegracion.Chapter15.DaniellExtension
 import TratadoIntegracion.Chapter15.DaniellStoneRepresentation
 import TratadoIntegracion.Chapter16.LCHTopologyUrysohn
 import TratadoIntegracion.Chapter16.RadonMeasures
+import TratadoIntegracion.Chapter16.RieszMarkovKakutani
+import TratadoIntegracion.Chapter16.C0DualityRiesz1909
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -80,7 +82,7 @@ import TratadoIntegracion.Chapter16.RadonMeasures
   Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`),
   Capítulo 14 completo (`TINT-LEAN-0015`, 14/14 nodos — `closed`, Tomos I–II 291/291),
   Capítulo 15 completo (`TINT-LEAN-0016`, 19/19 nodos — `closed`, `v0.16.0`, 310/310) y
-  Capítulo 16 Fase 1/2 (`TINT-LEAN-0017`, 8/17 nodos — `proof-review`, 318/327 acumulados)
+  Capítulo 16 completo Fase 2/2 (`TINT-LEAN-0017`, 17/17 nodos — `proof-review`, 327/327 acumulados)
 
 Ejecutar con:
 
@@ -1286,3 +1288,42 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_CEX_00039_fiberMeasureVal
 #print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_CEX_00039_fiberMeasure
 #print axioms TratadoIntegracion.Chapter16.RadonMeasures.TINT_CEX_00039_inner_regularity_fails_non_sigmaCompact
+
+-- Capítulo 16 (Fase 2/2), Secciones 16.4–16.5: Riesz–Markov–Kakutani positivo, puente Daniell–Stone, densidad en Lp y Lusin LCH (4 DC)
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00086_IsPositiveCcFunctional
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00086_rmkOpenVal
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00086_rmkOuter
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00086_rmkCompleteSigma
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00086_rmkCompleteMeasure
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00086_rmkBorelMeasure
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00086_rmk_positive_representation
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_PRO_00073_ccLattice
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_PRO_00073_local_bound_and_daniell
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_PRO_00073_daniellSystemOfPosCc
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_PRO_00073_daniell_rmk_coupling
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_PRO_00073_secondCountable_identity
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00087_cc_dense_Lp
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00088_IsContinuousOnSubspace
+#print axioms TratadoIntegracion.Chapter16.RieszMarkovKakutani.TINT_THM_00088_lusin_lch
+
+-- Capítulo 16 (Fase 2/2), Sección 16.6: Espacio C_0(X), descomposición de Jordan de funcionales, dualidad C_0(X)* ≅ M_r(X) y F. Riesz 1909 (3 none + 2 DC)
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_DEF_00062_IsC0
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_DEF_00062_C0Space
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_DEF_00062_supNorm
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_DEF_00062_IsC0Pos
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00074_c0_normedSpace
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00074_c0_banach_lattice_and_cc_dense
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00075_IsBoundedC0Functional
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00075_opNorm
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00075_posPartOnCone
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00075_posPartFunc
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00075_negPartFunc
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_PRO_00075_jordan_functional_decomp
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_THM_00089_MrSpace
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_THM_00089_rieszOp
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_THM_00089_Mr_banach_and_jordan_char
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_THM_00089_riesz_markov_kakutani_C0
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_COR_00027_IccTop
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_COR_00027_IsNBV
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_COR_00027_nbvOfMeasure
+#print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_COR_00027_riesz_1909_Icc

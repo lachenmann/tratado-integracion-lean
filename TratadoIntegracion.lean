@@ -70,4 +70,6 @@ import TratadoIntegracion.Chapter15.DaniellExtension
 import TratadoIntegracion.Chapter15.DaniellStoneRepresentation
 import TratadoIntegracion.Chapter16.LCHTopologyUrysohn
 import TratadoIntegracion.Chapter16.RadonMeasures
+import TratadoIntegracion.Chapter16.RieszMarkovKakutani
+import TratadoIntegracion.Chapter16.C0DualityRiesz1909
 import TratadoIntegracion.Audit
