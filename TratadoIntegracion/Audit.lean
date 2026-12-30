@@ -72,6 +72,8 @@ import TratadoIntegracion.Chapter16.LCHTopologyUrysohn
 import TratadoIntegracion.Chapter16.RadonMeasures
 import TratadoIntegracion.Chapter16.RieszMarkovKakutani
 import TratadoIntegracion.Chapter16.C0DualityRiesz1909
+import TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef
+import TratadoIntegracion.Chapter17.HaarExistence
 
 /-!
 # Auditoría metateórica de axiomas — Tomo I completo (`TINT-LEAN-0001`–`0009`, 184/184 nodos),
@@ -81,8 +83,9 @@ import TratadoIntegracion.Chapter16.C0DualityRiesz1909
   Capítulo 12 completo (`TINT-LEAN-0013`, 16/16 nodos — `closed`),
   Capítulo 13 completo (`TINT-LEAN-0014`, 15/15 nodos — `closed`),
   Capítulo 14 completo (`TINT-LEAN-0015`, 14/14 nodos — `closed`, Tomos I–II 291/291),
-  Capítulo 15 completo (`TINT-LEAN-0016`, 19/19 nodos — `closed`, `v0.16.0`, 310/310) y
-  Capítulo 16 completo Fase 2/2 (`TINT-LEAN-0017`, 17/17 nodos — `proof-review`, 327/327 acumulados)
+  Capítulo 15 completo (`TINT-LEAN-0016`, 19/19 nodos — `closed`, `v0.16.0`, 310/310),
+  Capítulo 16 completo (`TINT-LEAN-0017`, 17/17 nodos — `closed`, `v0.17.0`, 327/327) y
+  Capítulo 17 Fase 1/2 (`TINT-LEAN-0018`, 10/18 nodos — `proof-review`, 337/345 acumulados)
 
 Ejecutar con:
 
@@ -1327,3 +1330,41 @@ la teoría objeto del *Tratado de integración*.
 #print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_COR_00027_IsNBV
 #print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_COR_00027_nbvOfMeasure
 #print axioms TratadoIntegracion.Chapter16.C0DualityRiesz1909.TINT_COR_00027_riesz_1909_Icc
+
+-- Capítulo 17 (Fase 1/2), Secciones 17.2–17.3: Grupos topológicos LCH, continuidad uniforme en Cc(G) y medidas de Haar (3 none + 1 DC)
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_prodTop
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_IsContinuousMap
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_TopGroup
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_LCHGroup
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_setMul
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_leftMulSet
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_rightMulSet
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_setInv
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_setPow
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_IsSymmetric
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_leftTranslate
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_rightTranslate
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00063_reflectFun
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_PRO_00076_group_homeomorphisms_and_cc
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_PRO_00076_symmetric_nbhd_and_compact_prod
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_PRO_00076_cc_uniform_continuity
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00064_IsLeftHaarMeasure
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00064_IsRightHaarMeasure
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_DEF_00064_IsBiInvariantHaar
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_PRO_00077_haar_equiv_integral
+#print axioms TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef.TINT_PRO_00077_haar_positivity_and_compact_iff
+
+-- Capítulo 17 (Fase 1/2), Sección 17.4: Razón de Haar, Cartan–Weil, existencia segundo-numerable (DC), Tychonoff en intervalos (BPI) y existencia general (BPI) (2 none + 2 DC + 2 BPI)
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_DEF_00065_HaarCoverSet
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_DEF_00065_haarRatio
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_DEF_00065_normHaarRatio
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00024_haarRatio_props
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00025_cartan_weil_quasi_additivity
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_THM_00090_haar_existence_secondCountable
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_PiIcc
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_piIccTop
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_HasFIP
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_ProperFilter
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_IsMaxProperFilter
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_LEM_00026_tychonoff_Icc_pi
+#print axioms TratadoIntegracion.Chapter17.HaarExistence.TINT_THM_00091_haar_existence_general

@@ -72,4 +72,6 @@ import TratadoIntegracion.Chapter16.LCHTopologyUrysohn
 import TratadoIntegracion.Chapter16.RadonMeasures
 import TratadoIntegracion.Chapter16.RieszMarkovKakutani
 import TratadoIntegracion.Chapter16.C0DualityRiesz1909
+import TratadoIntegracion.Chapter17.TopologicalGroupsHaarDef
+import TratadoIntegracion.Chapter17.HaarExistence
 import TratadoIntegracion.Audit
